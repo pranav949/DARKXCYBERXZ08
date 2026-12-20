@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DARKXCYBERXZ08 // ENVIRONMENTS & ARSENAL</title>
+    <title>DARK CYBER XZ // BLACKSITE RESEARCH DIVISION</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -671,6 +671,156 @@
         ::-webkit-scrollbar-track { background: var(--bg-base); }
         ::-webkit-scrollbar-thumb { background: var(--border); }
         ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+
+        /* DARK CYBER XZ — BLACKSITE VISUAL IDENTITY LAYER
+           Presentation-only overrides. Existing IDs, commands and execution logic remain intact. */
+        :root {
+            --bg-base: #070a0e;
+            --bg-panel: #0b1016;
+            --bg-card: #101821;
+            --bg-card-hover: #15212b;
+            --bg-input: #080d12;
+            --border: #263540;
+            --border-highlight: #a8d9e6;
+            --cyan: #b6dce5;
+            --cyan-glow: rgba(147, 207, 220, .18);
+            --cyan-dim: rgba(147, 207, 220, .07);
+            --text-main: #edf2f4;
+            --text-muted: #91a1aa;
+            --text-dim: #60717b;
+            --font-display: 'Orbitron', sans-serif;
+        }
+        body {
+            background-color: #070a0e;
+            background-image: radial-gradient(ellipse at 52% -18%, rgba(87,128,145,.15), transparent 48%),
+                linear-gradient(120deg, rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(rgba(255,255,255,.012) 1px, transparent 1px);
+            background-size: auto, 64px 64px, 64px 64px;
+        }
+        .top-nav {
+            min-height: 76px; padding: 13px clamp(16px,3vw,46px);
+            background: rgba(7,10,14,.96); border-bottom: 1px solid #293944;
+            box-shadow: 0 12px 32px rgba(0,0,0,.22);
+        }
+        .brand { gap: 14px; }
+        .brand-logo {
+            width: 43px; height: 43px; display: grid; place-items: center;
+            border: 1px solid #526a75; background: linear-gradient(145deg,#17232c,#0b1117);
+            color: #e0f0f3; font-size: 13px; letter-spacing: 1px; text-shadow: none;
+            box-shadow: inset 0 0 18px rgba(170,220,230,.06);
+        }
+        .brand-caption { display:flex; flex-direction:column; gap:4px; color:#e6eef1; font:700 11px var(--font-display); letter-spacing:2px; }
+        .brand-caption small { color:#73858e; font:9px var(--font-mono); letter-spacing:2.2px; }
+        .nav-controls { gap: 18px; }
+        .sfx-toggle,.nav-links a { border-color: #293944; color:#9aaab2; padding:9px 13px; }
+        .nav-links a { letter-spacing:1.2px; }
+        .nav-links a:hover,.nav-links a.active,.sfx-toggle:hover,.sfx-toggle.active { color:#d4edf2; border-color:#7896a1; background:rgba(155,204,216,.06); box-shadow:none; }
+        .status-strip {
+            min-height:39px; padding:8px clamp(16px,3vw,46px); background:#0b1117;
+            border-bottom:1px solid #26343d; color:#8999a2; font-size:10px; letter-spacing:1.3px;
+        }
+        .pulse-dot { width:6px;height:6px;background:#a8d5df;box-shadow:0 0 9px rgba(168,213,223,.55); }
+        .status-right { display:flex;align-items:center;gap:12px;color:#778991;font-size:9px;letter-spacing:1.5px; }
+        .status-right i { width:3px;height:3px;border-radius:50%;background:#718b96; }
+        .main-layout { grid-template-columns:minmax(330px, 390px) minmax(0,1fr); height:calc(100dvh - 115px); min-height:680px; }
+        .modules-panel { background:rgba(10,15,21,.97); border-right:1px solid #2a3943; }
+        .panel-heading { padding:27px 26px 19px; border-bottom:1px solid #26343d; }
+        .section-kicker { color:#78909a;font-size:9px;letter-spacing:2.4px;margin-bottom:12px; }
+        .hero-title-glitch { font-size:25px;letter-spacing:3px;margin-bottom:9px; }
+        .title-period { color:#a8d5df; }
+        .hero-subtext { color:#8797a0;font-size:11px;line-height:1.75;max-width:310px; }
+        .search-box { padding:16px 22px 12px;background:#0a0f14;border-bottom:1px solid #26343d; }
+        .search-box input { min-height:42px;border-color:#2b3b45;background:#080d12;color:#d5e7eb;padding:12px 14px; }
+        .search-box input::placeholder { color:#63747d; }
+        .search-box input:focus { border-color:#8eb5c0;box-shadow:0 0 0 3px rgba(142,181,192,.08); }
+        .category-chips { padding:12px 22px 14px;background:#0b1117;border-bottom:1px solid #26343d;gap:6px; }
+        .chip { border-color:#2b3a43;color:#8b9ba3;font-size:9px;padding:7px 10px;letter-spacing:1px; }
+        .chip:hover,.chip.active { color:#d9edf1;border-color:#829da7;background:rgba(157,202,214,.08); }
+        .modules-list { padding:15px 16px 22px;gap:9px; }
+        .module-item {
+            padding:16px 17px 15px 19px; border:1px solid #25343e; border-radius:3px;
+            background:linear-gradient(115deg,rgba(22,34,44,.9),rgba(13,20,27,.96));
+            overflow:hidden; transition:background .22s ease,border-color .22s ease,transform .22s ease;
+        }
+        .module-item::before { content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:background .2s ease; }
+        .module-item::after { content:'DX08';position:absolute;right:13px;bottom:8px;color:rgba(190,220,228,.035);font:800 27px var(--font-display);letter-spacing:2px;pointer-events:none; }
+        .module-item:hover { border-color:#526b76;background:#15212a;transform:translateX(2px); }
+        .module-item.active { border-color:#7898a3;background:linear-gradient(110deg,rgba(40,62,72,.65),rgba(15,25,32,.98));box-shadow:inset 0 0 0 1px rgba(167,211,222,.07); }
+        .module-item.active::before { background:#b6dce5; }
+        .card-badge { color:#a9cbd3;border-color:#3a5964;background:rgba(164,210,220,.045);font-size:9px;padding:4px 8px;margin-bottom:10px; }
+        .card-title { font-size:14px;letter-spacing:1.35px;margin-bottom:7px; }
+        .module-item.active .card-title { color:#e1f2f5;text-shadow:none; }
+        .card-desc { max-width:95%;font-size:11px;line-height:1.6;color:#91a0a8;margin-bottom:12px; }
+        .card-footer-env { color:#82959e;font-size:9px;letter-spacing:1.4px; }
+        .card-footer-env .dot { width:5px;height:5px;background:#a8d5df;box-shadow:none; }
+        .console-panel { background:#080c11; }
+        .hero-banner { padding:27px clamp(20px,2.6vw,38px);background:linear-gradient(110deg,#111a22,#0b1117 70%);border-bottom:1px solid #2a3943;align-items:center; }
+        .banner-left h1 { font-size:clamp(18px,1.6vw,23px);letter-spacing:2px;margin-bottom:9px; }
+        .banner-left p { color:#91a0a8;font-size:11px;line-height:1.75;max-width:680px; }
+        .banner-tags { flex-wrap:wrap;justify-content:flex-end; }
+        .tag-pill { background:#090f14;border-color:#30414b;color:#84959e;font-size:9px;letter-spacing:1.2px;padding:8px 11px;white-space:nowrap; }
+        .tag-pill strong { color:#c5e0e6; }
+        .command-bar { padding:15px clamp(18px,2.6vw,38px);background:#0c1218;border-bottom:1px solid #293842;gap:11px; }
+        .command-header { color:#9aaab1;font-size:9px;letter-spacing:1.8px; }
+        .command-actions { gap:7px; }
+        .btn-wireframe,.btn-cyan-solid { font-size:9px;letter-spacing:1.3px;padding:10px 13px;box-shadow:none; }
+        .btn-wireframe { border-color:#344650;color:#b5d5dc;background:#111a21; }
+        .btn-wireframe:hover { border-color:#91b4be;background:#17242c;box-shadow:none; }
+        .btn-cyan-solid { color:#071015;background:#c1dfe5;border-color:#c1dfe5; }
+        .btn-cyan-solid:hover { background:#e0f0f3;box-shadow:0 5px 18px rgba(157,205,216,.16); }
+        .btn-cyan-solid:disabled { opacity:.65;cursor:wait; }
+        .cmd-preview { min-height:45px;background:#070b0f;border:1px solid #2a3942;border-left:2px solid #9fc8d2;color:#d2e8ed;padding:12px 15px;font-size:11px;letter-spacing:.35px; }
+        .cmd-preview code { white-space:nowrap; }
+        .terminal-container { background:#070a0e; }
+        .terminal-header { padding:12px 20px;background:#0d141a;border-bottom:1px solid #273640;color:#91a1a9;font-size:9px;letter-spacing:1.5px; }
+        .terminal-body { padding:21px 22px;background:radial-gradient(ellipse at 50% 0%,rgba(82,119,132,.055),transparent 55%),#070a0e;color:#cbd8dd;font-size:12px;line-height:1.8; }
+        .log-line { gap:14px;margin-bottom:6px; }
+        .log-time { color:#657984;min-width:66px; }
+        .log-info { color:#b6dce5; }.log-success { color:#9bcbb9; }.log-warning { color:#d7bd8d; }.log-danger { color:#d69ba4; }.log-dim { color:#83939b; }
+        .cli-prompt-container { padding:13px 20px;background:#0c1319;border-top:1px solid #2a3943; }
+        .cli-symbol { color:#c1e0e6;font-size:12px; }
+        .cli-input { color:#d4e8ec;font-size:12px; }
+        .cli-input::placeholder { color:#64757e; }
+        .system-telemetry-box { padding:15px clamp(18px,2.6vw,38px) 17px;background:#0d141a;border-top:1px solid #2a3943;border-left:2px solid #91b8c2; }
+        .telemetry-title { display:flex;align-items:center;justify-content:space-between;color:#c0dfe5;font-size:10px;letter-spacing:1.7px;margin-bottom:13px; }
+        .telemetry-live { color:#8eb7a7;font:9px var(--font-mono);letter-spacing:1.4px; }
+        .telemetry-live::before { content:'';display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;border-radius:50%;background:#8eb7a7; }
+        .telemetry-grid { gap:9px 22px; }
+        .telemetry-row { border-bottom:1px solid rgba(102,132,145,.18);padding-bottom:6px;font-size:9px; }
+        .telemetry-row .label { color:#81949d; }.telemetry-row .val { color:#c3e0e6; }
+        .telemetry-meta { color:#70848e;font-size:9px;gap:17px; }
+        .mobile-nav-tabs { background:#0b1117;border-bottom:1px solid #2a3943; }
+        .mobile-tab-btn { background:#101820;border-color:#30414b;color:#93a3aa; }
+        .mobile-tab-btn.active { background:#1a2a33;border-color:#8caeb8;color:#d5edf1;box-shadow:none; }
+        ::-webkit-scrollbar-track { background:#090e13; }::-webkit-scrollbar-thumb { background:#344650; }::-webkit-scrollbar-thumb:hover { background:#9fc6d0; }
+        button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid #b5dce5;outline-offset:3px; }
+        @media (min-width:1500px) { .main-layout { grid-template-columns:420px minmax(0,1fr); } .modules-list { padding-left:19px;padding-right:19px; } }
+        @media (max-width:1100px) and (min-width:993px) { .main-layout { grid-template-columns:340px minmax(0,1fr); }.banner-tags { max-width:220px; }.tag-pill { font-size:8px; } }
+        @media (max-width:992px) {
+            .top-nav { min-height:66px;padding:10px 15px; }.brand-logo { width:38px;height:38px; }.brand-caption { font-size:9px; }
+            .nav-controls { gap:8px; }.nav-links { gap:3px; }.nav-links a { font-size:9px;padding:7px 8px; }
+            .status-strip { align-items:flex-start;gap:8px;flex-direction:column;padding:9px 16px; }.status-right { gap:9px; }
+            .mobile-nav-tabs { top:66px;padding:9px 13px; }
+            .main-layout { min-height:calc(100dvh - 155px); }.modules-list { padding:13px; }
+            .hero-banner { padding:22px 18px; }.banner-tags { justify-content:flex-start; }
+            .command-bar { padding:13px 16px; }.command-header { gap:12px; }
+            .command-actions { flex-wrap:wrap; }.btn-wireframe,.btn-cyan-solid { min-height:38px; }
+            .cmd-preview { align-items:flex-start;gap:10px; }.cmd-preview code { white-space:normal;overflow-wrap:anywhere; }
+            .terminal-body { min-height:340px;max-height:none;padding:17px 15px; }
+            .system-telemetry-box { padding:15px 16px; }.telemetry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width:480px) {
+            .brand-caption { letter-spacing:1.3px; }.brand-caption small { font-size:8px;letter-spacing:1.5px; }
+            .sfx-toggle { font-size:9px;padding:7px 8px; }.nav-links a { letter-spacing:.5px; }
+            .status-right { font-size:8px;letter-spacing:1px; }
+            .mobile-tab-btn { font-size:9px;letter-spacing:.8px;padding:10px 5px; }
+            .hero-title-glitch { font-size:22px; }.hero-banner { gap:13px; }
+            .command-actions { display:grid;grid-template-columns:1fr 1fr;width:100%; }.btn-cyan-solid { grid-column:1/-1; }
+            .telemetry-meta { flex-wrap:wrap;gap:8px 13px; }
+        }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important; } }
+
     </style>
 </head>
 <body>
@@ -678,7 +828,7 @@
     <!-- TOP NAVIGATION -->
     <header class="top-nav">
         <a href="index.html" class="brand">
-            <span class="brand-logo">DX08</span>
+            <span class="brand-logo">DX08</span><span class="brand-caption">DARK CYBER XZ<small>RESEARCH DIVISION</small></span>
         </a>
         <div class="nav-controls">
             <button class="sfx-toggle active" id="sfxToggle" onclick="toggleAudio()">[SFX: ACTIVE]</button>
@@ -693,9 +843,9 @@
     <div class="status-strip">
         <div class="status-tag">
             <span class="pulse-dot"></span>
-            <span>// RESEARCH ENVIRONMENT : ONLINE</span>
+            <span>// DARK CYBER XZ : PRIVATE RESEARCH ENVIRONMENT</span>
         </div>
-        <div>NODE: DX-08 // ROOT UID 0</div>
+        <div class="status-right"><span>BLACKSITE / 08</span><i></i><span>NODE DX-08</span><i></i><span>OWNER CONTROLLED</span></div>
     </div>
 
     <!-- MOBILE VIEW SWITCHER -->
@@ -714,8 +864,8 @@
         <!-- LEFT COLUMN: ENVIRONMENTS & ARSENAL -->
         <aside class="modules-panel" id="modulesPanel">
             <div class="panel-heading">
-                <h2 class="hero-title-glitch">ENVIRONMENTS</h2>
-                <p class="hero-subtext">Explore intentionally vulnerable, isolated research environments designed for safe hands-on learning.</p>
+                <div class="section-kicker">01 / ENVIRONMENT DIRECTORY</div><h2 class="hero-title-glitch">THE LABS<span class="title-period">.</span></h2>
+                <p class="hero-subtext">A private collection of research systems, specialist toolchains and controlled environments. Select a module to inspect its interface.</p>
             </div>
 
             <div class="search-box">
@@ -798,7 +948,7 @@
 
             <!-- SYSTEM TELEMETRY BOX (EXACT STYLE OF SCREENSHOT 2) -->
             <div class="system-telemetry-box">
-                <div class="telemetry-title">SYSTEM TELEMETRY</div>
+                <div class="telemetry-title"><span>DX08 / SYSTEM TELEMETRY</span><span class="telemetry-live">LIVE FEED</span></div>
                 <div class="telemetry-grid">
                     <div class="telemetry-row">
                         <span class="label">SYSTEM</span>
