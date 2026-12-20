@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARKXCYBERXZ08 // SYSTEM MODULES & LABS</title>
+    <title>DARKXCYBERXZ08 // WAR ROOM & EXPLOITATION HUD</title>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #030708;
-            --bg-panel: rgba(7, 15, 18, 0.85);
-            --bg-card: rgba(10, 22, 26, 0.7);
-            --border-glow: rgba(0, 255, 136, 0.3);
+            --bg-base: #020507;
+            --bg-panel: rgba(5, 12, 16, 0.88);
+            --bg-card: rgba(8, 18, 22, 0.75);
+            --border-glow: rgba(0, 255, 136, 0.25);
             --border-bright: #00ff88;
             --accent-green: #00ff88;
             --accent-cyan: #00e5ff;
             --accent-red: #ff003c;
             --accent-amber: #ffb700;
             --text-main: #d1f7ea;
-            --text-dim: #5c8273;
+            --text-dim: #527566;
             --font-mono: 'Share Tech Mono', monospace;
             --font-head: 'Orbitron', sans-serif;
             --font-body: 'Rajdhani', sans-serif;
@@ -35,17 +35,16 @@
             font-family: var(--font-body);
             min-height: 100vh;
             background-image: 
-                linear-gradient(rgba(0, 255, 136, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 255, 136, 0.04) 1px, transparent 1px),
-                radial-gradient(ellipse at 50% 10%, rgba(0, 229, 255, 0.12) 0%, transparent 60%),
-                radial-gradient(ellipse at 50% 90%, rgba(0, 0, 0, 0.9) 0%, transparent 80%);
+                linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+                radial-gradient(ellipse at 50% 0%, rgba(0, 229, 255, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.95) 0%, transparent 80%);
             background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
             background-attachment: fixed;
             overflow-x: hidden;
             position: relative;
         }
 
-        /* Ambient scanline */
         body::after {
             content: "";
             position: fixed;
@@ -53,20 +52,20 @@
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 1px, transparent 2px);
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.14), rgba(0,0,0,0.14) 1px, transparent 1px, transparent 2px);
             pointer-events: none;
             z-index: 999;
         }
 
-        /* Top Bar */
+        /* Top Nav */
         .top-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 18px 40px;
-            background: rgba(3, 10, 12, 0.9);
+            padding: 16px 40px;
+            background: rgba(2, 6, 8, 0.95);
             border-bottom: 1px solid var(--border-glow);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 100;
@@ -75,7 +74,7 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             font-family: var(--font-head);
             font-size: 1.25rem;
             letter-spacing: 2px;
@@ -88,13 +87,19 @@
             background: rgba(0, 255, 136, 0.1);
             border: 1px solid var(--accent-green);
             color: var(--accent-green);
-            padding: 3px 8px;
+            padding: 2px 7px;
             border-radius: 3px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
         }
 
         .nav-links {
             display: flex;
-            gap: 25px;
+            gap: 20px;
             align-items: center;
         }
 
@@ -102,8 +107,9 @@
             color: var(--text-dim);
             text-decoration: none;
             font-family: var(--font-mono);
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            letter-spacing: 1px;
         }
 
         .nav-links a:hover, .nav-links a.active {
@@ -111,27 +117,94 @@
             text-shadow: 0 0 8px var(--accent-cyan);
         }
 
-        /* Main Container */
+        .sfx-toggle {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid rgba(0, 229, 255, 0.3);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sfx-toggle:hover {
+            background: var(--accent-cyan);
+            color: #000;
+        }
+
+        /* Container */
         .container {
             max-width: 1440px;
             margin: 0 auto;
-            padding: 35px 30px 80px 30px;
+            padding: 25px 30px 80px 30px;
         }
 
-        /* Hero / Header */
+        /* Telemetry HUD Bar */
+        .hud-status-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-glow);
+            border-radius: 6px;
+            padding: 12px 20px;
+            margin-bottom: 25px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .hud-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-led {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            animation: pulse 1.8s infinite;
+        }
+
+        .stat-led.red {
+            background: var(--accent-red);
+            box-shadow: 0 0 8px var(--accent-red);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .stat-val {
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        /* Header */
         .page-header {
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .page-title {
             font-family: var(--font-head);
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             font-weight: 900;
             letter-spacing: 3px;
             color: #ffffff;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .page-title span {
@@ -142,11 +215,11 @@
         .page-subtitle {
             font-family: var(--font-mono);
             color: var(--text-dim);
-            margin-top: 8px;
-            font-size: 1rem;
+            margin-top: 6px;
+            font-size: 0.95rem;
         }
 
-        /* Search & Category Filter Bar */
+        /* Controls / Filter */
         .filter-controls {
             display: flex;
             flex-wrap: wrap;
@@ -155,7 +228,7 @@
             align-items: center;
             margin-bottom: 25px;
             background: var(--bg-panel);
-            padding: 16px 20px;
+            padding: 14px 20px;
             border: 1px solid var(--border-glow);
             border-radius: 6px;
         }
@@ -163,7 +236,7 @@
         .category-tabs {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .tab-btn {
@@ -171,10 +244,10 @@
             border: 1px solid rgba(0, 255, 136, 0.2);
             color: var(--text-dim);
             font-family: var(--font-mono);
-            font-size: 0.85rem;
-            padding: 8px 16px;
+            font-size: 0.8rem;
+            padding: 7px 14px;
             cursor: pointer;
-            border-radius: 4px;
+            border-radius: 3px;
             transition: all 0.2s;
             letter-spacing: 1px;
         }
@@ -189,25 +262,24 @@
             background: rgba(0, 255, 136, 0.15);
             color: var(--accent-green);
             border-color: var(--accent-green);
-            box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+            box-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
         }
 
         .search-box {
             position: relative;
-            min-width: 280px;
+            min-width: 260px;
         }
 
         .search-box input {
             width: 100%;
-            background: rgba(3, 8, 10, 0.9);
+            background: rgba(2, 6, 8, 0.9);
             border: 1px solid var(--border-glow);
-            padding: 9px 15px 9px 35px;
+            padding: 8px 12px 8px 30px;
             color: var(--accent-green);
             font-family: var(--font-mono);
-            font-size: 0.9rem;
-            border-radius: 4px;
+            font-size: 0.85rem;
+            border-radius: 3px;
             outline: none;
-            transition: border-color 0.2s;
         }
 
         .search-box input:focus {
@@ -218,15 +290,14 @@
         .search-box::before {
             content: ">";
             position: absolute;
-            left: 12px;
+            left: 10px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--accent-green);
             font-family: var(--font-mono);
-            font-weight: bold;
         }
 
-        /* Workspace Grid: Left Modules List, Right Terminal */
+        /* Workspace Grid: Left Selector, Right Console HUD */
         .workspace {
             display: grid;
             grid-template-columns: 380px 1fr;
@@ -240,12 +311,12 @@
             }
         }
 
-        /* Module Selector Panel */
+        /* Modules Panel */
         .modules-panel {
             background: var(--bg-panel);
             border: 1px solid var(--border-glow);
             border-radius: 6px;
-            padding: 20px;
+            padding: 18px;
             max-height: 820px;
             overflow-y: auto;
         }
@@ -260,11 +331,11 @@
 
         .section-label {
             font-family: var(--font-head);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--accent-cyan);
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin: 18px 0 10px 0;
+            margin: 16px 0 10px 0;
             padding-bottom: 5px;
             border-bottom: 1px dashed rgba(0, 229, 255, 0.2);
             display: flex;
@@ -278,7 +349,7 @@
         .module-card {
             background: var(--bg-card);
             border: 1px solid rgba(0, 255, 136, 0.12);
-            padding: 12px 15px;
+            padding: 12px 14px;
             border-radius: 4px;
             margin-bottom: 10px;
             cursor: pointer;
@@ -289,7 +360,7 @@
         .module-card:hover {
             border-color: var(--accent-cyan);
             transform: translateX(4px);
-            background: rgba(0, 229, 255, 0.06);
+            background: rgba(0, 229, 255, 0.05);
         }
 
         .module-card.active {
@@ -319,7 +390,7 @@
         .module-name {
             font-family: var(--font-mono);
             font-weight: bold;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #ffffff;
         }
 
@@ -361,20 +432,33 @@
             line-height: 1.3;
         }
 
-        /* Right Column: Console & Documentation */
+        /* Right Column */
         .display-column {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        /* Root Terminal Container */
+        /* Terminal Shell */
         .terminal-shell {
             background: #010405;
             border: 1px solid var(--border-glow);
             border-radius: 6px;
             box-shadow: 0 0 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 255, 136, 0.1);
             overflow: hidden;
+            position: relative;
+        }
+
+        .terminal-shell::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            border-top: 2px solid var(--accent-green);
+            border-right: 2px solid var(--accent-green);
+            pointer-events: none;
         }
 
         .terminal-bar {
@@ -392,8 +476,8 @@
         }
 
         .dot {
-            width: 11px;
-            height: 11px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
         }
 
@@ -410,7 +494,7 @@
 
         .terminal-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .action-btn {
@@ -418,7 +502,7 @@
             border: 1px solid var(--border-glow);
             color: var(--accent-green);
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             padding: 4px 10px;
             border-radius: 3px;
             cursor: pointer;
@@ -434,7 +518,7 @@
         .terminal-output {
             padding: 20px;
             font-family: var(--font-mono);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             line-height: 1.5;
             color: #a4f4d2;
             min-height: 380px;
@@ -442,18 +526,38 @@
             overflow-y: auto;
             white-space: pre-wrap;
             word-break: break-all;
-            background: rgba(2, 6, 8, 0.95);
+            background: rgba(2, 6, 8, 0.98);
         }
 
-        .terminal-output::-webkit-scrollbar {
-            width: 6px;
-        }
-        .terminal-output::-webkit-scrollbar-thumb {
-            background: rgba(0, 255, 136, 0.25);
-            border-radius: 3px;
+        /* Interactive Command Line Bar at bottom of Terminal */
+        .terminal-cli-input {
+            display: flex;
+            align-items: center;
+            background: #020709;
+            border-top: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 8px 15px;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
         }
 
-        /* Documentation & Execution Guide Cards */
+        .cli-prompt {
+            color: var(--accent-green);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .cli-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.88rem;
+        }
+
+        /* Diagnostics Cards */
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -471,6 +575,18 @@
             border: 1px solid var(--border-glow);
             border-radius: 6px;
             padding: 20px;
+            position: relative;
+        }
+
+        .info-card::before {
+            content: "[HUD]";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
         }
 
         .info-card-header {
@@ -513,26 +629,49 @@
 </head>
 <body>
 
-    <!-- Top Navigation (REMOTE SYNC PERMANENTLY REMOVED) -->
+    <!-- Top Navigation -->
     <header class="top-nav">
         <a href="index.html" class="brand">
             <span>DARKXCYBERXZ08</span>
             <span class="brand-badge">ROOT v2.4</span>
         </a>
-        <nav class="nav-links">
-            <a href="index.html">DASHBOARD</a>
-            <a href="labs.html" class="active">MODULES & LABS</a>
-        </nav>
+        <div class="nav-controls">
+            <button class="sfx-toggle" id="sfxToggle" onclick="toggleAudio()">[SFX: ACTIVE]</button>
+            <nav class="nav-links">
+                <a href="index.html">DASHBOARD</a>
+                <a href="labs.html" class="active">MODULES & LABS</a>
+            </nav>
+        </div>
     </header>
 
     <main class="container">
-        <!-- Header -->
-        <div class="page-header">
-            <h1 class="page-title">SYSTEM <span>MODULES</span> // OPERATIONAL CONSOLE</h1>
-            <p class="page-subtitle">> Select an active framework or module to mount commands, diagnostic telemetry, and runtime telemetry.</p>
+        <!-- Live Telemetry Status Bar -->
+        <div class="hud-status-bar">
+            <div class="hud-stat">
+                <span class="stat-led"></span>
+                <span>STATUS: <span class="stat-val">WAR_ROOM ONLINE</span></span>
+            </div>
+            <div class="hud-stat">
+                <span>GATEWAY: <span class="stat-val" id="hudPing">14ms [STABLE]</span></span>
+            </div>
+            <div class="hud-stat">
+                <span>SOCKETS: <span class="stat-val">1,024 ESTABLISHED</span></span>
+            </div>
+            <div class="hud-stat">
+                <span class="stat-led red"></span>
+                <span>AUDIT DEFCON: <span class="stat-val" style="color: var(--accent-red);">LEVEL-2 [ELEVATED]</span></span>
+            </div>
         </div>
 
-        <!-- Filter / Tabs -->
+        <!-- Header -->
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">SYSTEM <span>MODULES</span> // WAR ROOM CONSOLE</h1>
+                <p class="page-subtitle">> Select any framework to mount active telemetry, dependencies, and automated execution scripts.</p>
+            </div>
+        </div>
+
+        <!-- Category Filters -->
         <div class="filter-controls">
             <div class="category-tabs">
                 <button class="tab-btn active" onclick="filterCategory('all', this)">ALL_MODULES [16]</button>
@@ -547,16 +686,13 @@
             </div>
         </div>
 
-        <!-- Workspace Layout: Left Selector, Right Console HUD -->
+        <!-- Workspace Grid -->
         <div class="workspace">
             <!-- Left Modules List -->
-            <div class="modules-panel" id="modulesList">
-                <!-- Injected via JavaScript -->
-            </div>
+            <div class="modules-panel" id="modulesList"></div>
 
-            <!-- Right Terminal & Execution Panels -->
+            <!-- Right Terminal HUD -->
             <div class="display-column">
-                <!-- Terminal Shell -->
                 <div class="terminal-shell">
                     <div class="terminal-bar">
                         <div class="terminal-dots">
@@ -571,19 +707,25 @@
                             <button class="action-btn" onclick="clearTerminal()">CLEAR</button>
                         </div>
                     </div>
-                    <pre class="terminal-output" id="terminalOutput">> [READY] Select any framework from the left hierarchy to mount...</pre>
+                    <pre class="terminal-output" id="terminalOutput">> [READY] Terminal stream ready. Select any module...</pre>
+                    
+                    <!-- Interactive CLI Input -->
+                    <div class="terminal-cli-input">
+                        <span class="cli-prompt">root@DX08:~#</span>
+                        <input type="text" class="cli-input" id="cliCommandInput" placeholder="Type 'help', 'tools', 'mount <name>', or 'clear'..." onkeydown="handleCliCommand(event)">
+                    </div>
                 </div>
 
                 <!-- Info Cards -->
                 <div class="info-grid">
                     <div class="info-card">
-                        <div class="info-card-header">RUNTIME SETUP & TROUBLESHOOTING</div>
-                        <div class="guide-box" id="guideSetup">Select a module to view environment dependencies and execution flags.</div>
-                        <div class="guide-box troubleshoot-box" id="guideTroubleshoot">Common dependency and execution fixes will populate here.</div>
+                        <div class="info-card-header">RUNTIME SETUP & EXCEPTION FIXES</div>
+                        <div class="guide-box" id="guideSetup">Select a module to inspect setup directives.</div>
+                        <div class="guide-box troubleshoot-box" id="guideTroubleshoot">Technical error logs and resolution commands will mount here.</div>
                     </div>
                     <div class="info-card">
-                        <div class="info-card-header">AUDIT IMPACT & HARDENING</div>
-                        <div class="guide-box impact-box" id="guideImpact">Audit scope and defensive mitigation guidelines.</div>
+                        <div class="info-card-header">AUDIT IMPACT & DEFENSIVE MITIGATION</div>
+                        <div class="guide-box impact-box" id="guideImpact">Security analysis and defensive hardening procedures.</div>
                     </div>
                 </div>
             </div>
@@ -591,12 +733,47 @@
     </main>
 
     <script>
+        // Web Audio API Cyber SFX Generator (Zero External MP3 Files Needed)
+        let audioCtx = null;
+        let sfxEnabled = true;
+
+        function playBeep(freq = 800, type = 'sine', duration = 0.05) {
+            if (!sfxEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function toggleAudio() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('sfxToggle').innerText = sfxEnabled ? "[SFX: ACTIVE]" : "[SFX: MUTED]";
+            if (sfxEnabled) playBeep(1200, 'square', 0.08);
+        }
+
+        // Live Telemetry Jitter Effect
+        setInterval(() => {
+            const p = Math.floor(Math.random() * 8) + 11;
+            document.getElementById('hudPing').innerText = `${p}ms [STABLE]`;
+        }, 3000);
+
+        // System Database
         const DB = {
             ai_core: {
                 name: "DX08 Neural AI Core",
                 category: "core",
                 tag: "core",
-                desc: "Autonomous reasoning engine for network triage, log aggregation, and triage automation.",
+                desc: "Autonomous reasoning engine for network triage, log aggregation, and anomaly triage automation.",
                 output: `[+] Booting DX08 Neural Core v4.2...\n[*] Memory pool: 16384MB Allocated (CUDA Compute: Enabled)\n[*] Model weights: loaded /opt/dx08/weights/neural_core.bin\n[*] Binding local inference pipeline: unix:///var/run/dx08_core.sock\n[*] Ingesting system telemetry...\n[+] Socket initialized on /var/run/dx08_core.sock\n[+] All heuristic nodes operational.`,
                 setup: `git clone https://github.com/darkxcyberxz08/ai-core.git\ncd ai-core\npython3 -m venv venv\nsource venv/bin/activate\npip install torch transformers fastapi uvicorn`,
                 troubleshoot: `ERROR: CUDA out of memory on device 0.\nFIX: export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128 && ulimit -v unlimited\nERROR: Socket permission denied: /var/run/dx08_core.sock\nFIX: sudo chmod 660 /var/run/dx08_core.sock && sudo chown root:adm /var/run/dx08_core.sock`,
@@ -703,12 +880,7 @@ Parameter: id (GET)
                 category: "offensive",
                 tag: "offensive",
                 desc: "Automated multi-template portal engine for internal staff security assessments and phishing audits.",
-                output: `[*] Initializing server framework...
-[*] Interface bound: 0.0.0.0:8080
-[*] Protocol: HTTP/1.1
-[*] Web engine daemon online.
-[*] Tunnel ingress route: ACTIVE
-[*] Listening for inbound requests...`,
+                output: `[*] Initializing server framework...\n[*] Interface bound: 0.0.0.0:8080\n[*] Protocol: HTTP/1.1\n[*] Web engine daemon online.\n[*] Tunnel ingress route: ACTIVE\n[*] Listening for inbound requests...`,
                 setup: `git clone --depth=1 https://github.com/htr-tech/zphisher.git\ncd zphisher\nbash zphisher.sh`,
                 troubleshoot: `ERROR: php: command not found\nFIX: sudo apt update && sudo apt install -y php-cli php-curl\nERROR: Ingress tunnel failed to allocate external route.\nFIX: Ensure WAN tunnel binary is present: sudo apt install -y cloudflared && cloudflared --version`,
                 impact: `IMPACT: Evaluates employee resilience against rogue landing portals and credential theft.\nREMEDIATION: Deploy FIDO2/WebAuthn hardware tokens and configure strict email SPF/DKIM/DMARC alignment.`,
@@ -794,7 +966,30 @@ Parameter: id (GET)
         };
 
         let currentActiveKey = 'sqlmap';
+        let typingTimeout = null;
 
+        // Stream Terminal Output
+        function streamOutput(text) {
+            const out = document.getElementById('terminalOutput');
+            out.innerText = '';
+            clearTimeout(typingTimeout);
+            playBeep(900, 'square', 0.04);
+
+            let i = 0;
+            const lines = text.split('\n');
+            function typeNextLine() {
+                if (i < lines.length) {
+                    out.innerText += (i > 0 ? '\n' : '') + lines[i];
+                    out.scrollTop = out.scrollHeight;
+                    i++;
+                    playBeep(400 + (i * 25), 'sine', 0.015);
+                    typingTimeout = setTimeout(typeNextLine, 22);
+                }
+            }
+            typeNextLine();
+        }
+
+        // Render Modules List
         function renderModules(filter = 'all', search = '') {
             const container = document.getElementById('modulesList');
             container.innerHTML = '';
@@ -846,6 +1041,7 @@ Parameter: id (GET)
             });
         }
 
+        // Select Module
         function selectModule(key) {
             currentActiveKey = key;
             const data = DB[key];
@@ -855,24 +1051,29 @@ Parameter: id (GET)
             event.currentTarget?.classList.add('active');
 
             document.getElementById('terminalHeader').innerText = `root@DARKXCYBERXZ08:~# [${data.name.toUpperCase()}]`;
-            document.getElementById('terminalOutput').innerText = data.output;
+            streamOutput(data.output);
             document.getElementById('guideSetup').innerText = `[SETUP / DEPENDENCIES]\n${data.setup}`;
             document.getElementById('guideTroubleshoot').innerText = `[RUNTIME ERRORS & RESOLUTION]\n${data.troubleshoot}`;
             document.getElementById('guideImpact').innerText = `[ASSESSMENT IMPACT & MITIGATION]\n${data.impact}`;
         }
 
+        // Filter Categories
         function filterCategory(cat, btn) {
+            playBeep(1100, 'triangle', 0.05);
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderModules(cat, document.getElementById('searchInput').value);
         }
 
+        // Search
         function handleSearch() {
             const query = document.getElementById('searchInput').value;
             renderModules('all', query);
         }
 
+        // Copy Terminal
         function copyTerminalOutput() {
+            playBeep(1400, 'sine', 0.08);
             const text = document.getElementById('terminalOutput').innerText;
             navigator.clipboard.writeText(text).then(() => {
                 const btn = event.currentTarget;
@@ -882,7 +1083,9 @@ Parameter: id (GET)
             });
         }
 
+        // Download Script
         function downloadCurrentScript() {
+            playBeep(700, 'square', 0.1);
             const data = DB[currentActiveKey];
             if (!data || !data.script) return;
 
@@ -897,10 +1100,53 @@ Parameter: id (GET)
             window.URL.revokeObjectURL(url);
         }
 
+        // Clear
         function clearTerminal() {
-            document.getElementById('terminalOutput').innerText = "> Console cleared. Select a module from the hierarchy to reload.";
+            playBeep(500, 'sine', 0.05);
+            clearTimeout(typingTimeout);
+            document.getElementById('terminalOutput').innerText = "> Console cleared. Awaiting operator input...";
         }
 
+        // Interactive Terminal CLI Input
+        function handleCliCommand(e) {
+            if (e.key === 'Enter') {
+                const val = e.target.value.trim().toLowerCase();
+                e.target.value = '';
+                if (!val) return;
+
+                playBeep(1000, 'square', 0.04);
+                const out = document.getElementById('terminalOutput');
+
+                if (val === 'clear' || val === 'cls') {
+                    clearTerminal();
+                } else if (val === 'help') {
+                    out.innerText += `\n\n[COMMANDS]:\n- tools          : List all registered modules\n- mount <name>   : Mount module (e.g. 'mount nmap')\n- clear / cls    : Clear terminal\n- ping           : Query gateway heartbeat\n- whoami         : Display active operator credentials`;
+                    out.scrollTop = out.scrollHeight;
+                } else if (val === 'tools') {
+                    out.innerText += `\n\n[ACTIVE REGISTRY]:\n${Object.keys(DB).join(', ')}`;
+                    out.scrollTop = out.scrollHeight;
+                } else if (val.startsWith('mount ')) {
+                    const target = val.split(' ')[1];
+                    if (DB[target]) {
+                        selectModule(target);
+                    } else {
+                        out.innerText += `\n[!] Unknown module: '${target}'. Type 'tools' for active list.`;
+                        out.scrollTop = out.scrollHeight;
+                    }
+                } else if (val === 'ping') {
+                    out.innerText += `\n64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.012 ms`;
+                    out.scrollTop = out.scrollHeight;
+                } else if (val === 'whoami') {
+                    out.innerText += `\nroot (operator uid=0 gid=0 groups=0(root),27(sudo))`;
+                    out.scrollTop = out.scrollHeight;
+                } else {
+                    out.innerText += `\n[!] Command not recognized: '${val}'. Type 'help' for instructions.`;
+                    out.scrollTop = out.scrollHeight;
+                }
+            }
+        }
+
+        // Init
         window.addEventListener('DOMContentLoaded', () => {
             renderModules();
             selectModule('sqlmap');
