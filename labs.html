@@ -27,14 +27,12 @@
             --font-display: 'Orbitron', sans-serif;
             --font-mono: 'Share Tech Mono', monospace;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
-
         body {
             background-color: var(--bg-base);
             color: var(--text-main);
@@ -49,7 +47,6 @@
                 linear-gradient(90deg, rgba(8, 45, 64, 0.4) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
         }
-
         /* TOP NAVIGATION */
         .top-nav {
             display: flex;
@@ -63,14 +60,12 @@
             top: 0;
             z-index: 100;
         }
-
         .brand {
             display: flex;
             align-items: center;
             gap: 12px;
             text-decoration: none;
         }
-
         .brand-logo {
             font-family: var(--font-display);
             color: var(--cyan);
@@ -79,13 +74,11 @@
             letter-spacing: 2px;
             text-shadow: 0 0 10px var(--cyan-glow);
         }
-
         .nav-controls {
             display: flex;
             align-items: center;
             gap: 12px;
         }
-
         .sfx-toggle {
             background: transparent;
             border: 1px solid var(--border);
@@ -97,18 +90,15 @@
             letter-spacing: 1px;
             transition: all 0.2s ease;
         }
-
         .sfx-toggle:hover, .sfx-toggle.active {
             border-color: var(--cyan);
             color: var(--cyan);
             box-shadow: 0 0 10px var(--cyan-dim);
         }
-
         .nav-links {
             display: flex;
             gap: 8px;
         }
-
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
@@ -119,13 +109,11 @@
             border: 1px solid transparent;
             transition: all 0.2s ease;
         }
-
         .nav-links a:hover, .nav-links a.active {
             color: var(--cyan);
             border-color: var(--border);
             background: rgba(0, 229, 255, 0.04);
         }
-
         /* SUB-HEADER STATUS BAR */
         .status-strip {
             padding: 10px 28px;
@@ -138,13 +126,11 @@
             color: var(--text-muted);
             letter-spacing: 1.5px;
         }
-
         .status-tag {
             display: flex;
             align-items: center;
             gap: 8px;
         }
-
         .pulse-dot {
             width: 8px;
             height: 8px;
@@ -153,17 +139,14 @@
             box-shadow: 0 0 10px var(--cyan);
             animation: pulse 1.8s infinite;
         }
-
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.85); }
         }
-
         /* MOBILE TABS SWITCHER */
         .mobile-nav-tabs {
             display: none;
         }
-
         /* MAIN HUD LAYOUT */
         .main-layout {
             display: grid;
@@ -171,7 +154,6 @@
             height: calc(100vh - 95px);
             height: calc(100dvh - 95px);
         }
-
         /* LEFT PANEL: ENVIRONMENTS & MODULES ARSENAL */
         .modules-panel {
             background: var(--bg-panel);
@@ -180,12 +162,10 @@
             flex-direction: column;
             overflow: hidden;
         }
-
         .panel-heading {
             padding: 20px 24px 12px;
             border-bottom: 1px solid var(--border);
         }
-
         .hero-title-glitch {
             font-family: var(--font-display);
             font-size: 24px;
@@ -195,20 +175,17 @@
             text-transform: uppercase;
             margin-bottom: 6px;
         }
-
         .hero-subtext {
             font-size: 12px;
             color: var(--text-muted);
             line-height: 1.5;
             letter-spacing: 0.5px;
         }
-
         .search-box {
             padding: 12px 24px;
             border-bottom: 1px solid var(--border);
             background: #010710;
         }
-
         .search-box input {
             width: 100%;
             background: var(--bg-input);
@@ -221,12 +198,10 @@
             transition: all 0.2s;
             letter-spacing: 1px;
         }
-
         .search-box input:focus {
             border-color: var(--cyan);
             box-shadow: 0 0 12px var(--cyan-dim);
         }
-
         .category-chips {
             display: flex;
             gap: 8px;
@@ -236,9 +211,7 @@
             background: rgba(1, 6, 14, 0.8);
             scrollbar-width: none;
         }
-
         .category-chips::-webkit-scrollbar { display: none; }
-
         .chip {
             background: transparent;
             border: 1px solid var(--border);
@@ -251,13 +224,11 @@
             letter-spacing: 1px;
             transition: all 0.2s ease;
         }
-
         .chip:hover, .chip.active {
             color: var(--cyan);
             border-color: var(--cyan);
             background: var(--cyan-dim);
         }
-
         .modules-list {
             flex: 1;
             overflow-y: auto;
@@ -266,7 +237,6 @@
             flex-direction: column;
             gap: 12px;
         }
-
         /* CARD STYLE EXACTLY FROM USER'S SCREENSHOT 1 */
         .module-item {
             background: var(--bg-card);
@@ -276,18 +246,15 @@
             transition: all 0.2s ease;
             position: relative;
         }
-
         .module-item:hover {
             border-color: rgba(0, 229, 255, 0.4);
             background: var(--bg-card-hover);
         }
-
         .module-item.active {
             border-color: var(--cyan);
             background: #041427;
             box-shadow: 0 0 20px rgba(0, 229, 255, 0.15), inset 3px 0 0 var(--cyan);
         }
-
         .card-badge {
             display: inline-block;
             font-family: var(--font-mono);
@@ -299,7 +266,6 @@
             letter-spacing: 1.5px;
             background: rgba(0, 229, 255, 0.02);
         }
-
         .card-title {
             font-family: var(--font-display);
             font-size: 17px;
@@ -309,19 +275,16 @@
             text-transform: uppercase;
             margin-bottom: 8px;
         }
-
         .module-item.active .card-title {
             color: var(--cyan);
             text-shadow: 0 0 10px var(--cyan-glow);
         }
-
         .card-desc {
             font-size: 12px;
             color: var(--text-muted);
             line-height: 1.5;
             margin-bottom: 14px;
         }
-
         .card-footer-env {
             display: flex;
             align-items: center;
@@ -331,7 +294,6 @@
             letter-spacing: 1.5px;
             text-transform: uppercase;
         }
-
         .card-footer-env .dot {
             width: 6px;
             height: 6px;
@@ -339,7 +301,6 @@
             border-radius: 50%;
             box-shadow: 0 0 8px var(--cyan);
         }
-
         /* RIGHT PANEL: LIVE CONSOLE & TELEMETRY */
         .console-panel {
             background: var(--bg-base);
@@ -347,7 +308,6 @@
             flex-direction: column;
             overflow: hidden;
         }
-
         .hero-banner {
             padding: 24px 28px;
             border-bottom: 1px solid var(--border);
@@ -357,7 +317,6 @@
             align-items: flex-start;
             gap: 20px;
         }
-
         .banner-left h1 {
             font-family: var(--font-display);
             font-size: 22px;
@@ -369,7 +328,6 @@
             align-items: center;
             gap: 12px;
         }
-
         .banner-left p {
             font-size: 12px;
             color: var(--text-muted);
@@ -377,12 +335,10 @@
             line-height: 1.6;
             letter-spacing: 0.5px;
         }
-
         .banner-tags {
             display: flex;
             gap: 10px;
         }
-
         .tag-pill {
             border: 1px solid var(--border);
             padding: 6px 12px;
@@ -391,11 +347,9 @@
             letter-spacing: 1px;
             background: #01060e;
         }
-
         .tag-pill strong {
             color: var(--cyan);
         }
-
         /* COMMAND ACTION BAR */
         .command-bar {
             padding: 14px 28px;
@@ -405,7 +359,6 @@
             flex-direction: column;
             gap: 10px;
         }
-
         .command-header {
             display: flex;
             justify-content: space-between;
@@ -414,12 +367,10 @@
             color: var(--text-muted);
             letter-spacing: 1.5px;
         }
-
         .command-actions {
             display: flex;
             gap: 10px;
         }
-
         /* WIREFRAME SECONDARY BUTTON (FROM SCREENSHOT 2) */
         .btn-wireframe {
             background: rgba(0, 229, 255, 0.02);
@@ -433,13 +384,11 @@
             cursor: pointer;
             transition: all 0.2s ease;
         }
-
         .btn-wireframe:hover {
             border-color: var(--cyan);
             box-shadow: 0 0 12px var(--cyan-dim);
             background: rgba(0, 229, 255, 0.08);
         }
-
         /* SOLID CYAN PRIMARY BUTTON (FROM SCREENSHOT 2 "ENTER THE LAB") */
         .btn-cyan-solid {
             background: var(--cyan);
@@ -454,13 +403,11 @@
             box-shadow: 0 0 20px var(--cyan-glow);
             transition: all 0.2s ease;
         }
-
         .btn-cyan-solid:hover {
             background: #33ecff;
             box-shadow: 0 0 28px rgba(0, 229, 255, 0.7);
             transform: translateY(-1px);
         }
-
         .cmd-preview {
             background: #000308;
             border: 1px solid var(--border);
@@ -474,7 +421,6 @@
             overflow-x: auto;
             letter-spacing: 1px;
         }
-
         /* TERMINAL BUFFER */
         .terminal-container {
             flex: 1;
@@ -484,7 +430,6 @@
             overflow: hidden;
             position: relative;
         }
-
         .terminal-header {
             display: flex;
             justify-content: space-between;
@@ -496,7 +441,6 @@
             color: var(--text-muted);
             letter-spacing: 1.5px;
         }
-
         .terminal-body {
             flex: 1;
             overflow-y: auto;
@@ -507,27 +451,23 @@
             background: #000205;
             scroll-behavior: smooth;
         }
-
         .log-line {
             display: flex;
             gap: 12px;
             margin-bottom: 4px;
             word-break: break-all;
         }
-
         .log-time {
             color: #2b4f62;
             user-select: none;
             min-width: 65px;
         }
-
         .log-text { flex: 1; }
         .log-info { color: var(--cyan); }
         .log-success { color: #00ffaa; }
         .log-warning { color: var(--warning); }
         .log-danger { color: var(--danger); }
         .log-dim { color: var(--text-muted); }
-
         .cli-prompt-container {
             display: flex;
             align-items: center;
@@ -536,14 +476,12 @@
             padding: 10px 20px;
             gap: 12px;
         }
-
         .cli-symbol {
             color: var(--cyan);
             font-weight: 700;
             font-size: 13px;
             user-select: none;
         }
-
         .cli-input {
             flex: 1;
             background: transparent;
@@ -554,7 +492,6 @@
             font-size: 13px;
             letter-spacing: 1px;
         }
-
         /* SYSTEM TELEMETRY BOX EXACTLY FROM SCREENSHOT 2 */
         .system-telemetry-box {
             background: #010812;
@@ -562,7 +499,6 @@
             border-left: 3px solid var(--cyan);
             padding: 16px 24px;
         }
-
         .telemetry-title {
             font-family: var(--font-display);
             font-size: 12px;
@@ -571,14 +507,12 @@
             color: var(--cyan);
             margin-bottom: 12px;
         }
-
         .telemetry-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
             gap: 10px 20px;
             margin-bottom: 12px;
         }
-
         .telemetry-row {
             display: flex;
             justify-content: space-between;
@@ -587,10 +521,8 @@
             border-bottom: 1px dashed rgba(8, 45, 64, 0.6);
             padding-bottom: 4px;
         }
-
         .telemetry-row .label { color: #42697e; }
         .telemetry-row .val { color: var(--cyan); font-weight: 700; }
-
         .telemetry-meta {
             display: flex;
             gap: 20px;
@@ -598,11 +530,9 @@
             color: #3b5f73;
             letter-spacing: 1.5px;
         }
-
         /* ==================================================================== */
         /* RESPONSIVE CSS ENGINE (MOBILE & TABLET AUTO-ADJUSTMENT)              */
         /* ==================================================================== */
-
         @media (max-width: 992px) {
             .mobile-nav-tabs {
                 display: flex;
@@ -614,7 +544,6 @@
                 top: 59px;
                 z-index: 90;
             }
-
             .mobile-tab-btn {
                 flex: 1;
                 padding: 10px;
@@ -628,20 +557,17 @@
                 cursor: pointer;
                 transition: all 0.2s ease;
             }
-
             .mobile-tab-btn.active {
                 background: rgba(0, 229, 255, 0.1);
                 border-color: var(--cyan);
                 color: var(--cyan);
                 box-shadow: 0 0 12px var(--cyan-dim);
             }
-
             .main-layout {
                 grid-template-columns: 1fr;
                 height: auto;
                 min-height: calc(100vh - 120px);
             }
-
             .main-layout.mobile-view-modules .console-panel {
                 display: none !important;
             }
@@ -649,7 +575,6 @@
                 display: flex !important;
                 height: auto;
             }
-
             .main-layout.mobile-view-console .modules-panel {
                 display: none !important;
             }
@@ -657,7 +582,6 @@
                 display: flex !important;
                 height: auto;
             }
-
             .modules-panel { border-right: none; }
             .terminal-body { min-height: 380px; max-height: 520px; }
             .hero-banner { flex-direction: column; padding: 18px 20px; }
@@ -665,14 +589,11 @@
             .command-actions { width: 100%; }
             .btn-wireframe, .btn-cyan-solid { flex: 1; text-align: center; }
         }
-
         /* Scrollbars styling */
         ::-webkit-scrollbar { width: 4px; height: 4px; }
         ::-webkit-scrollbar-track { background: var(--bg-base); }
         ::-webkit-scrollbar-thumb { background: var(--border); }
         ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
-
-
         /* DARK CYBER XZ — BLACKSITE VISUAL IDENTITY LAYER
            Presentation-only overrides. Existing IDs, commands and execution logic remain intact. */
         :root {
@@ -820,11 +741,9 @@
             .telemetry-meta { flex-wrap:wrap;gap:8px 13px; }
         }
         @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important; } }
-
     </style>
 </head>
 <body>
-
     <!-- TOP NAVIGATION -->
     <header class="top-nav">
         <a href="index.html" class="brand">
@@ -838,7 +757,6 @@
             </nav>
         </div>
     </header>
-
     <!-- RESEARCH ENVIRONMENT STATUS STRIP -->
     <div class="status-strip">
         <div class="status-tag">
@@ -847,7 +765,6 @@
         </div>
         <div class="status-right"><span>BLACKSITE / 08</span><i></i><span>NODE DX-08</span><i></i><span>OWNER CONTROLLED</span></div>
     </div>
-
     <!-- MOBILE VIEW SWITCHER -->
     <div class="mobile-nav-tabs" id="mobileNavTabs">
         <button class="mobile-tab-btn active" id="mobTabModules" onclick="switchMobileTab('modules')">
@@ -857,21 +774,17 @@
             ⚡ TERMINAL & TELEMETRY
         </button>
     </div>
-
     <!-- MAIN WAR ROOM HUD LAYOUT -->
     <div class="main-layout mobile-view-modules" id="mainLayout">
-
         <!-- LEFT COLUMN: ENVIRONMENTS & ARSENAL -->
         <aside class="modules-panel" id="modulesPanel">
             <div class="panel-heading">
                 <div class="section-kicker">01 / ENVIRONMENT DIRECTORY</div><h2 class="hero-title-glitch">THE LABS<span class="title-period">.</span></h2>
                 <p class="hero-subtext">A private collection of research systems, specialist toolchains and controlled environments. Select a module to inspect its interface.</p>
             </div>
-
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="SEARCH LABS, PAYLOADS, NODES..." oninput="filterModules()">
             </div>
-
             <div class="category-chips">
                 <button class="chip active" onclick="setCategory('all', this)">ALL (16)</button>
                 <button class="chip" onclick="setCategory('core', this)">AI LAB</button>
@@ -880,12 +793,10 @@
                 <button class="chip" onclick="setCategory('custom', this)">CUSTOM LAB</button>
                 <button class="chip" onclick="setCategory('advanced', this)">ADVANCED</button>
             </div>
-
             <div class="modules-list" id="modulesList">
                 <!-- Dynamically populated -->
             </div>
         </aside>
-
         <!-- RIGHT COLUMN: ACTIVE CONSOLE, TERMINAL & SYSTEM TELEMETRY -->
         <main class="console-panel" id="consolePanel">
             
@@ -900,7 +811,6 @@
                     <div class="tag-pill">STATUS: <strong id="heroStatus">ISOLATED</strong></div>
                 </div>
             </div>
-
             <!-- Command Action Bar -->
             <div class="command-bar">
                 <div class="command-header">
@@ -916,14 +826,12 @@
                     <span style="font-size: 11px; color: var(--text-muted);" id="syntaxTag">STANDBY</span>
                 </div>
             </div>
-
             <!-- Terminal Buffer -->
             <div class="terminal-container">
                 <div class="terminal-header">
                     <div>DARKXCYBERXZ08 TERMINAL BUFFER (TTY-1)</div>
                     <div id="terminalStatus" style="color: var(--cyan);">ONLINE // READY</div>
                 </div>
-
                 <div class="terminal-body" id="terminalBody">
                     <div class="log-line">
                         <span class="log-time">[BOOT]</span>
@@ -938,14 +846,12 @@
                         <span class="log-text log-dim">Select an environment card or trigger 'ENTER THE LAB' to begin execution.</span>
                     </div>
                 </div>
-
                 <!-- CLI Input -->
                 <div class="cli-prompt-container">
                     <span class="cli-symbol">dx08@root:~#</span>
                     <input type="text" class="cli-input" id="cliInput" placeholder="Enter command (e.g. help, run, clear, mount nmap)..." onkeydown="handleCliInput(event)">
                 </div>
             </div>
-
             <!-- SYSTEM TELEMETRY BOX (EXACT STYLE OF SCREENSHOT 2) -->
             <div class="system-telemetry-box">
                 <div class="telemetry-title"><span>DX08 / SYSTEM TELEMETRY</span><span class="telemetry-live">LIVE FEED</span></div>
@@ -981,33 +887,27 @@
                     <span>SIG: 98.6%</span>
                 </div>
             </div>
-
         </main>
     </div>
-
     <script>
         /* AUDIO SYNTHESIZER */
         let audioEnabled = true;
         let audioCtx = null;
-
         function initAudio() {
             if (!audioCtx) {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 if (AudioContext) audioCtx = new AudioContext();
             }
         }
-
         function playSfx(type) {
             if (!audioEnabled) return;
             initAudio();
             if (!audioCtx) return;
-
             const now = audioCtx.currentTime;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-
             if (type === 'click') {
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(800, now);
@@ -1033,7 +933,6 @@
                 osc.stop(now + 0.02);
             }
         }
-
         function toggleAudio() {
             audioEnabled = !audioEnabled;
             const btn = document.getElementById('sfxToggle');
@@ -1043,7 +942,6 @@
             }
             if (audioEnabled) playSfx('click');
         }
-
         /* 16 LABS & MODULES DATABASE */
         const DB = {
             ai_core: {
@@ -1301,19 +1199,15 @@
                 ]
             }
         };
-
         let activeModule = 'ai_core';
         let activeCategory = 'all';
         let isRunning = false;
-
         function switchMobileTab(view) {
             const layout = document.getElementById('mainLayout');
             const tabMods = document.getElementById('mobTabModules');
             const tabCons = document.getElementById('mobTabConsole');
             if (!layout || !tabMods || !tabCons) return;
-
             playSfx('click');
-
             if (view === 'modules') {
                 layout.classList.remove('mobile-view-console');
                 layout.classList.add('mobile-view-modules');
@@ -1326,20 +1220,16 @@
                 tabMods.classList.remove('active');
             }
         }
-
         function renderModulesList() {
             const container = document.getElementById('modulesList');
             if (!container) return;
-
             const query = (document.getElementById('searchInput')?.value || '').toLowerCase();
             const keys = Object.keys(DB);
             let html = '';
-
             keys.forEach(key => {
                 const item = DB[key];
                 const matchCat = (activeCategory === 'all' || item.category === activeCategory);
                 const matchQuery = (item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || key.toLowerCase().includes(query));
-
                 if (matchCat && matchQuery) {
                     const isActive = (key === activeModule) ? 'active' : '';
                     html += `
@@ -1355,34 +1245,27 @@
                     `;
                 }
             });
-
             container.innerHTML = html || '<div style="padding: 20px; color: var(--text-dim); text-align: center;">No environments match filter.</div>';
         }
-
         function loadModule(key) {
             if (!DB[key]) return;
             activeModule = key;
             playSfx('click');
-
             const item = DB[key];
             document.getElementById('heroTitle').textContent = item.name;
             document.getElementById('heroDesc').textContent = item.desc;
             document.getElementById('heroEngine').textContent = item.engine;
             document.getElementById('heroStatus').textContent = item.status;
             document.getElementById('commandPreview').textContent = item.command;
-
             appendLog(`Mounted research environment: [${item.name}]`, 'info');
             renderModulesList();
-
             if (window.innerWidth <= 992) {
                 switchMobileTab('console');
             }
         }
-
         function filterModules() {
             renderModulesList();
         }
-
         function setCategory(cat, btn) {
             activeCategory = cat;
             playSfx('click');
@@ -1390,11 +1273,9 @@
             btn.classList.add('active');
             renderModulesList();
         }
-
         function appendLog(text, type = 'info') {
             const body = document.getElementById('terminalBody');
             if (!body) return;
-
             const time = new Date().toTimeString().split(' ')[0];
             const div = document.createElement('div');
             div.className = 'log-line';
@@ -1405,7 +1286,6 @@
             body.appendChild(div);
             body.scrollTop = body.scrollHeight;
         }
-
         function clearTerminal() {
             playSfx('click');
             const body = document.getElementById('terminalBody');
@@ -1418,7 +1298,6 @@
                 `;
             }
         }
-
         function copyCommand() {
             playSfx('click');
             const cmd = document.getElementById('commandPreview')?.textContent;
@@ -1437,16 +1316,13 @@
                 });
             }
         }
-
         function runExecution() {
             if (isRunning) return;
             isRunning = true;
             playSfx('exec');
-
             const item = DB[activeModule];
             const btn = document.getElementById('runBtn');
             const status = document.getElementById('terminalStatus');
-
             if (btn) {
                 btn.disabled = true;
                 btn.textContent = 'RUNNING AUDIT...';
@@ -1455,9 +1331,7 @@
                 status.textContent = 'PROCESSING...';
                 status.style.color = 'var(--warning)';
             }
-
             appendLog(`ENTER THE LAB: ${item.command}`, 'warning');
-
             let index = 0;
             const interval = setInterval(() => {
                 if (index < item.logs.length) {
@@ -1480,21 +1354,17 @@
                 }
             }, 420);
         }
-
         function handleCliInput(e) {
             if (e.key === 'Enter') {
                 const input = document.getElementById('cliInput');
                 if (!input) return;
                 const raw = input.value.trim();
                 if (!raw) return;
-
                 appendLog(`dx08@root:~# ${raw}`, 'info');
                 playSfx('click');
                 input.value = '';
-
                 const parts = raw.split(' ');
                 const cmd = parts[0].toLowerCase();
-
                 switch(cmd) {
                     case 'help':
                         appendLog('COMMANDS: help | tools | mount <tool_key> | run | clear | ping | whoami', 'dim');
@@ -1528,7 +1398,6 @@
                 }
             }
         }
-
         setInterval(() => {
             const el = document.getElementById('telemetryLatency');
             if (el) {
@@ -1536,7 +1405,6 @@
                 el.textContent = `${ms}ms`;
             }
         }, 3000);
-
         window.addEventListener('DOMContentLoaded', () => {
             renderModulesList();
             loadModule('ai_core');
