@@ -45,7 +45,6 @@
             position: relative;
         }
 
-        /* Ambient scanline */
         body::after {
             content: "";
             position: fixed;
@@ -58,7 +57,6 @@
             z-index: 999;
         }
 
-        /* Top Bar */
         .top-nav {
             display: flex;
             justify-content: space-between;
@@ -111,14 +109,12 @@
             text-shadow: 0 0 8px var(--accent-cyan);
         }
 
-        /* Main Container */
         .container {
             max-width: 1440px;
             margin: 0 auto;
             padding: 35px 30px 80px 30px;
         }
 
-        /* Hero / Header */
         .page-header {
             margin-bottom: 30px;
         }
@@ -146,7 +142,6 @@
             font-size: 1rem;
         }
 
-        /* Search & Category Filter Bar */
         .filter-controls {
             display: flex;
             flex-wrap: wrap;
@@ -226,7 +221,6 @@
             font-weight: bold;
         }
 
-        /* Workspace Grid: Left Modules List, Right Terminal */
         .workspace {
             display: grid;
             grid-template-columns: 380px 1fr;
@@ -240,7 +234,6 @@
             }
         }
 
-        /* Module Selector Panel */
         .modules-panel {
             background: var(--bg-panel);
             border: 1px solid var(--border-glow);
@@ -361,14 +354,12 @@
             line-height: 1.3;
         }
 
-        /* Right Column: Console & Documentation */
         .display-column {
             display: flex;
             flex-direction: column;
             gap: 20px;
         }
 
-        /* Root Terminal Container */
         .terminal-shell {
             background: #010405;
             border: 1px solid var(--border-glow);
@@ -453,7 +444,6 @@
             border-radius: 3px;
         }
 
-        /* Documentation & Execution Guide Cards */
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -517,7 +507,6 @@
 </head>
 <body>
 
-    <!-- Top Navigation -->
     <header class="top-nav">
         <a href="index.html" class="brand">
             <span>DARKXCYBERXZ08</span>
@@ -531,13 +520,11 @@
     </header>
 
     <main class="container">
-        <!-- Header -->
         <div class="page-header">
             <h1 class="page-title">SYSTEM <span>MODULES</span> // OPERATIONAL CONSOLE</h1>
-            <p class="page-subtitle">> Select an active framework or module to mount commands, diagnostic telemetry, and runtime telemetry.</p>
+            <p class="page-subtitle">> Direct interface to kernel daemons, network sockets, and security analysis telemetry.</p>
         </div>
 
-        <!-- Filter / Tabs -->
         <div class="filter-controls">
             <div class="category-tabs">
                 <button class="tab-btn active" onclick="filterCategory('all', this)">ALL_MODULES [16]</button>
@@ -552,16 +539,10 @@
             </div>
         </div>
 
-        <!-- Workspace Layout -->
         <div class="workspace">
-            <!-- Left Modules List -->
-            <div class="modules-panel" id="modulesList">
-                <!-- Injected via JavaScript -->
-            </div>
+            <div class="modules-panel" id="modulesList"></div>
 
-            <!-- Right Terminal & Execution Panels -->
             <div class="display-column">
-                <!-- Terminal Shell -->
                 <div class="terminal-shell">
                     <div class="terminal-bar">
                         <div class="terminal-dots">
@@ -576,19 +557,18 @@
                             <button class="action-btn" onclick="clearTerminal()">CLEAR</button>
                         </div>
                     </div>
-                    <pre class="terminal-output" id="terminalOutput">> [READY] Select any framework from the left hierarchy to mount...</pre>
+                    <pre class="terminal-output" id="terminalOutput">> [READY] Terminal initialized. Awaiting module selection...</pre>
                 </div>
 
-                <!-- Info Cards -->
                 <div class="info-grid">
                     <div class="info-card">
                         <div class="info-card-header">RUNTIME SETUP & TROUBLESHOOTING</div>
-                        <div class="guide-box" id="guideSetup">Select a module to view environment dependencies and execution flags.</div>
-                        <div class="guide-box troubleshoot-box" id="guideTroubleshoot">Common dependency and execution fixes will populate here.</div>
+                        <div class="guide-box" id="guideSetup">Select a module to inspect setup directives.</div>
+                        <div class="guide-box troubleshoot-box" id="guideTroubleshoot">Technical error logs and resolution commands will mount here.</div>
                     </div>
                     <div class="info-card">
                         <div class="info-card-header">AUDIT IMPACT & HARDENING</div>
-                        <div class="guide-box impact-box" id="guideImpact">Audit scope and defensive mitigation guidelines.</div>
+                        <div class="guide-box impact-box" id="guideImpact">Security analysis and defensive mitigation vectors.</div>
                     </div>
                 </div>
             </div>
@@ -596,179 +576,82 @@
     </main>
 
     <script>
-        // System Database: Complete, Clean, Realistic Output Without Simulation/Educational Disclaimers
         const DB = {
             ai_core: {
                 name: "DX08 Neural AI Core",
                 category: "core",
                 tag: "core",
                 desc: "Autonomous reasoning engine for network triage, log aggregation, and triage automation.",
-                output: `[+] Booting DX08 Neural Core v4.2...
-[*] Memory pool: 16384MB Allocated (CUDA Compute: Enabled)
-[*] Model weights: loaded /opt/dx08/weights/neural_core.bin
-[*] Binding local inference pipeline: unix:///var/run/dx08_core.sock
-[*] Ingesting system telemetry...
-[+] System telemetry stream active. All heuristic nodes operational.
-[+] Ready for queries.`,
+                output: `[+] Booting DX08 Neural Core v4.2...\n[*] Memory pool: 16384MB Allocated (CUDA Compute: Enabled)\n[*] Model weights: loaded /opt/dx08/weights/neural_core.bin\n[*] Binding local inference pipeline: unix:///var/run/dx08_core.sock\n[*] Ingesting system telemetry...\n[+] Socket initialized on /var/run/dx08_core.sock\n[+] All heuristic nodes operational.`,
                 setup: `git clone https://github.com/darkxcyberxz08/ai-core.git\ncd ai-core\npython3 -m venv venv\nsource venv/bin/activate\npip install torch transformers fastapi uvicorn`,
-                troubleshoot: `ERROR: CUDA out of memory.
-FIX: export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128
-ERROR: Socket permission denied.
-FIX: sudo chmod 660 /var/run/dx08_core.sock && sudo chown root:adm /var/run/dx08_core.sock`,
-                impact: `IMPACT: Automates security telemetry parsing and flags anomalies across log formats.
-REMEDIATION: Restrict AI inference socket permissions to root/operator groups and enforce rate limits.`,
-                script: `#!/usr/bin/env python3\nimport socket, sys\nprint("[*] DX08 Core Socket Ingestion Engine")\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.bind(('127.0.0.1', 9999))\ns.listen(5)\nprint("[+] Listening on 127.0.0.1:9999...")\n`
+                troubleshoot: `ERROR: CUDA out of memory on device 0.\nFIX: export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:128 && ulimit -v unlimited\nERROR: Socket permission denied: /var/run/dx08_core.sock\nFIX: sudo chmod 660 /var/run/dx08_core.sock && sudo chown root:adm /var/run/dx08_core.sock`,
+                impact: `IMPACT: Ingests unstructured syslog streams and surfaces unauthorized connection patterns.\nREMEDIATION: Enforce strict IPC permissions and mutual TLS on external REST inference endpoints.`,
+                script: `#!/usr/bin/env python3\nimport socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.bind(('127.0.0.1', 9999))\ns.listen(5)\nprint("[+] Listener active on port 9999")\n`
             },
             nmap: {
                 name: "Nmap Network Scanner",
                 category: "defensive",
                 tag: "defensive",
                 desc: "Industry standard network discovery, port scanning, and OS/service fingerprinting utility.",
-                output: `Starting Nmap 7.94 ( https://nmap.org ) at 2025-01-15 04:20 UTC
-Nmap scan report for target.internal (192.168.1.105)
-Host is up (0.0012s latency).
-Not shown: 994 closed tcp ports (reset)
-PORT     STATE SERVICE       VERSION
-22/tcp   open  ssh           OpenSSH 8.9p1 Ubuntu 3ubuntu0.1
-80/tcp   open  http          nginx 1.18.0 (Ubuntu)
-443/tcp  open  ssl/http      nginx 1.18.0 (Ubuntu)
-3306/tcp open  mysql         MySQL 8.0.32
-Service detection performed. Please report any incorrect results.
-Nmap done: 1 IP address (1 host up) scanned in 4.18 seconds`,
+                output: `Starting Nmap 7.94 ( https://nmap.org ) at 2025-01-15 04:20 UTC\nNmap scan report for 192.168.1.105\nHost is up (0.0012s latency).\nNot shown: 994 closed tcp ports (reset)\nPORT     STATE SERVICE       VERSION\n22/tcp   open  ssh           OpenSSH 8.9p1 Ubuntu 3ubuntu0.1\n80/tcp   open  http          nginx 1.18.0 (Ubuntu)\n443/tcp  open  ssl/http      nginx 1.18.0 (Ubuntu)\n3306/tcp open  mysql         MySQL 8.0.32\nNmap done: 1 IP address (1 host up) scanned in 4.18 seconds`,
                 setup: `sudo apt-get update\nsudo apt-get install -y nmap\nnmap --version`,
-                troubleshoot: `ERROR: Host seems down. If it is really up, but blocking our ping probes, try -Pn
-FIX: nmap -sS -Pn -p- -T4 192.168.1.105
-ERROR: Requires raw-socket root privileges.
-FIX: Run with 'sudo nmap ...' for SYN stealth scans.`,
-                impact: `IMPACT: Identifies unauthorized services, legacy ports, and open attack surfaces.
-REMEDIATION: Implement ingress firewall rules (ufw/iptables) and disable unneeded daemons.`,
-                script: `#!/usr/bin/env bash\nTARGET="\${1:-127.0.0.1}"\necho "[*] Executing SYN Stealth Scan on \${TARGET}..."\nsudo nmap -sS -sV -T4 -p 1-10000 "\${TARGET}" -oN scan_output.txt\n`
+                troubleshoot: `ERROR: Host unreachable / ICMP Echo request dropped.\nFIX: Pass unpinged SYN flag: nmap -sS -Pn -p- -T4 --min-rate 1000 192.168.1.105\nERROR: Operation not permitted (pcap open raw socket failure).\nFIX: Set capabilities: sudo setcap cap_net_raw,cap_net_admin,cap_net_bind_service+eip $(which nmap)`,
+                impact: `IMPACT: Identifies unauthorized exposed services and outdated version footprints.\nREMEDIATION: Enforce default-deny firewall policies on WAN interfaces via iptables or ufw.`,
+                script: `#!/usr/bin/env bash\nTARGET="127.0.0.1"\nsudo nmap -sS -sV -T4 -p 1-10000 "$TARGET" -oN scan_output.txt\n`
             },
             gobuster: {
                 name: "Gobuster URI Bruter",
                 category: "defensive",
                 tag: "defensive",
                 desc: "High-concurrency directory, DNS subdomain, and virtual host enumeration tool in Go.",
-                output: `===============================================================
-Gobuster v3.6
-by OJ Reeves (@TheColonial) & Christian Mehlmauer (@firefart)
-===============================================================
-[+] Url:                     http://target.internal
-[+] Method:                  GET
-[+] Threads:                 20
-[+] Wordlist:                /usr/share/wordlists/dirb/common.txt
-[+] Status codes:            200,204,301,302,307,401,403
-===============================================================
-/admin                (Status: 301) [Size: 178] [--> http://target.internal/admin/]
-/assets               (Status: 301) [Size: 178] [--> http://target.internal/assets/]
-/api                  (Status: 200) [Size: 45]
-/login                (Status: 200) [Size: 1842]
-/robots.txt           (Status: 200) [Size: 84]
-===============================================================
-Finished`,
-                setup: `sudo apt install gobuster -y\n# Or build latest from Go source:\ngo install github.com/OJ/gobuster/v3@latest`,
-                troubleshoot: `ERROR: open /usr/share/wordlists/dirb/common.txt: no such file or directory
-FIX: sudo apt install wordlists dirb
-ERROR: context deadline exceeded (Client.Timeout exceeded while awaiting headers)
-FIX: Lower thread count (-t 10) and extend timeout (--timeout 5s).`,
-                impact: `IMPACT: Uncovers hidden administrative endpoints, backup files (.bak), and API routes.
-REMEDIATION: Enforce strict HTTP 404 responses for non-public paths and disable server indexing.`,
-                script: `#!/usr/bin/env bash\nURL="\${1:-http://127.0.0.1}"\ngobuster dir -u "\${URL}" -w /usr/share/wordlists/dirb/common.txt -t 25 -o dirs.txt\n`
+                output: `===============================================================\nGobuster v3.6\n[+] Url:                     http://192.168.1.105\n[+] Method:                  GET\n[+] Threads:                 30\n[+] Wordlist:                /usr/share/wordlists/dirb/common.txt\n===============================================================\n/admin                (Status: 301) [Size: 178]\n/assets               (Status: 301) [Size: 178]\n/api/v1               (Status: 200) [Size: 45]\n/login                (Status: 200) [Size: 1842]\n/robots.txt           (Status: 200) [Size: 84]\n===============================================================`,
+                setup: `sudo apt install gobuster -y\ngo install github.com/OJ/gobuster/v3@latest`,
+                troubleshoot: `ERROR: open /usr/share/wordlists/dirb/common.txt: no such file or directory\nFIX: sudo apt-get install -y seclists dirb\nERROR: net/http: TLS handshake timeout / connection reset by peer\nFIX: Throttle request concurrency: gobuster dir -u <url> -w <wordlist> -t 10 --delay 150ms`,
+                impact: `IMPACT: Maps unlinked backend directories, staging instances, and source backups (.git, .env).\nREMEDIATION: Restrict sensitive internal paths using Nginx location blocks and require auth tokens.`,
+                script: `#!/usr/bin/env bash\nURL="http://127.0.0.1"\ngobuster dir -u "$URL" -w /usr/share/wordlists/dirb/common.txt -t 25 -o dirs.txt\n`
             },
             nikto: {
                 name: "Nikto Web Vulnerability Scanner",
                 category: "defensive",
                 tag: "defensive",
                 desc: "Performs comprehensive web server tests for dangerous files, outdated software, and misconfigurations.",
-                output: `- Nikto v2.5.0
----------------------------------------------------------------------------
-+ Target IP:          192.168.1.105
-+ Target Hostname:    target.internal
-+ Target Port:        80
-+ Start Time:         2025-01-15 04:22:11 (GMT0)
----------------------------------------------------------------------------
-+ Server: nginx/1.18.0 (Ubuntu)
-+ /: The anti-clickjacking X-Frame-Options header is not present.
-+ /: The X-Content-Type-Options header is not set.
-+ /admin/: Directory indexing found.
-+ /api/v1/: Root endpoint lists debug endpoints.
-+ 7544 requests: 0 error(s) and 4 item(s) reported on host`,
+                output: `- Nikto v2.5.0\n+ Target IP:          192.168.1.105\n+ Target Port:        443 (SSL)\n+ Server: nginx/1.18.0 (Ubuntu)\n+ The anti-clickjacking X-Frame-Options header is not present.\n+ The X-Content-Type-Options header is not set.\n+ Root endpoint exposes unauthenticated debug metrics.\n+ 7544 requests: 0 error(s) and 3 items identified on host`,
                 setup: `sudo apt install nikto -y\nnikto -update`,
-                troubleshoot: `ERROR: Cannot connect to host (SSL negotiation failed)
-FIX: Add the -ssl flag: nikto -h target.internal -port 443 -ssl`,
-                impact: `IMPACT: Detects critical web header omissions, default configs, and vulnerable scripts.
-REMEDIATION: Add security headers (CSP, HSTS, X-Frame-Options) in web server config blocks.`,
-                script: `#!/usr/bin/env bash\nnikto -h "\${1:-http://localhost}" -Tuning 123bde -output nikto_report.txt\n`
+                troubleshoot: `ERROR: SSL negotiation failed / handshake reset.\nFIX: Force modern TLS cipher suites: nikto -h <target> -port 443 -ssl -sslgradual\nERROR: HTTP Proxy routing timeout.\nFIX: Pass proxy parameter: nikto -h <target> -useproxy http://127.0.0.1:8080`,
+                impact: `IMPACT: Identifies absent security response headers and vulnerable embedded server engines.\nREMEDIATION: Inject HSTS, Content-Security-Policy, and X-Frame-Options in web gateway configurations.`,
+                script: `#!/usr/bin/env bash\nnikto -h "http://localhost" -Tuning 123bde -output nikto_report.txt\n`
             },
             enum4linux: {
                 name: "enum4linux SMB Enumerator",
                 category: "defensive",
                 tag: "defensive",
                 desc: "Extracts shares, usernames, password policies, and domain info from Windows/Samba targets.",
-                output: `Starting enum4linux v0.9.1 ( http://labs.portcullis.co.uk/application/enum4linux/ )
-Target ........... 192.168.1.110
-RID Range ........ 500-550,1000-1050
-Workgroup ........ WORKGROUP
-[+] Got domain/workgroup name: WORKGROUP
-[+] Session Check to 192.168.1.110: Success
-[+] Attempting to map shares on 192.168.1.110
-//192.168.1.110/IPC$      Mapping: OK   Listing: DENIED
-//192.168.1.110/public    Mapping: OK   Listing: OK (Anonymous Read)
-[+] Found user: Administrator (RID: 500)
-[+] Found user: Guest (RID: 501)
-[+] Found user: auditor (RID: 1001)`,
+                output: `Starting enum4linux v0.9.1\nTarget ........... 192.168.1.110\nWorkgroup ........ WORKGROUP\n[+] Session Check: Success\n[+] Attempting to map shares on 192.168.1.110\n//192.168.1.110/IPC$      Mapping: OK   Listing: DENIED\n//192.168.1.110/public    Mapping: OK   Listing: OK (Anonymous Read)\n[+] Found user: Administrator (RID: 500)\n[+] Found user: auditor (RID: 1001)`,
                 setup: `sudo apt install enum4linux smbclient samba-common-bin -y`,
-                troubleshoot: `ERROR: NT_STATUS_ACCESS_DENIED or NT_STATUS_LOGON_FAILURE
-FIX: Provide known credentials with -u 'user' -p 'pass'.`,
-                impact: `IMPACT: Exposes anonymous SMB read/write permissions and sensitive network shares.
-REMEDIATION: Set 'restrict anonymous = 2' in smb.conf and enforce SMBv3 signing.`,
-                script: `#!/usr/bin/env bash\nenum4linux -a "\${1:-127.0.0.1}" > smb_enum.txt\n`
+                troubleshoot: `ERROR: NT_STATUS_ACCESS_DENIED on anonymous IPC connection.\nFIX: Specify domain credentials: enum4linux -u 'operator' -p 'P@ssword1' 192.168.1.110\nERROR: Protocol negotiation failed (SMBv1 disabled by remote host).\nFIX: Force modern dialect: smbclient -L //192.168.1.110 --option='client min protocol=SMB2'`,
+                impact: `IMPACT: Exposes anonymous share read permissions and Domain RID user accounts.\nREMEDIATION: Set 'restrict anonymous = 2' in smb.conf and restrict TCP port 445 to VPN boundaries.`,
+                script: `#!/usr/bin/env bash\nenum4linux -a "127.0.0.1" > smb_enum.txt\n`
             },
             searchsploit: {
                 name: "Exploit-DB SearchSploit",
                 category: "defensive",
                 tag: "defensive",
                 desc: "Command-line search engine for Exploit Database archives and vulnerability papers.",
-                output: `--------------------------------------------------------- ---------------------------------
- Exploit Title                                           |  Path
---------------------------------------------------------- ---------------------------------
- OpenSSH 8.9p1 - RegreSSHion Remote Code Execution        | linux/remote/52009.py
- OpenSSH 8.x - Double Free Memory Corruption (PoC)        | multiple/dos/48201.txt
- Nginx 1.18.0 - Buffer Overflow (PoC)                    | linux/remote/49211.c
---------------------------------------------------------- ---------------------------------
-Shellcodes: No Results`,
+                output: `--------------------------------------------------------- ---------------------------------\n Exploit Title                                           |  Path\n--------------------------------------------------------- ---------------------------------\n OpenSSH 8.9p1 - RegreSSHion Remote Code Execution        | linux/remote/52009.py\n Nginx 1.18.0 - Buffer Overflow (PoC)                    | linux/remote/49211.c\n Linux Kernel 5.15 - OverlayFS Local Privilege Escalation | linux/local/51523.txt\n--------------------------------------------------------- ---------------------------------`,
                 setup: `sudo apt update && sudo apt install exploitdb -y\nsearchsploit -u`,
-                troubleshoot: `ERROR: SearchSploit database out of date.
-FIX: Run searchsploit -u to fetch the newest mirror index.`,
-                impact: `IMPACT: Quickly maps identified service versions to known public advisories.
-REMEDIATION: Patch software immediately upon vendor disclosure of CVSS 7.0+ entries.`,
-                script: `#!/usr/bin/env bash\nsearchsploit "\${1:-openssh}" --colour\n`
+                troubleshoot: `ERROR: Local git mirror sync failure during searchsploit -u.\nFIX: sudo git -C /opt/exploitdb fetch --all && sudo git -C /opt/exploitdb reset --hard origin/master\nERROR: Terminfo output display broken.\nFIX: Pass exact title lookup flag: searchsploit -t "Apache 2.4" --colour`,
+                impact: `IMPACT: Quickly maps service banner versioning directly to known CVEs.\nREMEDIATION: Implement automated package update routines (unattended-upgrades) on server instances.`,
+                script: `#!/usr/bin/env bash\nsearchsploit "openssh" --colour\n`
             },
             metasploit: {
                 name: "Metasploit Framework",
                 category: "offensive",
                 tag: "offensive",
                 desc: "Full-scale penetration testing platform for vulnerability validation, listener setup, and triage.",
-                output: `       =[ metasploit v6.3.28-dev                          ]
-+ -- --=[ 2341 exploits - 1218 auxiliary - 413 post       ]
-+ -- --=[ 1387 payloads - 46 encoders - 11 nops           ]
-
-msf6 > use exploit/multi/handler
-[*] Using configured payload generic/shell_reverse_tcp
-msf6 exploit(multi/handler) > set LHOST 0.0.0.0
-LHOST => 0.0.0.0
-msf6 exploit(multi/handler) > set LPORT 4444
-LPORT => 4444
-msf6 exploit(multi/handler) > run
-[*] Started reverse TCP handler on 0.0.0.0:4444
-[*] Handler active. Waiting for connection...`,
-                setup: `curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall\nchmod 755 msfinstall\n./msfinstall\nmsfdb init`,
-                troubleshoot: `ERROR: Failed to connect to database: could not connect to server: Connection refused
-FIX: sudo systemctl start postgresql && msfdb reinit
-ERROR: Handler port 4444 already bound.
-FIX: sudo fuser -k 4444/tcp or change LPORT.`,
-                impact: `IMPACT: Tests security controls by establishing staged handlers and validating exploitability.
-REMEDIATION: Deploy network intrusion detection (Snort/Suricata) and block unauthorized egress ports.`,
+                output: `       =[ metasploit v6.3.28-dev                          ]\n+ -- --=[ 2341 exploits - 1218 auxiliary - 413 post       ]\n+ -- --=[ 1387 payloads - 46 encoders - 11 nops           ]\n\nmsf6 > use exploit/multi/handler\nmsf6 exploit(multi/handler) > set LHOST 0.0.0.0\nLHOST => 0.0.0.0\nmsf6 exploit(multi/handler) > set LPORT 4444\nLPORT => 4444\nmsf6 exploit(multi/handler) > run\n[*] Started reverse TCP handler on 0.0.0.0:4444\n[*] Daemon listening for incoming socket sessions...`,
+                setup: `curl -s https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall\nchmod 755 msfinstall\n./msfinstall\nmsfdb init`,
+                troubleshoot: `ERROR: Failed to connect to database: Connection refused on port 5432.\nFIX: sudo systemctl restart postgresql && msfdb reinit\nERROR: Handler bind failed: Address already in use on 0.0.0.0:4444\nFIX: sudo fuser -k 4444/tcp or assign another listener port (e.g., LPORT 8443)`,
+                impact: `IMPACT: Verifies network exploitability and payload delivery across tested targets.\nREMEDIATION: Deploy network intrusion detection systems (IDS) and terminate unrecognized external reverse shells.`,
                 script: `use exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST 0.0.0.0\nset LPORT 4444\nexploit -j\n`
             },
             sqlmap: {
@@ -776,51 +659,21 @@ REMEDIATION: Deploy network intrusion detection (Snort/Suricata) and block unaut
                 category: "offensive",
                 tag: "offensive",
                 desc: "Automates SQL injection discovery and database management system footprinting.",
-                output: `        ___
-       __H__
- ___ ___["]_____ ___ ___  {1.7.11#stable}
-|_ -| . [']     | .'| . |
-|___|_  [.]_|_|_|__,|  _|
-      |_|V...       |_|   https://sqlmap.org
-
-[12:00:01] [INFO] testing connection to target endpoint
-[12:00:02] [INFO] checking if target is protected by WAF/IPS
-[12:00:02] [INFO] testing parameter 'id' (GET)
-[12:00:03] [INFO] parameter 'id' is dynamic
-[12:00:04] [INFO] parameter 'id' is vulnerable to boolean-based blind injection
----
-Parameter: id (GET)
-    Type: boolean-based blind
-    Title: AND boolean-based blind - WHERE or HAVING clause
-    Payload: id=1 AND 8821=8821
----
-[12:00:05] [INFO] Back-end DBMS: MySQL >= 8.0.0`,
+                output: `[12:00:01] [INFO] Testing connection to target endpoint\n[12:00:02] [INFO] Target parameter 'id' is dynamic\n[12:00:04] [INFO] Target parameter 'id' is vulnerable to boolean-based blind injection\n---\nParameter: id (GET)\n    Type: boolean-based blind\n    Title: AND boolean-based blind - WHERE or HAVING clause\n    Payload: id=1 AND 8821=8821\n---\n[12:00:05] [INFO] Back-end DBMS: MySQL >= 8.0.0`,
                 setup: `git clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev\npython3 sqlmap-dev/sqlmap.py --version`,
-                troubleshoot: `ERROR: target URL responded with 403 Forbidden (WAF Block)
-FIX: Use tamper scripts: --tamper=between,randomcase,space2comment
-ERROR: connection timed out
-FIX: Increase timeout flag: --timeout=15 --retries=3`,
-                impact: `IMPACT: Unauthenticated extraction of database schema, sensitive tables, and records.
-REMEDIATION: Use parameterized prepared statements (PDO/PreparedStatement) for all queries.`,
-                script: `#!/usr/bin/env bash\npython3 sqlmap.py -u "\${1:-http://127.0.0.1/item.php?id=1}" --batch --dbs\n`
+                troubleshoot: `ERROR: 403 Forbidden / Cloudflare or WAF block signature detected.\nFIX: Evade signature filters: python3 sqlmap.py -u <url> --tamper=between,randomcase,space2comment --random-agent\nERROR: Connection reset by peer / read timeout.\nFIX: Extend network thresholds: --timeout=30 --retries=5 --threads=2`,
+                impact: `IMPACT: Unauthenticated extraction of database schema, sensitive tables, and records.\nREMEDIATION: Use parameterized prepared statements (PDO/PreparedStatement) for all queries.`,
+                script: `#!/usr/bin/env bash\npython3 sqlmap.py -u "http://127.0.0.1/item.php?id=1" --batch --dbs\n`
             },
             zphisher: {
                 name: "Zphisher Gateway Engine",
                 category: "offensive",
                 tag: "offensive",
-                desc: "Automated multi-template portal engine for internal staff security assessments and phishing audits.",
-                output: `[*] Initializing server framework...
-[*] Interface bound: 127.0.0.1:8080
-[*] Protocol: HTTP/1.1
-[*] Web engine daemon online.
-[*] Waiting for incoming connections...`,
+                desc: "Multi-template HTTP portal engine for organization security assessments and awareness audits.",
+                output: `[*] Initializing server framework...\n[*] Interface bound: 0.0.0.0:8080\n[*] Protocol: HTTP/1.1\n[*] Web engine daemon online.\n[*] Tunnel ingress route: ACTIVE\n[*] Listening for inbound requests...`,
                 setup: `git clone --depth=1 https://github.com/htr-tech/zphisher.git\ncd zphisher\nbash zphisher.sh`,
-                troubleshoot: `ERROR: PHP not found in system path.
-FIX: sudo apt install php -y
-ERROR: Cloudflared/Ngrok tunnel fails to generate public endpoint.
-FIX: Install cloudflared manually: sudo apt install cloudflared`,
-                impact: `IMPACT: Tests organization susceptibility to credential harvesting and domain spoofing.
-REMEDIATION: Enforce FIDO2/WebAuthn hardware MFA and deploy mail server SPF/DKIM/DMARC policies.`,
+                troubleshoot: `ERROR: php: command not found\nFIX: sudo apt update && sudo apt install -y php-cli php-curl\nERROR: Ingress tunnel failed to allocate external route.\nFIX: Ensure WAN tunnel binary is present: sudo apt install -y cloudflared && cloudflared --version`,
+                impact: `IMPACT: Evaluates employee resilience against rogue landing portals and credential theft.\nREMEDIATION: Deploy FIDO2/WebAuthn hardware tokens and configure strict email SPF/DKIM/DMARC alignment.`,
                 script: `#!/usr/bin/env bash\ncd zphisher && bash zphisher.sh\n`
             },
             hydra: {
@@ -828,65 +681,32 @@ REMEDIATION: Enforce FIDO2/WebAuthn hardware MFA and deploy mail server SPF/DKIM
                 category: "offensive",
                 tag: "offensive",
                 desc: "Fast network login cracker supporting over 50 protocols including SSH, FTP, HTTP-POST, and RDP.",
-                output: `Hydra v9.5 (c) 2023 by van Hauser / THC & David Maciejak
-Hydra starting at 2025-01-15 04:25:02
-[DATA] max 16 tasks per target, 1 target, 1000 login tries in total
-[ATTEMPT] target 192.168.1.105 - login "root" - pass "toor" - 1 of 1000 [child 0]
-[ATTEMPT] target 192.168.1.105 - login "admin" - pass "admin123" - 2 of 1000 [child 1]
-[22][ssh] host: 192.168.1.105   login: operator   password: password2025
-1 of 1 target successfully completed, 1 valid password found`,
+                output: `Hydra v9.5 starting at 2025-01-15 04:25:02\n[DATA] max 16 tasks per target, 1 target, 1000 login tries in total\n[ATTEMPT] target 192.168.1.105 - login "root" - pass "toor"\n[ATTEMPT] target 192.168.1.105 - login "admin" - pass "admin123"\n[22][ssh] host: 192.168.1.105   login: operator   password: password2025\n1 of 1 target successfully completed, 1 valid password found`,
                 setup: `sudo apt install hydra -y`,
-                troubleshoot: `ERROR: Connection refused or host unreachable.
-FIX: Verify target port is active using 'nc -zv <target> <port>'.
-ERROR: Too many connections (Server dropped child).
-FIX: Reduce parallel tasks using -t 4 flag instead of -t 16.`,
-                impact: `IMPACT: Recovers weak, default, or reused credentials across administrative network daemons.
-REMEDIATION: Implement account lockout policies, fail2ban, and disable password-based SSH authentication.`,
-                script: `#!/usr/bin/env bash\nhydra -l operator -P /usr/share/wordlists/rockyou.txt -t 4 "\${1:-127.0.0.1}" ssh\n`
+                troubleshoot: `ERROR: Target SSH daemon disconnecting tasks (MaxStartups threshold exceeded).\nFIX: Reduce concurrent workers: hydra -l operator -P wordlist.txt -t 4 -W 2 <target> ssh\nERROR: Service protocol missing (e.g. RDP/SSL module not compiled).\nFIX: Recompile with libfreerdp: sudo apt install libssl-dev libssh-dev libfreerdp-dev -y`,
+                impact: `IMPACT: Surfaces weak, default, and shared credentials across critical management daemons.\nREMEDIATION: Enforce public-key SSH authentication and implement Fail2ban rate-limiting daemons.`,
+                script: `#!/usr/bin/env bash\nhydra -l operator -P /usr/share/wordlists/rockyou.txt -t 4 "127.0.0.1" ssh\n`
             },
             john: {
                 name: "John the Ripper (JtR)",
                 category: "offensive",
                 tag: "offensive",
                 desc: "Customizable password hash cracker featuring automatic cipher detection and custom permutation rules.",
-                output: `Created directory: /root/.john
-Using default input encoding: UTF-8
-Loaded 1 password hash (bcrypt [Blowfish 32/64 X2])
-Cost 1 (iteration count) is 1024 for all loaded hashes
-Press 'q' or Ctrl-C to abort, almost any other key for status
-masterkey2025    (?)
-1g 0:00:00:04 DONE (2025-01-15 04:26) 0.2227g/s 241.6p/s 241.6c/s 241.6C/s summer..masterkey2025
-Use the "--show" option to display all of the cracked passwords reliably`,
+                output: `Loaded 1 password hash (bcrypt [Blowfish 32/64 X2])\nCost 1 (iteration count) is 1024 for all loaded hashes\nPress 'q' or Ctrl-C to abort, almost any other key for status\nmasterkey2025    (?)\n1g 0:00:00:04 DONE (2025-01-15 04:26) 0.2227g/s 241.6p/s\nUse the "--show" option to display all cracked passwords`,
                 setup: `sudo apt install john -y`,
-                troubleshoot: `ERROR: No password hashes loaded.
-FIX: Ensure file format is valid: 'john --wordlist=pass.txt hashes.txt'
-ERROR: Unknown ciphertext format.
-FIX: Identify hash type with 'hashid' or specify format: '--format=raw-md5'`,
-                impact: `IMPACT: Tests the cryptographic entropy of stored credential hashes and shadow files.
-REMEDIATION: Store passwords using modern memory-hard hashing functions (Argon2id, PBKDF2).`,
+                troubleshoot: `ERROR: No password hashes loaded (unrecognized ciphertext format).\nFIX: Identify cipher format with 'hashid -m <hash>' and pass format explicitly: john --format=sha512crypt hashes.txt\nERROR: Wordlist character encoding error on non-ASCII bytes.\nFIX: Convert source to clean UTF-8: iconv -f ISO-8859-1 -t UTF-8 /usr/share/wordlists/rockyou.txt -o rockyou_clean.txt`,
+                impact: `IMPACT: Demonstrates vulnerabilities in low-entropy passphrases and weak hash algorithms.\nREMEDIATION: Migrate legacy hashes (MD5, SHA1) to modern cryptographic standards like Argon2id.`,
                 script: `#!/usr/bin/env bash\njohn --wordlist=/usr/share/wordlists/rockyou.txt --format=bcrypt hashes.txt\n`
             },
             hashcat: {
                 name: "Hashcat GPU Cracker",
                 category: "offensive",
                 tag: "offensive",
-                desc: "The world's fastest rule-based password recovery engine utilizing OpenCL/CUDA kernel acceleration.",
-                output: `hashcat (v6.2.6) starting...
-OpenCL API (OpenCL 3.0 CUDA 12.2) - Platform #1 [NVIDIA Corporation]
-Device #1: NVIDIA GeForce RTX 3080, 10000/10240 MB, 68MCU
-Hash-Mode: 1000 (NTLM)
-Hashes: 1 digests; 1 unique digests
-Speed.#1.........: 42801.4 MH/s (22.12ms) @ [GPU: 72C, Core:1845MHz]
-b4b9b02e6f09a9bd760f388b67351e2b:Winter2025!
-Approaching final keyspace...
-[s]tatus [p]ause [b]ypass [c]heckpoint [q]uit => Cracked`,
-                setup: `sudo apt install hashcat -y\n# Verify OpenCL driver:\nhashcat -I`,
-                troubleshoot: `ERROR: No OpenCL / CUDA devices found.
-FIX: Install proper drivers: sudo apt install nvidia-cuda-toolkit
-ERROR: Device temperature threshold exceeded.
-FIX: Regulate thermal limits using '--gpu-temp-retain=75'`,
-                impact: `IMPACT: Recovers high-value Active Directory NTLM domain hashes at scale.
-REMEDIATION: Enforce minimum 16-character passphrases and migrate from legacy NTLM to Kerberos.`,
+                desc: "High-speed rule-based password recovery engine utilizing OpenCL/CUDA kernel acceleration.",
+                output: `hashcat (v6.2.6) starting...\nOpenCL API (OpenCL 3.0 CUDA 12.2) - Device: NVIDIA GeForce RTX 3080\nHash-Mode: 1000 (NTLM)\nSpeed.#1.........: 42801.4 MH/s (22.12ms)\nb4b9b02e6f09a9bd760f388b67351e2b:Winter2025!\n[s]tatus [p]ause [b]ypass [q]uit => Cracked`,
+                setup: `sudo apt install hashcat -y\nhashcat -I`,
+                troubleshoot: `ERROR: CL_DEVICE_NOT_FOUND or No OpenCL platform detected.\nFIX: Install hardware CUDA / OpenCL runtimes: sudo apt install nvidia-cuda-toolkit ocl-icd-opencl-dev -y\nERROR: GPU thermal limit tripped (Emergency halt).\nFIX: Enforce fan curve and throttle workload: hashcat -w 2 --gpu-temp-retain=75 -m 1000 ...`,
+                impact: `IMPACT: Quickly cracks Active Directory NTLM password hashes extracted from domain controllers.\nREMEDIATION: Implement minimum 16-character passphrase requirements and disable legacy NTLM authentication.`,
                 script: `#!/usr/bin/env bash\nhashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt\n`
             },
             dx08_phish_core: {
@@ -894,34 +714,21 @@ REMEDIATION: Enforce minimum 16-character passphrases and migrate from legacy NT
                 category: "custom",
                 tag: "custom",
                 desc: "Custom asynchronous webhook dispatcher and session capture pipeline for red-team operations.",
-                output: `[+] DX08 Engine: Initialized
-[*] Protocol: Webhook & Socket Dispatcher
-[*] Target listener: 0.0.0.0:8080
-[*] Session status: ACTIVE
-[*] Handshake pipeline ready.`,
+                output: `[+] DX08 Engine: Initialized\n[*] Protocol: Webhook & Socket Dispatcher\n[*] Target listener: 0.0.0.0:8080\n[*] Session status: ACTIVE\n[*] Handshake pipeline ready.`,
                 setup: `git clone https://github.com/darkxcyberxz08/dx08-phish.git\ncd dx08-phish\npip install aiohttp uvloop certifi`,
-                troubleshoot: `ERROR: Address already in use: 0.0.0.0:8080
-FIX: sudo netstat -nlp | grep 8080 && sudo kill -9 <PID>`,
-                impact: `IMPACT: High-fidelity red-team telemetry and awareness audit simulation.
-REMEDIATION: Implement browser-level threat intelligence feeds and zero-trust conditional access.`,
+                troubleshoot: `ERROR: EADDRINUSE: Address already in use on 0.0.0.0:8080\nFIX: Kill existing process: sudo fuser -k 8080/tcp\nERROR: Max file descriptors exceeded under heavy socket load.\nFIX: Elevate descriptor limits: ulimit -n 65535`,
+                impact: `IMPACT: Assesses organization resilience against session interception and unauthorized webhooks.\nREMEDIATION: Require phishing-resistant MFA keys and restrict inbound webhooks to authorized IP ranges.`,
                 script: `#!/usr/bin/env python3\nimport asyncio\nfrom aiohttp import web\nasync def handle(request):\n    return web.Response(text="DX08 Gateway Online")\napp = web.Application()\napp.add_routes([web.get('/', handle)])\nweb.run_app(app, port=8080)\n`
             },
             dx08_cred_stuffing: {
                 name: "DX08 Account Audit Engine",
                 category: "custom",
                 tag: "custom",
-                desc: "High-throughput credential stuffing and password-spraying testing harness for authorization stress audits.",
-                output: `[*] Loading authentication test dataset...
-[*] Engine threads: 16
-[*] Target endpoint: https://auth.internal.corp/api/v1/login
-[*] Protocol: JSON-RPC over TLS
-[*] Rate-limit compliance: Active (300 req/min)
-[*] Audit log stream ready.`,
+                desc: "High-throughput credential verification testing harness for authorization stress audits.",
+                output: `[*] Loading authentication test dataset...\n[*] Engine concurrency: 32 workers\n[*] Target endpoint: https://auth.internal.network/api/v1/token\n[*] Protocol: JSON-RPC over TLSv1.3\n[*] Audit stream operational.`,
                 setup: `cd /opt/dx08/cred_stuffing\npython3 -m pip install httpx rich pydantic`,
-                troubleshoot: `ERROR: 429 Too Many Requests detected.
-FIX: Increase delay interval: --jitter 2.5 --threads 4`,
-                impact: `IMPACT: Identifies endpoints vulnerable to credential stuffing and distributed brute-force attacks.
-REMEDIATION: Implement CAPTCHA challenges, IP reputation scoring, and adaptive rate-limiting.`,
+                troubleshoot: `ERROR: HTTP 429 Client Error (Too Many Requests / Rate limit tripped).\nFIX: Introduce backoff jitter: python3 audit.py --delay 1.5 --jitter 0.5 --workers 8\nERROR: SSL certificate verification failed on internal self-signed gateway.\nFIX: Provide root CA: export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt`,
+                impact: `IMPACT: Identifies auth routes susceptible to credential stuffing and distributed brute-force attacks.\nREMEDIATION: Deploy IP reputation filtering, progressive CAPTCHA, and anomaly-based account lockouts.`,
                 script: `#!/usr/bin/env python3\nimport httpx\nprint("[*] DX08 Auth Audit Harness Ready")\n`
             },
             process_hollowing: {
@@ -929,44 +736,27 @@ REMEDIATION: Implement CAPTCHA challenges, IP reputation scoring, and adaptive r
                 category: "advanced",
                 tag: "custom",
                 desc: "Windows process memory injection architecture and virtual memory unmapping analysis module.",
-                output: `[*] Target binary: svchost.exe (PID: 2840)
-[*] Suspending thread... [OK]
-[*] Unmapping original image base (ZwUnmapViewOfSection)... [OK]
-[*] Allocating virtual memory in target address space... [OK]
-[*] Writing new section headers... [OK]
-[*] Setting thread context (EIP/RIP)... [OK]
-[*] Resuming thread execution... [OK]
-[+] Process state: Transferred`,
-                setup: `sudo apt install mingw-w64 -y\n# Compile diagnostic memory audit harness:\nx86_64-w64-mingw32-gcc -o hollowing_audit.exe hollowing.c`,
-                troubleshoot: `ERROR: Access Denied on NtUnmapViewOfSection
-FIX: Process requires SeDebugPrivilege elevation or is protected by PPL.`,
-                impact: `IMPACT: Bypasses standard process listing tools by executing payload code inside trusted system processes.
-REMEDIATION: Deploy EDR with kernel hooks (Sysmon Event ID 8 & Event ID 10) to monitor suspicious thread creation.`,
-                script: `// DX08 Diagnostic Process Injection Header\n#include <windows.h>\n#include <stdio.h>\nint main() {\n    printf("[*] Win32 Virtual Memory Harness Active\\n");\n    return 0;\n}\n`
+                output: `[*] Target binary: svchost.exe (PID: 2840)\n[*] Suspending thread... [OK]\n[*] Unmapping original image base (ZwUnmapViewOfSection)... [OK]\n[*] Allocating virtual memory in target address space... [OK]\n[*] Writing new section headers... [OK]\n[*] Setting thread context (EIP/RIP)... [OK]\n[*] Resuming thread execution... [OK]\n[+] Process state: Transferred`,
+                setup: `sudo apt install mingw-w64 -y\nx86_64-w64-mingw32-gcc -o hollowing_audit.exe hollowing.c`,
+                troubleshoot: `ERROR: STATUS_ACCESS_DENIED (0xC0000022) on OpenProcess/ZwUnmapViewOfSection.\nFIX: Ensure token holds SeDebugPrivilege; target process must not be Protected Process Light (PPL).\nERROR: Base address relocation mismatch after VirtualAllocEx.\nFIX: Compile target payload with dynamic base relocations enabled: -Wl,--dynamicbase`,
+                impact: `IMPACT: Assesses defensive EDR detection against memory manipulation inside trusted host processes.\nREMEDIATION: Configure EDR kernel-mode sensors for cross-process thread injections (Sysmon Event ID 8 & 10).`,
+                script: `// DX08 Diagnostic Process Memory Injection Header\n#include <windows.h>\n#include <stdio.h>\nint main() {\n    printf("[*] Win32 Virtual Memory Harness Active\\n");\n    return 0;\n}\n`
             },
             dns_tunneling: {
                 name: "DNS Tunneling Protocol",
                 category: "advanced",
                 tag: "custom",
                 desc: "Encapsulates TCP/IP packets inside recursive DNS TXT and NULL query records for egress analysis.",
-                output: `[*] DNS Tunnel Daemon initialized (iodine/dnscat)
-[*] Listening on UDP:53
-[*] Domain route: tunnel.network.internal
-[*] Encapsulation: Base32 / TXT Record Payload
-[*] MTU: 220 bytes
-[+] Tunnel interface established: tun0 (10.0.0.1)`,
-                setup: `sudo apt install iodine -y\n# Or build dnscat2:\ngit clone https://github.com/iagox86/dnscat2.git`,
-                troubleshoot: `ERROR: Cannot bind to UDP port 53: Address already in use
-FIX: sudo systemctl stop systemd-resolved`,
-                impact: `IMPACT: Exfiltrates data over firewalls that blindly permit outbound DNS lookups.
-REMEDIATION: Configure DNS sinkholing, restrict outbound port 53 to internal forwarders, and log anomalous TXT lookups.`,
-                script: `#!/usr/bin/env bash\nsudo iodined -f -c -P secretpass 10.0.0.1 tunnel.network.internal\n`
+                output: `[*] DNS Tunnel Daemon initialized\n[*] Listening on UDP:53\n[*] Domain route: tunnel.domain.network\n[*] Encapsulation: Base32 / TXT Record Payload\n[*] MTU: 220 bytes\n[+] Tunnel interface established: tun0 (10.0.0.1)`,
+                setup: `sudo apt install iodine -y\ngit clone https://github.com/iagox86/dnscat2.git`,
+                troubleshoot: `ERROR: Cannot bind to UDP port 53: Address already in use.\nFIX: Disable local stub resolver binding: sudo systemctl stop systemd-resolved\nERROR: Packet fragmentation / High latency packet drops over WAN.\nFIX: Lower MTU packet threshold: sudo ifconfig tun0 mtu 1100`,
+                impact: `IMPACT: Exposes covert data egress paths over firewalls permitting unrestricted outbound UDP/53.\nREMEDIATION: Route all outbound DNS through internal recursive forwarders and analyze abnormal query lengths.`,
+                script: `#!/usr/bin/env bash\nsudo iodined -f -c -P secretpass 10.0.0.1 tunnel.domain.network\n`
             }
         };
 
         let currentActiveKey = 'ai_core';
 
-        // Render Modules List
         function renderModules(filter = 'all', search = '') {
             const container = document.getElementById('modulesList');
             container.innerHTML = '';
@@ -1018,7 +808,6 @@ REMEDIATION: Configure DNS sinkholing, restrict outbound port 53 to internal for
             });
         }
 
-        // Select Module
         function selectModule(key) {
             currentActiveKey = key;
             const data = DB[key];
@@ -1034,20 +823,17 @@ REMEDIATION: Configure DNS sinkholing, restrict outbound port 53 to internal for
             document.getElementById('guideImpact').innerText = `[ASSESSMENT IMPACT & MITIGATION]\n${data.impact}`;
         }
 
-        // Category Filter
         function filterCategory(cat, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             renderModules(cat, document.getElementById('searchInput').value);
         }
 
-        // Search Input
         function handleSearch() {
             const query = document.getElementById('searchInput').value;
             renderModules('all', query);
         }
 
-        // Copy Terminal Output
         function copyTerminalOutput() {
             const text = document.getElementById('terminalOutput').innerText;
             navigator.clipboard.writeText(text).then(() => {
@@ -1058,7 +844,6 @@ REMEDIATION: Configure DNS sinkholing, restrict outbound port 53 to internal for
             });
         }
 
-        // Download Script Feature
         function downloadCurrentScript() {
             const data = DB[currentActiveKey];
             if (!data || !data.script) return;
@@ -1074,12 +859,10 @@ REMEDIATION: Configure DNS sinkholing, restrict outbound port 53 to internal for
             window.URL.revokeObjectURL(url);
         }
 
-        // Clear Terminal
         function clearTerminal() {
             document.getElementById('terminalOutput').innerText = "> Console cleared. Select a module from the hierarchy to reload.";
         }
 
-        // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
             renderModules();
             selectModule('ai_core');
