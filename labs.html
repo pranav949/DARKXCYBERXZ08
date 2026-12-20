@@ -554,7 +554,7 @@
 </head>
 <body>
 
-    <!-- Top Navigation -->
+    <!-- Top Navigation (REMOTE SYNC Link Removed) -->
     <header class="top-nav">
         <a href="index.html" class="brand">
             <span>DARKXCYBERXZ08</span>
@@ -563,7 +563,6 @@
         <nav class="nav-links">
             <a href="index.html">DASHBOARD</a>
             <a href="labs.html" class="active">MODULES & LABS</a>
-            <a href="https://github.com" target="_blank">REMOTE SYNC</a>
         </nav>
     </header>
 
@@ -594,7 +593,7 @@
             <!-- Dynamically populated via JavaScript -->
         </div>
 
-        <!-- Live Root Console HUD (Positioned at bottom for clean inspection) -->
+        <!-- Live Root Console HUD -->
         <section class="console-section" id="consoleSection">
             <div class="terminal-bar">
                 <div class="terminal-dots">
@@ -891,7 +890,6 @@
             document.getElementById('guideTroubleshoot').innerText = `[EXCEPTION LOGS & RESOLUTION]\n${data.troubleshoot}`;
             document.getElementById('guideImpact').innerText = `[ASSESSMENT IMPACT & MITIGATION]\n${data.impact}`;
 
-            // Smooth scroll to console HUD
             document.getElementById('consoleSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
