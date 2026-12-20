@@ -95,7 +95,7 @@
         /* GRID */
         .lab-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; }
 
-        /* LEFT PANEL: SECTIONS */
+        /* LEFT PANEL */
         .sidebar-panel {
             background: var(--panel-bg);
             border: 1px solid var(--border-color);
@@ -544,9 +544,9 @@
                 </div>
 
                 <div class="action-bar">
-                    <button type="button" class="seq-btn active" onclick="runSequence(1, this)">[1. SETUP]</button>
-                    <button type="button" class="seq-btn" onclick="runSequence(2, this)">[2. EXPLOIT / RUN]</button>
-                    <button type="button" class="seq-btn" onclick="runSequence(3, this)">[3. IMPACT MATRIX]</button>
+                    <button type="button" class="seq-btn active" onclick="runSequence(1, this)">[1. STEP-BY-STEP SETUP]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(2, this)">[2. RUN & TROUBLESHOOTING]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(3, this)">[3. IMPACT & DEFENSE]</button>
                 </div>
 
                 <div class="workspace-console" id="workspace-console"></div>
@@ -562,103 +562,404 @@
     </div>
 
     <script>
-        // COMPLETE MASTER DATABASE OF ALL USER TOOLS
+        // MASTER DATABASE WITH STEP-BY-STEP + REAL-WORLD ERRORS & FIXES
         const DB = {
             "ai_core": {
                 name: "DX08 NEURAL AI OPERATIONS SUITE",
-                seq1: "dx08-ai-engine --status --verify-key\n[*] Model: DX08-RedTeam-Llama-70B\n[*] Telemetry: Ready",
-                seq2: "dx08-ai-engine --query 'Analyze port 445 SMB vulnerability and suggest safe audit commands'\n[AI CORE]: Target protocol identified: SMBv1/v2. Recommended tool: enum4linux with anonymous IPC$ audit.",
-                seq3: "[AI SECURITY]: Use isolated inference containers. Implement strict input filtering against adversarial prompt injection."
+                seq1: "[STEP 1]: System & Python Environment Setup\n" +
+                      "sudo apt update && sudo apt install python3-pip python3-venv -y\n\n" +
+                      "[STEP 2]: Create Isolated Virtual Environment\n" +
+                      "python3 -m venv ~/dx08_ai_env\n" +
+                      "source ~/dx08_ai_env/bin/activate\n\n" +
+                      "[STEP 3]: Install Engine & Verify API Link\n" +
+                      "pip install requests urllib3\n" +
+                      "dx08-ai-engine --status --verify-key",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "dx08-ai-engine --query 'Analyze port 445 SMB and suggest safe audit steps'\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'ConnectionRefusedError: [Errno 111] Connection refused'\n" +
+                      "    -> CAUSE: Local model daemon (Ollama/vLLM) is not running in background.\n" +
+                      "    -> FIX: Run 'systemctl start ollama' or 'ollama serve &'\n\n" +
+                      "[!] ERROR 02: 'ImportError: No module named requests'\n" +
+                      "    -> CAUSE: Package installed globally instead of active venv.\n" +
+                      "    -> FIX: Run 'source ~/dx08_ai_env/bin/activate && pip install requests'",
+                seq3: "[IMPACT]: Provides automated intelligence on open ports without manual script parsing.\n" +
+                      "[DEFENSE / MITIGATION]: Ensure local AI models operate strictly offline in isolated Docker containers with zero external internet access."
             },
             "nmap": {
                 name: "NMAP NETWORK DISCOVERY & AUDIT",
-                seq1: "sudo apt update && sudo apt install nmap -y",
-                seq2: "sudo nmap -sS -sV -O -T4 <target_ip>\n[+] Host: <target_ip> (UP)\n[+] Port 22/tcp OPEN (OpenSSH 8.9)\n[+] Port 80/tcp OPEN (Apache 2.4.52)\n[+] Port 445/tcp OPEN (Samba 4.15)",
-                seq3: "[WHITE-HAT AUDIT]: Maps open attack surface ports and fingerprint service software versions.\n[DEFENSE]: Implement strict firewall rules (iptables/UFW), drop unsolicited SYN scans, and close unused ports."
+                seq1: "[STEP 1]: Update Debian/Kali Package Index\n" +
+                      "sudo apt update -y\n\n" +
+                      "[STEP 2]: Install Nmap & Core Dissectors\n" +
+                      "sudo apt install nmap libpcap-dev -y\n\n" +
+                      "[STEP 3]: Verify Nmap Installation & Script Database\n" +
+                      "nmap --version && ls -l /usr/share/nmap/scripts/",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "sudo nmap -sS -sV -O -T4 <target_ip>\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'You requested a scan type which requires root privileges.'\n" +
+                      "    -> CAUSE: Raw TCP SYN packet crafting (-sS) requires raw socket root access.\n" +
+                      "    -> FIX: Prefix your command with 'sudo'.\n\n" +
+                      "[!] ERROR 02: 'Note: Host seems down. If it is really up, try -Pn'\n" +
+                      "    -> CAUSE: Target firewall is silently dropping ICMP Echo Ping probes.\n" +
+                      "    -> FIX: Add '-Pn' to treat all hosts as online (e.g. sudo nmap -Pn -sS <target_ip>).\n\n" +
+                      "[!] ERROR 03: 'Failed to resolve hostname: Name or service not known'\n" +
+                      "    -> CAUSE: DNS resolution failed or invalid IP syntax.\n" +
+                      "    -> FIX: Verify /etc/resolv.conf and confirm IP address reachable via 'ping -c 1 <target_ip>'",
+                seq3: "[IMPACT]: Exposes every open port, running service banner, and OS version.\n" +
+                      "[DEFENSE / MITIGATION]: Implement host firewalls (iptables / UFW). Drop unsolicited SYN packets and close all non-essential ports."
             },
             "gobuster": {
                 name: "GOBUSTER URI & DIRECTORY BRUTE",
-                seq1: "sudo apt install gobuster -y",
-                seq2: "gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt -t 30\n[+] /admin (Status: 301)\n[+] /login.php (Status: 200)\n[+] /config.bak (Status: 200)",
-                seq3: "[WHITE-HAT AUDIT]: Detects hidden web application folders, forgotten backup files, and unprotected endpoints.\n[DEFENSE]: Disable directory indexing in web server config and enforce internal VPN authentication on /admin."
+                seq1: "[STEP 1]: Install Go Lang Compiler & Packages\n" +
+                      "sudo apt update && sudo apt install gobuster seclists -y\n\n" +
+                      "[STEP 2]: Verify Wordlists Path\n" +
+                      "ls -lh /usr/share/wordlists/dirb/common.txt\n\n" +
+                      "[STEP 3]: Verify Gobuster Binary\n" +
+                      "gobuster version",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt -t 30\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'wordlist file does not exist: /usr/share/wordlists/...'\n" +
+                      "    -> CAUSE: Wordlists package is not installed on system.\n" +
+                      "    -> FIX: Run 'sudo apt install wordlists dirb seclists -y'.\n\n" +
+                      "[!] ERROR 02: 'context deadline exceeded (Client.Timeout)'\n" +
+                      "    -> CAUSE: Thread count (-t 30) too aggressive for target web server or slow connection.\n" +
+                      "    -> FIX: Reduce threads to '-t 10' or add '--timeout 10s' flag.\n\n" +
+                      "[!] ERROR 03: 'the server returns a status code that matches the provided options for all requests'\n" +
+                      "    -> CAUSE: Web app returns 200 OK for every 404 page (Wildcard routing).\n" +
+                      "    -> FIX: Add '--wildcard' or exclude status code with '-b 404,302'.",
+                seq3: "[IMPACT]: Uncovers hidden administration panels, backup files (.sql, .bak), and forgotten API routes.\n" +
+                      "[DEFENSE / MITIGATION]: Disable directory browsing. Restrict admin endpoints to localhost or internal VPN."
             },
             "nikto": {
                 name: "NIKTO WEB VULNERABILITY SCANNER",
-                seq1: "sudo apt install nikto -y",
-                seq2: "nikto -h http://<target_ip> -C all\n[+] Target IP: <target_ip>:80\n[+] Server header leaks version: Apache/2.4.52\n[+] X-Frame-Options header missing: Clickjacking risk.",
-                seq3: "[WHITE-HAT AUDIT]: Scans over 6,800 potentially dangerous server files and outdated program versions.\n[DEFENSE]: Enable security headers (CSP, HSTS, X-Content-Type-Options) and keep web server software patched."
+                seq1: "[STEP 1]: Update Perl & SSL Dependencies\n" +
+                      "sudo apt update && sudo apt install perl libnet-ssleay-perl -y\n\n" +
+                      "[STEP 2]: Install Nikto Package\n" +
+                      "sudo apt install nikto -y\n\n" +
+                      "[STEP 3]: Update Nikto Vulnerability Database\n" +
+                      "nikto -update",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "nikto -h http://<target_ip> -C all\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'Cannot resolve hostname'\n" +
+                      "    -> CAUSE: Hostname not registered in local DNS.\n" +
+                      "    -> FIX: Add hostname mapping to '/etc/hosts' (e.g. echo '<ip> lab.local' | sudo tee -a /etc/hosts).\n\n" +
+                      "[!] ERROR 02: 'SSL support not available for Net::SSLeay'\n" +
+                      "    -> CAUSE: Missing OpenSSL Perl bindings.\n" +
+                      "    -> FIX: Run 'sudo apt install libio-socket-ssl-perl libnet-ssleay-perl -y'.\n\n" +
+                      "[!] ERROR 03: 'No web server found on port 80'\n" +
+                      "    -> CAUSE: Web app is running on alternative port (e.g. 8080 or 443).\n" +
+                      "    -> FIX: Specify port explicitly: 'nikto -h <target_ip> -p 8080'.",
+                seq3: "[IMPACT]: Exposes outdated web software, insecure HTTP headers, and default files.\n" +
+                      "[DEFENSE / MITIGATION]: Add security headers (Content-Security-Policy, HSTS, X-Frame-Options) and disable server version banners."
             },
             "enum4linux": {
                 name: "ENUM4LINUX SMB AUDIT ENGINE",
-                seq1: "sudo apt install enum4linux -y",
-                seq2: "enum4linux -a <target_ip>\n[+] Retrieving Workgroup / Domain details...\n[+] Identified IPC$ null session allowed.\n[+] Share found: //192.168.1.100/Public (Read/Write)",
-                seq3: "[WHITE-HAT AUDIT]: Discovers domain controllers, user accounts, and open network shares.\n[DEFENSE]: Disable SMBv1, disallow anonymous/null IPC sessions, and enforce SMB packet signing."
+                seq1: "[STEP 1]: Install Samba Client Utilities\n" +
+                      "sudo apt update && sudo apt install smbclient samba-common-bin -y\n\n" +
+                      "[STEP 2]: Install Enum4linux\n" +
+                      "sudo apt install enum4linux -y\n\n" +
+                      "[STEP 3]: Test SMB Connectivity\n" +
+                      "smbclient -L //<target_ip> -N",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "enum4linux -a <target_ip>\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'NT_STATUS_CONNECTION_REFUSED'\n" +
+                      "    -> CAUSE: SMB service (port 445/139) is closed or blocked by firewall.\n" +
+                      "    -> FIX: Verify port status using 'nc -zv <target_ip> 445'.\n\n" +
+                      "[!] ERROR 02: 'Can't load /etc/samba/smb.conf - run testparm'\n" +
+                      "    -> CAUSE: Local samba configuration file missing on Kali Linux.\n" +
+                      "    -> FIX: Run 'sudo touch /etc/samba/smb.conf' to create dummy config.\n\n" +
+                      "[!] ERROR 03: 'NT_STATUS_ACCESS_DENIED on IPC$'\n" +
+                      "    -> CAUSE: Anonymous null sessions are disabled on the target.\n" +
+                      "    -> FIX: Provide guest or low-privilege credentials: 'enum4linux -u guest -p \"\" <target_ip>'.",
+                seq3: "[IMPACT]: Enumerates domain users, password policies, and accessible shared drives.\n" +
+                      "[DEFENSE / MITIGATION]: Disallow anonymous SMB/IPC connections and disable SMBv1 across the network."
             },
             "searchsploit": {
                 name: "SEARCHSPLOIT EXPLOIT-DB REPOSITORY",
-                seq1: "sudo apt install exploitdb -y && searchsploit -u",
-                seq2: "searchsploit apache 2.4.49\n--------------------------------------------------------------\nExploit Title                          |  Path\nApache 2.4.49 - Path Traversal & RCE   | multiple/remote/50383.sh\n--------------------------------------------------------------",
-                seq3: "[WHITE-HAT AUDIT]: Correlates banners with known public CVEs and proof-of-concept exploits.\n[DEFENSE]: Keep system vulnerability databases synced and prioritize patching exposed internet-facing daemons."
+                seq1: "[STEP 1]: Install Exploit Database Package\n" +
+                      "sudo apt update && sudo apt install exploitdb -y\n\n" +
+                      "[STEP 2]: Synchronize Git Local Mirror\n" +
+                      "searchsploit -u\n\n" +
+                      "[STEP 3]: Verify Database Index\n" +
+                      "searchsploit --version",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "searchsploit apache 2.4.49\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'searchsploit: command not found'\n" +
+                      "    -> CAUSE: Package missing from system path.\n" +
+                      "    -> FIX: Run 'sudo apt install exploitdb -y'.\n\n" +
+                      "[!] ERROR 02: 'Too many search results returned'\n" +
+                      "    -> CAUSE: Query is too generic (e.g. just 'linux').\n" +
+                      "    -> FIX: Use exact version tags or '-t' flag (e.g. 'searchsploit -t apache 2.4.49').\n\n" +
+                      "[!] ERROR 03: 'Unable to copy exploit script'\n" +
+                      "    -> CAUSE: Missing write permission in current working directory.\n" +
+                      "    -> FIX: Use '-m' parameter in user home folder: 'cd ~ && searchsploit -m 50383'.",
+                seq3: "[IMPACT]: Quickly correlates open service banners with public CVEs.\n" +
+                      "[DEFENSE / MITIGATION]: Maintain an automated Patch Management policy and audit infrastructure against Exploit-DB weekly."
             },
             "metasploit": {
                 name: "METASPLOIT FRAMEWORK C2 HANDLER",
-                seq1: "sudo apt install metasploit-framework -y && msfdb init",
-                seq2: "msfconsole -q\nuse exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST <attacker_ip>\nset LPORT 4444\nexploit -j\n[*] Started reverse TCP handler on <attacker_ip>:4444",
-                seq3: "[RED-TEAM MATRIX]: Manages payload delivery and reverse shell command-and-control sessions in authorized lab.\n[DEFENSE]: EDR behavior monitoring, egress firewall blocking, and auditing suspicious child processes under web daemons."
+                seq1: "[STEP 1]: Install Metasploit & PostgreSQL Database\n" +
+                      "sudo apt update && sudo apt install metasploit-framework postgresql -y\n\n" +
+                      "[STEP 2]: Initialize MSF Database & Services\n" +
+                      "sudo systemctl enable --now postgresql\n" +
+                      "sudo msfdb init\n\n" +
+                      "[STEP 3]: Launch Metasploit Quiet Mode\n" +
+                      "msfconsole -q",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "msfconsole -q\n" +
+                      "use exploit/multi/handler\n" +
+                      "set PAYLOAD linux/x64/meterpreter/reverse_tcp\n" +
+                      "set LHOST <attacker_ip>\n" +
+                      "set LPORT 4444\n" +
+                      "exploit -j\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'Database not connected (msfdb not running)'\n" +
+                      "    -> CAUSE: PostgreSQL daemon stopped.\n" +
+                      "    -> FIX: Run 'sudo systemctl restart postgresql && sudo msfdb reinit'.\n\n" +
+                      "[!] ERROR 02: 'Handler failed to bind to 0.0.0.0:4444: Address already in use'\n" +
+                      "    -> CAUSE: Another process or background job is already holding port 4444.\n" +
+                      "    -> FIX: Find process using 'sudo lsof -i :4444' and kill it: 'sudo kill -9 <PID>'.\n\n" +
+                      "[!] ERROR 03: 'Payload connection timed out / No session created'\n" +
+                      "    -> CAUSE: NAT or local firewall is dropping incoming traffic on LPORT.\n" +
+                      "    -> FIX: Ensure local port 4444 is allowed: 'sudo ufw allow 4444/tcp'.",
+                seq3: "[IMPACT]: Manages remote control sessions and payload listeners in authorized red-team engagements.\n" +
+                      "[DEFENSE / MITIGATION]: Install Endpoint Detection & Response (EDR) agents to detect anomalous child processes spawned by web services."
             },
             "sqlmap": {
                 name: "SQLMAP AUTOMATED DB INJECTION",
-                seq1: "sudo apt install sqlmap -y",
-                seq2: "sqlmap -u 'http://<target_ip>/search.php?id=1' --batch --dbs\n[+] Parameter: id (GET)\n[+] Type: boolean-based blind\n[*] Available databases: ['users_db', 'master_data']",
-                seq3: "[RED-TEAM MATRIX]: Verifies database flaws, extracts schemas, and tests data integrity.\n[DEFENSE]: Use Parameterized Queries (Prepared Statements) exclusively. Never concatenate raw user input into SQL."
+                seq1: "[STEP 1]: Install Python3 & Sqlmap\n" +
+                      "sudo apt update && sudo apt install sqlmap python3 -y\n\n" +
+                      "[STEP 2]: Verify Installation\n" +
+                      "sqlmap --version\n\n" +
+                      "[STEP 3]: Ensure Lab Target Is Reachable\n" +
+                      "curl -I http://<target_ip>/test.php",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "sqlmap -u 'http://<target_ip>/search.php?id=1' --batch --dbs\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'Target URL content appears to be empty'\n" +
+                      "    -> CAUSE: Target URL requires session cookies or authentication headers.\n" +
+                      "    -> FIX: Pass valid cookie: sqlmap -u '...' --cookie='PHPSESSID=xxxx'.\n\n" +
+                      "[!] ERROR 02: 'WAF/IPS identified on target'\n" +
+                      "    -> CAUSE: ModSecurity or Cloudflare blocking standard SQL payloads.\n" +
+                      "    -> FIX: Use tamper scripts: '--tamper=between,randomcase' and '--random-agent'.\n\n" +
+                      "[!] ERROR 03: 'Connection closed by peer'\n" +
+                      "    -> CAUSE: Aggressive request rate triggered server rate limiter.\n" +
+                      "    -> FIX: Throttle scan speed: '--delay=2 --threads=1'.",
+                seq3: "[IMPACT]: Dumps complete databases, extracts user password hashes, and alters records.\n" +
+                      "[DEFENSE / MITIGATION]: Implement Parameterized Queries (Prepared Statements). Never concatenate user input into database queries."
             },
             "zphisher": {
                 name: "ZPHISHER SOCIAL ENGINEERING SIMULATOR",
-                seq1: "git clone https://github.com/htr-tech/zphisher.git\ncd zphisher && bash zphisher.sh",
-                seq2: "[*] Select Port: 8080 (Localhost Lab)\n[*] Choose Template: 01 (Standard Portal)\n[*] Starting PHP Server & local training tunnel...\n[!] Educational awareness simulation active.",
-                seq3: "[RED-TEAM MATRIX]: Tests employee susceptibility to credential harvesting attacks.\n[DEFENSE]: Enforce FIDO2/WebAuthn physical hardware keys, implement DMARC/SPF/DKIM email verification."
+                seq1: "[STEP 1]: Install Core Dependencies\n" +
+                      "sudo apt update && sudo apt install git php curl openssh-client -y\n\n" +
+                      "[STEP 2]: Clone Repository\n" +
+                      "git clone https://github.com/htr-tech/zphisher.git\n" +
+                      "cd zphisher\n\n" +
+                      "[STEP 3]: Grant Execute Permission\n" +
+                      "chmod +x zphisher.sh",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "bash zphisher.sh\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'PHP is not installed / PHP server failed to start'\n" +
+                      "    -> CAUSE: Missing PHP runtime.\n" +
+                      "    -> FIX: Run 'sudo apt install php php-cli -y'.\n\n" +
+                      "[!] ERROR 02: 'Cloudflared / Ngrok tunnel failed to start'\n" +
+                      "    -> CAUSE: Tunnel binary permission issue or no internet connection.\n" +
+                      "    -> FIX: Run in local mode (Option 02: Localhost) and test via local IP.\n\n" +
+                      "[!] ERROR 03: 'Permission denied: zphisher.sh'\n" +
+                      "    -> CAUSE: Missing Linux execution bit.\n" +
+                      "    -> FIX: Run 'chmod +x zphisher.sh'.",
+                seq3: "[IMPACT]: Tests employee resilience against phishing and credential harvesting attacks.\n" +
+                      "[DEFENSE / MITIGATION]: Enforce FIDO2 / WebAuthn physical security keys and configure email authentication (SPF, DKIM, DMARC)."
             },
             "hydra": {
                 name: "THC HYDRA PARALLELIZED BRUTEFORCE",
-                seq1: "sudo apt install hydra -y",
-                seq2: "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://<target_ip> -t 4 -V\n[22][ssh] host: <target_ip>   login: admin   password: Password123\n1 of 1 target successfully completed.",
-                seq3: "[RED-TEAM MATRIX]: High-speed online credential verification across SSH, FTP, HTTP, and RDP.\n[DEFENSE]: Use public-key SSH authentication only, disable root password login, and configure fail2ban rate limiting."
+                seq1: "[STEP 1]: Install Hydra & SSL Network Libraries\n" +
+                      "sudo apt update && sudo apt install hydra hydra-gtk libssh-dev -y\n\n" +
+                      "[STEP 2]: Unpack Kali Default Rockyou Dictionary\n" +
+                      "sudo gunzip -f /usr/share/wordlists/rockyou.txt.gz\n\n" +
+                      "[STEP 3]: Verify Wordlist Size\n" +
+                      "wc -l /usr/share/wordlists/rockyou.txt",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://<target_ip> -t 4 -V\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'File /usr/share/wordlists/rockyou.txt not found'\n" +
+                      "    -> CAUSE: Rockyou wordlist is still gzipped.\n" +
+                      "    -> FIX: Run 'sudo gunzip /usr/share/wordlists/rockyou.txt.gz'.\n\n" +
+                      "[!] ERROR 02: 'Child process exited / Maximum connections reached'\n" +
+                      "    -> CAUSE: SSH daemon dropped socket due to too many parallel threads (-t 16).\n" +
+                      "    -> FIX: Reduce thread count to '-t 2' or '-t 4' (e.g. hydra -t 2 ...).\n\n" +
+                      "[!] ERROR 03: 'Connection refused on port 22'\n" +
+                      "    -> CAUSE: Target SSH is hosted on custom port (e.g. 2222).\n" +
+                      "    -> FIX: Specify port: 'hydra -s 2222 -l admin ... ssh://<target_ip>'.",
+                seq3: "[IMPACT]: Identifies weak, default, and compromised network passwords.\n" +
+                      "[DEFENSE / MITIGATION]: Use public-key SSH authentication, disable password logins, and implement Fail2ban account lockouts."
             },
             "john": {
                 name: "JOHN THE RIPPER CPU HASH CRACKER",
-                seq1: "sudo apt install john -y",
-                seq2: "john --wordlist=/usr/share/wordlists/rockyou.txt --format=sha512crypt shadow_hashes.txt\nLoaded 1 password hash (sha512crypt)\nadmin123         (user_hash)\nSession completed.",
-                seq3: "[RED-TEAM MATRIX]: Tests password complexity against stolen shadow file hashes.\n[DEFENSE]: Enforce minimum 16-character passphrases and use memory-hard password hashing (Argon2id, bcrypt)."
+                seq1: "[STEP 1]: Install John The Ripper (Jumbo Edition)\n" +
+                      "sudo apt update && sudo apt install john -y\n\n" +
+                      "[STEP 2]: Verify CPU Acceleration & Supported Formats\n" +
+                      "john --list=formats\n\n" +
+                      "[STEP 3]: Prepare Test Hash File\n" +
+                      "echo 'user:$6$rounds=5000$salt$hash...' > test_hash.txt",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'No password hashes loaded (see FAQ)'\n" +
+                      "    -> CAUSE: Hash format not recognized or wrong syntax in hash file.\n" +
+                      "    -> FIX: Run 'john --format=<type> hashes.txt' or identify format using 'hashid hashes.txt'.\n\n" +
+                      "[!] ERROR 02: 'Cannot read wordlist file'\n" +
+                      "    -> CAUSE: Incorrect path to rockyou.txt dictionary.\n" +
+                      "    -> FIX: Verify with 'ls -l /usr/share/wordlists/rockyou.txt'.\n\n" +
+                      "[!] ERROR 03: 'Cracking session crashed / Out of Memory'\n" +
+                      "    -> CAUSE: Rule-based mangling overloaded CPU RAM.\n" +
+                      "    -> FIX: Resume session: 'john --restore' or remove heavy rules flag.",
+                seq3: "[IMPACT]: Tests stored password hashes against dictionary and brute-force attacks.\n" +
+                      "[DEFENSE / MITIGATION]: Use modern memory-hard password hashing functions such as Argon2id or bcrypt with high work factors."
             },
             "hashcat": {
                 name: "HASHCAT GPU ACCELERATED CRACKER",
-                seq1: "sudo apt install hashcat -y && hashcat -I",
-                seq2: "hashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt -O\n[s]tatus: Cracked\nHash.Target: 8846f7eaee8fb117ad06bdd830b7586c:Password123",
-                seq3: "[RED-TEAM MATRIX]: Leverages GPU compute cores to audit Kerberos, NTLM, and WPA handshakes.\n[DEFENSE]: Disable legacy NTLMv1 authentication, implement AES Kerberos tickets, and enforce multi-factor authentication."
+                seq1: "[STEP 1]: Install Hashcat & OpenCL Drivers\n" +
+                      "sudo apt update && sudo apt install hashcat clinfo -y\n\n" +
+                      "[STEP 2]: Detect GPU OpenCL Hardware\n" +
+                      "hashcat -I\n\n" +
+                      "[STEP 3]: Verify Benchmark Speeds\n" +
+                      "hashcat -b -m 1000",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "hashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt -O\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'No OpenCL / CUDA devices found'\n" +
+                      "    -> CAUSE: Proprietary GPU drivers (Nvidia/AMD) missing in VM/system.\n" +
+                      "    -> FIX: Run with CPU fallback: add '--opencl-device-types 1,2' or install 'pocl-opencl-icd'.\n\n" +
+                      "[!] ERROR 02: 'Token length exception (Line 1)'\n" +
+                      "    -> CAUSE: Selected hash type (-m) does not match the input hash length.\n" +
+                      "    -> FIX: Verify hash type using 'hashid -m hash.txt'.\n\n" +
+                      "[!] ERROR 03: 'Watchdog: Temperature threshold reached'\n" +
+                      "    -> CAUSE: GPU overheating during 100% compute load.\n" +
+                      "    -> FIX: Add '--gpu-temp-retain=75' or limit workload with '-w 2'.",
+                seq3: "[IMPACT]: Rapidly breaks NTLM, Kerberos, and WPA2 hashes using parallel GPU compute.\n" +
+                      "[DEFENSE / MITIGATION]: Enforce minimum 16+ character passphrases and disable legacy NTLMv1 protocols."
             },
             "dx08_phish_core": {
                 name: "DX08 PROPRIETARY SESSION HIJACKER",
-                seq1: "python3 -m pip install dx08-session-core",
-                seq2: "dx08-session --target http://<target_ip> --analyze-session\n[*] Checking JWT Signature: RS256 (VALID)\n[!] Warning: Cookie 'dx_sess' has HttpOnly flag MISSING.\n[!] Cookie accessible via client-side Document.cookie.",
-                seq3: "[CUSTOM PROPRIETARY]: Audits token entropy, cookie flags, and session fixation vulnerabilities.\n[DEFENSE]: Always configure 'HttpOnly', 'Secure', and 'SameSite=Strict' flags on sensitive authentication cookies."
+                seq1: "[STEP 1]: Install Python Requirements\n" +
+                      "pip install requests pyjwt cryptography\n\n" +
+                      "[STEP 2]: Setup DX08 Module\n" +
+                      "dx08-module --install session-core\n\n" +
+                      "[STEP 3]: Verify Target URL\n" +
+                      "dx08-session --ping http://<target_ip>",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "dx08-session --target http://<target_ip> --analyze-session\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'SSLError: Certificate verification failed'\n" +
+                      "    -> CAUSE: Lab web app is using self-signed TLS certificate.\n" +
+                      "    -> FIX: Append '--insecure' or '--no-verify-ssl' flag.\n\n" +
+                      "[!] ERROR 02: 'Session token not found in response headers'\n" +
+                      "    -> CAUSE: Auth cookies are set via POST /login instead of GET /.\n" +
+                      "    -> FIX: Specify login endpoint: '--login-url http://<target_ip>/api/auth'.",
+                seq3: "[IMPACT]: Uncovers insecure session cookie flags (missing HttpOnly, SameSite).\n" +
+                      "[DEFENSE / MITIGATION]: Always configure 'HttpOnly', 'Secure', and 'SameSite=Strict' flags on authentication tokens."
             },
             "dx08_cred_stuffing": {
                 name: "DX08 API CREDENTIAL STUFFER DAEMON",
-                seq1: "dx08-daemon --init --module api-stuffing",
-                seq2: "dx08-daemon --fuzz --endpoint http://<target_ip>/api/v1/auth --list wordlist.txt --rate 5\n[+] Testing 100 boundary payloads...\n[+] Rate limiting detected: Server returned 429 Too Many Requests.",
-                seq3: "[CUSTOM PROPRIETARY]: Stress-tests authentication APIs against automated credential stuffing attacks.\n[DEFENSE]: Implement token-bucket rate limiting, progressive delays, and bot detection on all login endpoints."
+                seq1: "[STEP 1]: Initialize Daemon Config\n" +
+                      "dx08-daemon --init --module api-stuffing\n\n" +
+                      "[STEP 2]: Prepare Credential Pairs File\n" +
+                      "head -n 20 /usr/share/wordlists/fasttrack.txt > lab_creds.txt\n\n" +
+                      "[STEP 3]: Test Single Auth Handshake\n" +
+                      "curl -X POST http://<target_ip>/api/v1/auth -d '{\"user\":\"test\"}'",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "dx08-daemon --fuzz --endpoint http://<target_ip>/api/v1/auth --list lab_creds.txt --rate 5\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'HTTP 429 Too Many Requests detected'\n" +
+                      "    -> CAUSE: Target API rate-limiter actively dropping connection.\n" +
+                      "    -> FIX: Rate limiting is working! Reduce fuzzing rate: '--rate 1 --jitter 500ms'.\n\n" +
+                      "[!] ERROR 02: 'JSONDecodeError: Expecting value'\n" +
+                      "    -> CAUSE: Endpoint expects 'application/json' Content-Type.\n" +
+                      "    -> FIX: Add header flag: '--header \"Content-Type: application/json\"'.",
+                seq3: "[IMPACT]: Tests API resilience against automated credential stuffing and brute-force.\n" +
+                      "[DEFENSE / MITIGATION]: Implement token-bucket rate limiting and progressive login delays behind a reverse proxy."
             },
             "process_hollowing": {
                 name: "PROCESS HOLLOWING MEMORY INJECTION LAB",
-                seq1: "sudo apt install gcc gdb sysinternals-tools -y",
-                seq2: "strace -f -e trace=ptrace,process_vm_writev ./sample_daemon\n[*] Attached to process 4120\n[*] Intercepting VirtualAllocEx and WriteProcessMemory system calls.\n[*] Process code unmapping behavior identified.",
-                seq3: "[ADVANCED RESEARCH]: Simulates process creation in suspended state followed by memory injection.\n[DEFENSE]: Monitor API telemetry (NtUnmapViewOfSection, VirtualAllocEx) using Sysmon and modern EDR solutions."
+                seq1: "[STEP 1]: Install Kernel Debugging & Tracing Tools\n" +
+                      "sudo apt update && sudo apt install gcc gdb strace sysinternals-tools -y\n\n" +
+                      "[STEP 2]: Check Kernel Yama Ptrace Scope\n" +
+                      "cat /proc/sys/kernel/yama/ptrace_scope\n\n" +
+                      "[STEP 3]: Compile Educational Lab Sandbox Daemon\n" +
+                      "gcc -O0 sample_daemon.c -o sample_daemon",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "strace -f -e trace=ptrace,process_vm_writev ./sample_daemon\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'ptrace: Operation not permitted'\n" +
+                      "    -> CAUSE: Linux Yama LSM security restriction blocks non-child ptrace.\n" +
+                      "    -> FIX: Temporarily allow in lab: 'sudo sysctl -w kernel.yama.ptrace_scope=0'.\n\n" +
+                      "[!] ERROR 02: 'Segmentation fault (core dumped)'\n" +
+                      "    -> CAUSE: Target process memory address offsets shifted (ASLR active).\n" +
+                      "    -> FIX: Disable ASLR in test lab: 'echo 0 | sudo tee /proc/sys/kernel/randomize_va_space'.",
+                seq3: "[IMPACT]: Simulates memory unmapping and injection evasion techniques in isolated sandbox.\n" +
+                      "[DEFENSE / MITIGATION]: Enable kernel ptrace hardening (ptrace_scope=2) and deploy EDR to inspect memory manipulation."
             },
             "dns_tunneling": {
                 name: "DNS TUNNELING DAEMON & C2 ANALYZER",
-                seq1: "sudo apt install tcpdump dnscat2 -y",
-                seq2: "sudo tcpdump -i eth0 port 53 -nn -vv\n[+] Monitoring anomalous TXT and NULL record requests...\n[!] High-frequency Base64 encoded payload detected in DNS query labels.",
-                seq3: "[ADVANCED RESEARCH]: Tests data exfiltration and command encapsulation inside recursive DNS queries.\n[DEFENSE]: Enforce DNS query length limits, monitor TXT record frequency, and block unapproved external DNS servers."
+                seq1: "[STEP 1]: Install Packet Capture & DNS Utilities\n" +
+                      "sudo apt update && sudo apt install tcpdump dnsutils dnscat2 -y\n\n" +
+                      "[STEP 2]: Verify Local Port 53 Availability\n" +
+                      "sudo netstat -ulnp | grep :53\n\n" +
+                      "[STEP 3]: Start TCPDump Packet Monitor on Interface\n" +
+                      "sudo tcpdump -i any port 53 -nn",
+                seq2: "[EXECUTION COMMAND]:\n" +
+                      "sudo tcpdump -i eth0 port 53 -nn -vv\n\n" +
+                      "---------------------------------------------------\n" +
+                      "COMMON ERRORS & TROUBLESHOOTING:\n" +
+                      "---------------------------------------------------\n" +
+                      "[!] ERROR 01: 'tcpdump: eth0: That device is not up'\n" +
+                      "    -> CAUSE: Interface name is different (e.g. 'ens33', 'wlan0').\n" +
+                      "    -> FIX: List active interfaces with 'ip -br a' and bind to correct adapter.\n\n" +
+                      "[!] ERROR 02: 'tcpdump: Permission denied'\n" +
+                      "    -> CAUSE: Packet sniffing requires root capabilities.\n" +
+                      "    -> FIX: Run with 'sudo tcpdump ...'.\n\n" +
+                      "[!] ERROR 03: 'TXT queries not resolving'\n" +
+                      "    -> CAUSE: Upstream ISP DNS server filtering oversized non-standard TXT records.\n" +
+                      "    -> FIX: Configure local authoritative BIND server or test with internal DNS IP.",
+                seq3: "[IMPACT]: Exposes covert channel data encapsulation over DNS protocol queries.\n" +
+                      "[DEFENSE / MITIGATION]: Monitor high-entropy query lengths, restrict recursive DNS queries, and block unauthorized external DNS."
             }
         };
 
@@ -687,7 +988,7 @@
             runSequence(1);
         }
 
-        // Action Sequence (1=Setup, 2=Exploit, 3=Impact Matrix)
+        // Action Sequence (1=Step-by-Step, 2=Run & Troubleshooting, 3=Impact & Defense)
         function runSequence(step, btn) {
             if (btn) {
                 document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('active'));
