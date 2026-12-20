@@ -66,7 +66,7 @@
             box-shadow: 0 0 12px rgba(0,229,255,0.25);
         }
 
-        /* TABS SECTIONS */
+        /* TABS */
         .mode-bar { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
         .mode-btn {
             padding: 11px 20px;
@@ -101,12 +101,12 @@
             border: 1px solid var(--border-color);
             padding: 16px;
             border-radius: 6px;
-            height: 780px;
+            height: 820px;
             overflow-y: auto;
         }
 
         .section-header-title {
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: bold;
             letter-spacing: 1px;
             padding-bottom: 8px;
@@ -115,20 +115,21 @@
             text-transform: uppercase;
         }
 
-        .tool-group { margin-bottom: 18px; }
         .tool-category-name {
             font-size: 10px;
             color: var(--primary);
-            margin: 10px 0 6px 0;
+            margin: 12px 0 6px 0;
             text-transform: uppercase;
             letter-spacing: 1.2px;
+            border-bottom: 1px solid rgba(0,229,255,0.15);
+            padding-bottom: 3px;
         }
 
         .tool-card {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 12px;
+            padding: 9px 12px;
             margin: 6px 0;
             background: rgba(0, 229, 255, 0.02);
             border: 1px solid rgba(0, 229, 255, 0.15);
@@ -159,12 +160,13 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 8.5px;
+            font-size: 8px;
             font-weight: bold;
             text-transform: uppercase;
             flex-shrink: 0;
             border: 1px solid;
         }
+        .badge-ai { color: #00e5ff; border-color: #00e5ff; background: rgba(0,229,255,0.15); }
         .badge-def { color: var(--defensive); border-color: var(--defensive); background: rgba(0,255,102,0.1); }
         .badge-off { color: var(--offensive); border-color: var(--offensive); background: rgba(255,51,102,0.1); }
         .badge-custom { color: var(--primary); border-color: var(--primary); background: rgba(0,229,255,0.1); }
@@ -199,7 +201,7 @@
             border-radius: 6px;
             display: flex;
             flex-direction: column;
-            height: 780px;
+            height: 820px;
             box-shadow: inset 0 0 25px rgba(0,0,0,0.8);
         }
 
@@ -246,7 +248,7 @@
             border: 1px solid rgba(0,229,255,0.25);
             padding: 18px;
             font-family: 'Courier Prime', monospace;
-            font-size: 13px;
+            font-size: 12.5px;
             color: var(--terminal-text);
             overflow-y: auto;
             line-height: 1.6;
@@ -306,203 +308,227 @@
                 <div class="logo-box">DX</div>
                 <div>
                     <h2 style="font-size: 18px; color: #fff; letter-spacing: 1px;">DX08 ENTERPRISE CYBER LABS</h2>
-                    <p style="color: rgba(225,250,255,0.6); font-size: 11px;">Categorized Offensive, Defensive & Research Sandboxes</p>
+                    <p style="color: rgba(225,250,255,0.6); font-size: 11px;">Advanced Threat Intelligence & Autonomous AI Operations Suite</p>
                 </div>
             </div>
             <div style="font-size: 11px; color: var(--primary); border: 1px solid var(--primary); padding: 6px 14px; border-radius: 4px; background: rgba(0,229,255,0.05); font-weight: bold;">
-                NODE // ONLINE (KALI LINUX ROOT ENGINE)
+                PAID ELITE // BLACK TUNNEL & EXCLUSIVE REPO UNLOCKED
             </div>
         </div>
 
         <!-- SECTION SELECTOR TABS -->
         <div class="mode-bar">
-            <button type="button" class="mode-btn btn-white active" onclick="switchSection('white', this)">[01 // DEFENSIVE & AUDITING]</button>
-            <button type="button" class="mode-btn btn-black" onclick="switchSection('black', this)">[02 // OFFENSIVE MATRIX]</button>
-            <button type="button" class="mode-btn btn-ourtools" onclick="switchSection('ourtools', this)">[03 // DX08 CUSTOM REPO]</button>
-            <button type="button" class="mode-btn btn-blackdoor" onclick="switchSection('blackdoor', this)">[04 // ADVANCED TUNNELS]</button>
+            <button type="button" class="mode-btn btn-white active" onclick="switchSection('white', this)">WHITE-HAT DEFENSIVE LAB</button>
+            <button type="button" class="mode-btn btn-black" onclick="switchSection('black', this)">BLACK-HAT OFFENSIVE LAB</button>
+            <button type="button" class="mode-btn btn-ourtools" onclick="switchSection('ourtools', this)">[OUR TOOLS // CUSTOM REPO]</button>
+            <button type="button" class="mode-btn btn-blackdoor" onclick="switchSection('blackdoor', this)">[BLACK TUNNEL & REPO]</button>
         </div>
 
         <!-- MAIN WORKSPACE GRID -->
         <div class="lab-grid">
 
-            <!-- LEFT SIDEBAR WITH SEPARATE TOOL CATEGORIES -->
+            <!-- LEFT SIDEBAR -->
             <div class="sidebar-panel">
-
-                <!-- SECTION 1: DEFENSIVE TOOLS -->
-                <div id="sec-white" class="section-group active">
-                    <div class="section-header-title" style="color: var(--defensive);">
-                        SECTION 01 // WHITE-HAT DEFENSIVE & RECON SUITE
-                    </div>
-
-                    <div class="tool-group">
-                        <div class="tool-category-name">Network & Port Discovery</div>
-                        <div class="tool-card" onclick="loadTool('nmap', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-def">NM</div>
-                                <div>
-                                    <strong style="color: #fff;">Nmap Scanner</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Service audit & network mapping</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('nmap', event)">DOWNLOAD</button>
-                        </div>
-
-                        <div class="tool-card" onclick="loadTool('gobuster', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-def">GO</div>
-                                <div>
-                                    <strong style="color: #fff;">Gobuster URI Brute</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Web endpoint & directory discovery</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('gobuster', event)">DOWNLOAD</button>
-                        </div>
-                    </div>
-
-                    <div class="tool-group">
-                        <div class="tool-category-name">Vulnerability Auditing</div>
-                        <div class="tool-card" onclick="loadTool('nikto', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-def">NIK</div>
-                                <div>
-                                    <strong style="color: #fff;">Nikto Web Audit</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Web server misconfiguration check</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('nikto', event)">DOWNLOAD</button>
-                        </div>
-
-                        <div class="tool-card" onclick="loadTool('enum4linux', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-def">ENUM</div>
-                                <div>
-                                    <strong style="color: #fff;">Enum4linux SMB Audit</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Windows/Samba share enumeration</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('enum4linux', event)">DOWNLOAD</button>
+                
+                <!-- TOP AI CORE -->
+                <div class="tool-category-name">Autonomous Intelligence Hub</div>
+                <div class="tool-card" onclick="loadTool('ai_core', this)">
+                    <div class="tool-info">
+                        <div class="tool-badge badge-ai">AI</div>
+                        <div>
+                            <strong style="color: #fff;">00. DX08 Neural AI Core</strong>
+                            <div style="font-size: 9.5px; color: #88a0b0;">Automated threat evaluation & guidance</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SECTION 2: OFFENSIVE TOOLS -->
-                <div id="sec-black" class="section-group">
-                    <div class="section-header-title" style="color: var(--offensive);">
-                        SECTION 02 // RED-TEAM ATTACK MATRIX
+                <!-- SECTION 1: WHITE-HAT DEFENSIVE LAB -->
+                <div id="sec-white" class="section-group active" style="margin-top: 10px;">
+                    <div class="section-header-title" style="color: var(--defensive);">[DEFENSIVE & AUDITING TOOLS]</div>
+                    
+                    <div class="tool-category-name">Reconnaissance & Asset Audit</div>
+                    <div class="tool-card" onclick="loadTool('nmap', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-def">NM</div>
+                            <div>
+                                <strong style="color: #fff;">01. Nmap Network Scanner</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Port mapping & service discovery</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('nmap', event)">DOWNLOAD</button>
                     </div>
 
-                    <div class="tool-group">
-                        <div class="tool-category-name">Exploitation Frameworks</div>
-                        <div class="tool-card" onclick="loadTool('metasploit', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-off">MSF</div>
-                                <div>
-                                    <strong style="color: #fff;">Metasploit Console</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Payload delivery & C2 listener</div>
-                                </div>
+                    <div class="tool-card" onclick="loadTool('gobuster', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-def">GO</div>
+                            <div>
+                                <strong style="color: #fff;">02. Gobuster URI Brute</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Web endpoint & directory discovery</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('metasploit', event)">DOWNLOAD</button>
                         </div>
-
-                        <div class="tool-card" onclick="loadTool('sqlmap', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-off">SQL</div>
-                                <div>
-                                    <strong style="color: #fff;">Sqlmap Injection</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Automated SQLi and DB testing</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('sqlmap', event)">DOWNLOAD</button>
-                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('gobuster', event)">DOWNLOAD</button>
                     </div>
 
-                    <div class="tool-group">
-                        <div class="tool-category-name">Credential Testing</div>
-                        <div class="tool-card" onclick="loadTool('hydra', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-off">HYD</div>
-                                <div>
-                                    <strong style="color: #fff;">THC Hydra</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Fast network login brute-forcer</div>
-                                </div>
+                    <div class="tool-card" onclick="loadTool('nikto', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-def">NIK</div>
+                            <div>
+                                <strong style="color: #fff;">03. Nikto Web Vulnerability</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Web server misconfiguration audit</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('hydra', event)">DOWNLOAD</button>
                         </div>
-
-                        <div class="tool-card" onclick="loadTool('john', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-off">JOH</div>
-                                <div>
-                                    <strong style="color: #fff;">John The Ripper</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Offline password hash analyzer</div>
-                                </div>
-                            </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('john', event)">DOWNLOAD</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SECTION 3: CUSTOM TOOLS -->
-                <div id="sec-ourtools" class="section-group">
-                    <div class="section-header-title" style="color: var(--primary);">
-                        SECTION 03 // DX08 PROPRIETARY CUSTOM MODULES
+                        <button type="button" class="download-btn" onclick="downloadToolScript('nikto', event)">DOWNLOAD</button>
                     </div>
 
-                    <div class="tool-group">
-                        <div class="tool-category-name">In-House Frameworks</div>
-                        <div class="tool-card" onclick="loadTool('dx08_session', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-custom">OT1</div>
-                                <div>
-                                    <strong style="color: #fff;">DX08 Session Auditor</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">JWT & Auth cookie security inspector</div>
-                                </div>
+                    <div class="tool-card" onclick="loadTool('enum4linux', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-def">ENUM</div>
+                            <div>
+                                <strong style="color: #fff;">04. Enum4linux SMB Audit</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Samba & Windows share enumeration</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('dx08_session', event)">DOWNLOAD</button>
                         </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('enum4linux', event)">DOWNLOAD</button>
+                    </div>
 
-                        <div class="tool-card" onclick="loadTool('dx08_api', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-custom">OT2</div>
-                                <div>
-                                    <strong style="color: #fff;">DX08 API Fuzzing Daemon</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">REST/GraphQL input & rate-limit check</div>
-                                </div>
+                    <div class="tool-card" onclick="loadTool('searchsploit', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-def">EXDB</div>
+                            <div>
+                                <strong style="color: #fff;">05. Searchsploit Exploit-DB</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Offline CVE & PoC database query</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('dx08_api', event)">DOWNLOAD</button>
                         </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('searchsploit', event)">DOWNLOAD</button>
                     </div>
                 </div>
 
-                <!-- SECTION 4: TUNNELS -->
-                <div id="sec-blackdoor" class="section-group">
-                    <div class="section-header-title" style="color: #ff0080;">
-                        SECTION 04 // RESEARCH TUNNELS & PROTOTYPES
+                <!-- SECTION 2: BLACK-HAT OFFENSIVE LAB -->
+                <div id="sec-black" class="section-group" style="margin-top: 10px;">
+                    <div class="section-header-title" style="color: var(--offensive);">[RED-TEAM ATTACK MATRIX]</div>
+
+                    <div class="tool-category-name">Exploitation Frameworks</div>
+                    <div class="tool-card" onclick="loadTool('metasploit', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">MSF</div>
+                            <div>
+                                <strong style="color: #fff;">01. Metasploit C2 Handler</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Reverse TCP & Meterpreter listener</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('metasploit', event)">DOWNLOAD</button>
                     </div>
 
-                    <div class="tool-group">
-                        <div class="tool-category-name">Traffic & Memory Labs</div>
-                        <div class="tool-card" onclick="loadTool('dns_tunnel', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-tunnel">BT1</div>
-                                <div>
-                                    <strong style="color: #fff;">DNS Tunnel Monitor</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Analyzes data encapsulation over DNS</div>
-                                </div>
+                    <div class="tool-card" onclick="loadTool('sqlmap', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">SQL</div>
+                            <div>
+                                <strong style="color: #fff;">02. Sqlmap DB Takeover</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Automated SQL injection audit</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('dns_tunnel', event)">DOWNLOAD</button>
                         </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('sqlmap', event)">DOWNLOAD</button>
+                    </div>
 
-                        <div class="tool-card" onclick="loadTool('process_mem', this)">
-                            <div class="tool-info">
-                                <div class="tool-badge badge-tunnel">BT2</div>
-                                <div>
-                                    <strong style="color: #fff;">Process Memory Watcher</strong>
-                                    <div style="font-size: 9.5px; color: #88a0b0;">Tracks injection behavior in sandbox</div>
-                                </div>
+                    <div class="tool-category-name">Credential & Phishing</div>
+                    <div class="tool-card" onclick="loadTool('zphisher', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">ZPH</div>
+                            <div>
+                                <strong style="color: #fff;">03. Zphisher Social Engineering</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Phishing simulation & awareness lab</div>
                             </div>
-                            <button type="button" class="download-btn" onclick="downloadToolScript('process_mem', event)">DOWNLOAD</button>
                         </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('zphisher', event)">DOWNLOAD</button>
+                    </div>
+
+                    <div class="tool-card" onclick="loadTool('hydra', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">HYD</div>
+                            <div>
+                                <strong style="color: #fff;">04. THC Hydra Bruteforce</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Parallelized network login tester</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('hydra', event)">DOWNLOAD</button>
+                    </div>
+
+                    <div class="tool-card" onclick="loadTool('john', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">JOH</div>
+                            <div>
+                                <strong style="color: #fff;">05. John the Ripper Cracker</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">CPU password hash cracking suite</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('john', event)">DOWNLOAD</button>
+                    </div>
+
+                    <div class="tool-card" onclick="loadTool('hashcat', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-off">HASH</div>
+                            <div>
+                                <strong style="color: #fff;">06. Hashcat GPU Cracker</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">GPU-accelerated hash analyzer</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('hashcat', event)">DOWNLOAD</button>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: OUR TOOLS // CUSTOM REPO -->
+                <div id="sec-ourtools" class="section-group" style="margin-top: 10px;">
+                    <div class="section-header-title" style="color: var(--primary);">[OUR TOOLS // CUSTOM REPO]</div>
+
+                    <div class="tool-category-name">Proprietary Frameworks</div>
+                    <div class="tool-card" onclick="loadTool('dx08_phish_core', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-custom">OT1</div>
+                            <div>
+                                <strong style="color: #fff;">01. DX08 Session Hijacker</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Token entropy & cookie inspector</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('dx08_phish_core', event)">DOWNLOAD</button>
+                    </div>
+
+                    <div class="tool-card" onclick="loadTool('dx08_cred_stuffing', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-custom">OT2</div>
+                            <div>
+                                <strong style="color: #fff;">02. API Credential Stuffer</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Authentication rate-limit test daemon</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('dx08_cred_stuffing', event)">DOWNLOAD</button>
+                    </div>
+                </div>
+
+                <!-- SECTION 4: BLACK TUNNEL & REPO -->
+                <div id="sec-blackdoor" class="section-group" style="margin-top: 10px;">
+                    <div class="section-header-title" style="color: #ff0080;">[BLACK TUNNEL & REPO]</div>
+
+                    <div class="tool-category-name">Advanced Tunnels & Injection</div>
+                    <div class="tool-card" onclick="loadTool('process_hollowing', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-tunnel">BT1</div>
+                            <div>
+                                <strong style="color: #fff;">01. Process Hollowing Lab</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Memory unmapping & injection telemetry</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('process_hollowing', event)">DOWNLOAD</button>
+                    </div>
+
+                    <div class="tool-card" onclick="loadTool('dns_tunneling', this)">
+                        <div class="tool-info">
+                            <div class="tool-badge badge-tunnel">BT2</div>
+                            <div>
+                                <strong style="color: #fff;">02. DNS Tunneling Daemon</strong>
+                                <div style="font-size: 9.5px; color: #88a0b0;">Encapsulated C2 traffic analysis</div>
+                            </div>
+                        </div>
+                        <button type="button" class="download-btn" onclick="downloadToolScript('dns_tunneling', event)">DOWNLOAD</button>
                     </div>
                 </div>
 
@@ -514,20 +540,20 @@
                     <div id="workspace-title" style="font-size: 12px; color: var(--primary); font-weight: bold;">
                         MODULE // NMAP NETWORK SCANNER
                     </div>
-                    <button type="button" class="copy-btn" id="copy-btn" onclick="copyConsoleOutput()">COPY OUTPUT</button>
+                    <button type="button" class="copy-btn" id="copy-btn" onclick="copyConsoleOutput()">COPY SCRIPT</button>
                 </div>
 
                 <div class="action-bar">
-                    <button type="button" class="seq-btn active" onclick="runSequence(1, this)">[1. INSTALL / SETUP]</button>
-                    <button type="button" class="seq-btn" onclick="runSequence(2, this)">[2. RUN COMMAND]</button>
-                    <button type="button" class="seq-btn" onclick="runSequence(3, this)">[3. DEFENSIVE MITIGATION]</button>
+                    <button type="button" class="seq-btn active" onclick="runSequence(1, this)">[1. SETUP]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(2, this)">[2. EXPLOIT / RUN]</button>
+                    <button type="button" class="seq-btn" onclick="runSequence(3, this)">[3. IMPACT MATRIX]</button>
                 </div>
 
                 <div class="workspace-console" id="workspace-console"></div>
 
                 <div class="workspace-input-group">
                     <span style="color: var(--primary); align-self: center; font-weight: bold; font-size: 13px;">dx08@root:~#</span>
-                    <input type="text" id="terminal-input" class="workspace-input" placeholder="Type tool command or 'help'..." onkeydown="if(event.key === 'Enter') executeTerminalCommand()">
+                    <input type="text" id="terminal-input" class="workspace-input" placeholder="Type tool name (e.g. sqlmap, hydra) or command..." onkeydown="if(event.key === 'Enter') executeTerminalCommand()">
                     <button type="button" class="launch-btn" onclick="executeTerminalCommand()">EXECUTE</button>
                 </div>
             </div>
@@ -536,79 +562,103 @@
     </div>
 
     <script>
-        // MASTER DATABASE OF ALL TOOLS
+        // COMPLETE MASTER DATABASE OF ALL USER TOOLS
         const DB = {
+            "ai_core": {
+                name: "DX08 NEURAL AI OPERATIONS SUITE",
+                seq1: "dx08-ai-engine --status --verify-key\n[*] Model: DX08-RedTeam-Llama-70B\n[*] Telemetry: Ready",
+                seq2: "dx08-ai-engine --query 'Analyze port 445 SMB vulnerability and suggest safe audit commands'\n[AI CORE]: Target protocol identified: SMBv1/v2. Recommended tool: enum4linux with anonymous IPC$ audit.",
+                seq3: "[AI SECURITY]: Use isolated inference containers. Implement strict input filtering against adversarial prompt injection."
+            },
             "nmap": {
-                name: "NMAP NETWORK SCANNER",
-                seq1: "sudo apt update && sudo apt install nmap -y\nnmap --version",
-                seq2: "sudo nmap -sS -sV -T4 -p- 192.168.1.100\n[+] Scanning 65535 ports...\n[+] Port 22/tcp OPEN (OpenSSH 8.9)\n[+] Port 80/tcp OPEN (Apache 2.4.52)",
-                seq3: "[DEFENSE]: Close unused ports. Implement firewalls (iptables/ufw) and configure fail2ban on exposed services."
+                name: "NMAP NETWORK DISCOVERY & AUDIT",
+                seq1: "sudo apt update && sudo apt install nmap -y",
+                seq2: "sudo nmap -sS -sV -O -T4 <target_ip>\n[+] Host: <target_ip> (UP)\n[+] Port 22/tcp OPEN (OpenSSH 8.9)\n[+] Port 80/tcp OPEN (Apache 2.4.52)\n[+] Port 445/tcp OPEN (Samba 4.15)",
+                seq3: "[WHITE-HAT AUDIT]: Maps open attack surface ports and fingerprint service software versions.\n[DEFENSE]: Implement strict firewall rules (iptables/UFW), drop unsolicited SYN scans, and close unused ports."
             },
             "gobuster": {
-                name: "GOBUSTER URI BRUTE-FORCER",
+                name: "GOBUSTER URI & DIRECTORY BRUTE",
                 seq1: "sudo apt install gobuster -y",
-                seq2: "gobuster dir -u http://192.168.1.100:80/ -w /usr/share/wordlists/dirb/common.txt -t 30\n[+] /admin (Status: 301)\n[+] /login.php (Status: 200)",
-                seq3: "[DEFENSE]: Restrict admin panels to internal VPN or localhost. Disable directory browsing in web server config."
+                seq2: "gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt -t 30\n[+] /admin (Status: 301)\n[+] /login.php (Status: 200)\n[+] /config.bak (Status: 200)",
+                seq3: "[WHITE-HAT AUDIT]: Detects hidden web application folders, forgotten backup files, and unprotected endpoints.\n[DEFENSE]: Disable directory indexing in web server config and enforce internal VPN authentication on /admin."
             },
             "nikto": {
                 name: "NIKTO WEB VULNERABILITY SCANNER",
                 seq1: "sudo apt install nikto -y",
-                seq2: "nikto -h http://192.168.1.100 -C all\n[+] Target IP: 192.168.1.100:80\n[+] Server header leaks version information.\n[+] X-Frame-Options header missing.",
-                seq3: "[DEFENSE]: Enable security headers: Content-Security-Policy, Strict-Transport-Security, and X-Content-Type-Options."
+                seq2: "nikto -h http://<target_ip> -C all\n[+] Target IP: <target_ip>:80\n[+] Server header leaks version: Apache/2.4.52\n[+] X-Frame-Options header missing: Clickjacking risk.",
+                seq3: "[WHITE-HAT AUDIT]: Scans over 6,800 potentially dangerous server files and outdated program versions.\n[DEFENSE]: Enable security headers (CSP, HSTS, X-Content-Type-Options) and keep web server software patched."
             },
             "enum4linux": {
-                name: "ENUM4LINUX SMB AUDIT",
+                name: "ENUM4LINUX SMB AUDIT ENGINE",
                 seq1: "sudo apt install enum4linux -y",
-                seq2: "enum4linux -a 192.168.1.100\n[+] Retrieving workgroup / domain info...\n[+] Identified anonymous share: //192.168.1.100/Public",
-                seq3: "[DEFENSE]: Disable SMBv1. Enforce signed SMB packets and require authentication for all file shares."
+                seq2: "enum4linux -a <target_ip>\n[+] Retrieving Workgroup / Domain details...\n[+] Identified IPC$ null session allowed.\n[+] Share found: //192.168.1.100/Public (Read/Write)",
+                seq3: "[WHITE-HAT AUDIT]: Discovers domain controllers, user accounts, and open network shares.\n[DEFENSE]: Disable SMBv1, disallow anonymous/null IPC sessions, and enforce SMB packet signing."
+            },
+            "searchsploit": {
+                name: "SEARCHSPLOIT EXPLOIT-DB REPOSITORY",
+                seq1: "sudo apt install exploitdb -y && searchsploit -u",
+                seq2: "searchsploit apache 2.4.49\n--------------------------------------------------------------\nExploit Title                          |  Path\nApache 2.4.49 - Path Traversal & RCE   | multiple/remote/50383.sh\n--------------------------------------------------------------",
+                seq3: "[WHITE-HAT AUDIT]: Correlates banners with known public CVEs and proof-of-concept exploits.\n[DEFENSE]: Keep system vulnerability databases synced and prioritize patching exposed internet-facing daemons."
             },
             "metasploit": {
-                name: "METASPLOIT FRAMEWORK C2 CONSOLE",
-                seq1: "msfdb init && msfconsole -q",
-                seq2: "use exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST 192.168.1.10\nset LPORT 4444\nexploit -j\n[*] Exploit running as background job 0.",
-                seq3: "[DEFENSE]: Block inbound & outbound traffic on unauthorized ports. Use EDR solutions to inspect anomalous shell executions."
+                name: "METASPLOIT FRAMEWORK C2 HANDLER",
+                seq1: "sudo apt install metasploit-framework -y && msfdb init",
+                seq2: "msfconsole -q\nuse exploit/multi/handler\nset PAYLOAD linux/x64/meterpreter/reverse_tcp\nset LHOST <attacker_ip>\nset LPORT 4444\nexploit -j\n[*] Started reverse TCP handler on <attacker_ip>:4444",
+                seq3: "[RED-TEAM MATRIX]: Manages payload delivery and reverse shell command-and-control sessions in authorized lab.\n[DEFENSE]: EDR behavior monitoring, egress firewall blocking, and auditing suspicious child processes under web daemons."
             },
             "sqlmap": {
-                name: "SQLMAP INJECTION SUITE",
+                name: "SQLMAP AUTOMATED DB INJECTION",
                 seq1: "sudo apt install sqlmap -y",
-                seq2: "sqlmap -u 'http://192.168.1.100/vuln.php?id=1' --batch --dbs\n[+] Parameter: id (GET)\n[+] Type: boolean-based blind\n[*] Available databases: ['users_db', 'app_data']",
-                seq3: "[DEFENSE]: Use Parameterized Queries (Prepared Statements) in application code. Never concatenate user input into SQL."
+                seq2: "sqlmap -u 'http://<target_ip>/search.php?id=1' --batch --dbs\n[+] Parameter: id (GET)\n[+] Type: boolean-based blind\n[*] Available databases: ['users_db', 'master_data']",
+                seq3: "[RED-TEAM MATRIX]: Verifies database flaws, extracts schemas, and tests data integrity.\n[DEFENSE]: Use Parameterized Queries (Prepared Statements) exclusively. Never concatenate raw user input into SQL."
+            },
+            "zphisher": {
+                name: "ZPHISHER SOCIAL ENGINEERING SIMULATOR",
+                seq1: "git clone https://github.com/htr-tech/zphisher.git\ncd zphisher && bash zphisher.sh",
+                seq2: "[*] Select Port: 8080 (Localhost Lab)\n[*] Choose Template: 01 (Standard Portal)\n[*] Starting PHP Server & local training tunnel...\n[!] Educational awareness simulation active.",
+                seq3: "[RED-TEAM MATRIX]: Tests employee susceptibility to credential harvesting attacks.\n[DEFENSE]: Enforce FIDO2/WebAuthn physical hardware keys, implement DMARC/SPF/DKIM email verification."
             },
             "hydra": {
-                name: "THC HYDRA LOGIN CRACKER",
+                name: "THC HYDRA PARALLELIZED BRUTEFORCE",
                 seq1: "sudo apt install hydra -y",
-                seq2: "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://192.168.1.100 -t 4\n[22][ssh] host: 192.168.1.100   login: admin   password: Password123\n1 of 1 target successfully completed.",
-                seq3: "[DEFENSE]: Enforce strong password complexity, implement MFA (2FA), and lock accounts after 5 failed attempts."
+                seq2: "hydra -l admin -P /usr/share/wordlists/rockyou.txt ssh://<target_ip> -t 4 -V\n[22][ssh] host: <target_ip>   login: admin   password: Password123\n1 of 1 target successfully completed.",
+                seq3: "[RED-TEAM MATRIX]: High-speed online credential verification across SSH, FTP, HTTP, and RDP.\n[DEFENSE]: Use public-key SSH authentication only, disable root password login, and configure fail2ban rate limiting."
             },
             "john": {
-                name: "JOHN THE RIPPER HASH CRACKER",
+                name: "JOHN THE RIPPER CPU HASH CRACKER",
                 seq1: "sudo apt install john -y",
-                seq2: "john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt\nLoaded 1 password hash (sha512crypt)\nadmin123         (user_hash)\nSession completed.",
-                seq3: "[DEFENSE]: Use modern hashing algorithms with high work-factors such as Argon2id or bcrypt with high salt rounds."
+                seq2: "john --wordlist=/usr/share/wordlists/rockyou.txt --format=sha512crypt shadow_hashes.txt\nLoaded 1 password hash (sha512crypt)\nadmin123         (user_hash)\nSession completed.",
+                seq3: "[RED-TEAM MATRIX]: Tests password complexity against stolen shadow file hashes.\n[DEFENSE]: Enforce minimum 16-character passphrases and use memory-hard password hashing (Argon2id, bcrypt)."
             },
-            "dx08_session": {
-                name: "DX08 PROPRIETARY SESSION AUDITOR",
-                seq1: "python3 -m pip install dx08-audit-core",
-                seq2: "dx08-audit --target https://lab.internal --inspect-tokens\n[*] Checking JWT Signing: Alg=RS256 (VALID)\n[*] Checking Cookie Flags: HttpOnly=MISSING, Secure=SET\n[!] Warning: Cookie accessible via Document.cookie.",
-                seq3: "[DEFENSE]: Set 'HttpOnly', 'Secure', and 'SameSite=Strict' on all sensitive authentication cookies."
+            "hashcat": {
+                name: "HASHCAT GPU ACCELERATED CRACKER",
+                seq1: "sudo apt install hashcat -y && hashcat -I",
+                seq2: "hashcat -m 1000 -a 0 ntlm_hashes.txt /usr/share/wordlists/rockyou.txt -O\n[s]tatus: Cracked\nHash.Target: 8846f7eaee8fb117ad06bdd830b7586c:Password123",
+                seq3: "[RED-TEAM MATRIX]: Leverages GPU compute cores to audit Kerberos, NTLM, and WPA handshakes.\n[DEFENSE]: Disable legacy NTLMv1 authentication, implement AES Kerberos tickets, and enforce multi-factor authentication."
             },
-            "dx08_api": {
-                name: "DX08 API FUZZING DAEMON",
-                seq1: "dx08-daemon --init --module api-fuzz",
-                seq2: "dx08-daemon --fuzz --endpoint https://lab.internal/api/v1/user --threads 10\n[+] Testing 150 boundary payloads...\n[+] Rate limiting active: 429 Too Many Requests detected.",
-                seq3: "[DEFENSE]: Enforce strict API schema validation and implement token-bucket rate limiting behind a reverse proxy."
+            "dx08_phish_core": {
+                name: "DX08 PROPRIETARY SESSION HIJACKER",
+                seq1: "python3 -m pip install dx08-session-core",
+                seq2: "dx08-session --target http://<target_ip> --analyze-session\n[*] Checking JWT Signature: RS256 (VALID)\n[!] Warning: Cookie 'dx_sess' has HttpOnly flag MISSING.\n[!] Cookie accessible via client-side Document.cookie.",
+                seq3: "[CUSTOM PROPRIETARY]: Audits token entropy, cookie flags, and session fixation vulnerabilities.\n[DEFENSE]: Always configure 'HttpOnly', 'Secure', and 'SameSite=Strict' flags on sensitive authentication cookies."
             },
-            "dns_tunnel": {
-                name: "DNS TUNNEL MONITORING LAB",
+            "dx08_cred_stuffing": {
+                name: "DX08 API CREDENTIAL STUFFER DAEMON",
+                seq1: "dx08-daemon --init --module api-stuffing",
+                seq2: "dx08-daemon --fuzz --endpoint http://<target_ip>/api/v1/auth --list wordlist.txt --rate 5\n[+] Testing 100 boundary payloads...\n[+] Rate limiting detected: Server returned 429 Too Many Requests.",
+                seq3: "[CUSTOM PROPRIETARY]: Stress-tests authentication APIs against automated credential stuffing attacks.\n[DEFENSE]: Implement token-bucket rate limiting, progressive delays, and bot detection on all login endpoints."
+            },
+            "process_hollowing": {
+                name: "PROCESS HOLLOWING MEMORY INJECTION LAB",
+                seq1: "sudo apt install gcc gdb sysinternals-tools -y",
+                seq2: "strace -f -e trace=ptrace,process_vm_writev ./sample_daemon\n[*] Attached to process 4120\n[*] Intercepting VirtualAllocEx and WriteProcessMemory system calls.\n[*] Process code unmapping behavior identified.",
+                seq3: "[ADVANCED RESEARCH]: Simulates process creation in suspended state followed by memory injection.\n[DEFENSE]: Monitor API telemetry (NtUnmapViewOfSection, VirtualAllocEx) using Sysmon and modern EDR solutions."
+            },
+            "dns_tunneling": {
+                name: "DNS TUNNELING DAEMON & C2 ANALYZER",
                 seq1: "sudo apt install tcpdump dnscat2 -y",
-                seq2: "sudo tcpdump -i eth0 port 53 -nn -vv\n[+] Monitoring anomalous TXT and NULL query record sizes...\n[!] High-frequency Base64 payloads detected in query strings.",
-                seq3: "[DEFENSE]: Monitor internal DNS query length and rate. Drop unauthorized external recursive DNS queries at the firewall."
-            },
-            "process_mem": {
-                name: "PROCESS MEMORY WATCHER",
-                seq1: "sudo apt install strace ltrace gdb -y",
-                seq2: "strace -f -e trace=ptrace,process_vm_writev ./sample_daemon\n[*] Attached to process 4120\n[*] Memory access call intercepted.",
-                seq3: "[DEFENSE]: Enable kernel security flags: sysctl -w kernel.yama.ptrace_scope=2 to restrict arbitrary memory tracing."
+                seq2: "sudo tcpdump -i eth0 port 53 -nn -vv\n[+] Monitoring anomalous TXT and NULL record requests...\n[!] High-frequency Base64 encoded payload detected in DNS query labels.",
+                seq3: "[ADVANCED RESEARCH]: Tests data exfiltration and command encapsulation inside recursive DNS queries.\n[DEFENSE]: Enforce DNS query length limits, monitor TXT record frequency, and block unapproved external DNS servers."
             }
         };
 
@@ -624,7 +674,7 @@
             if (btn) btn.classList.add('active');
         }
 
-        // Load Tool to Console
+        // Load Tool into Console
         function loadTool(key, cardEl) {
             currentTool = key;
             document.querySelectorAll('.tool-card').forEach(c => c.classList.remove('selected'));
@@ -637,7 +687,7 @@
             runSequence(1);
         }
 
-        // Action Sequence (1=Setup, 2=Run, 3=Defense)
+        // Action Sequence (1=Setup, 2=Exploit, 3=Impact Matrix)
         function runSequence(step, btn) {
             if (btn) {
                 document.querySelectorAll('.seq-btn').forEach(b => b.classList.remove('active'));
@@ -657,7 +707,7 @@
             navigator.clipboard.writeText(text).then(() => {
                 const btn = document.getElementById('copy-btn');
                 btn.textContent = "COPIED!";
-                setTimeout(() => btn.textContent = "COPY OUTPUT", 1200);
+                setTimeout(() => btn.textContent = "COPY SCRIPT", 1200);
             });
         }
 
@@ -665,7 +715,7 @@
         function downloadToolScript(key, e) {
             e.stopPropagation();
             const tool = DB[key] || { name: key, seq2: `# Script for ${key}` };
-            const content = `#!/bin/bash\n# DX08 Automated Lab Script\n# Module: ${tool.name}\n\n${tool.seq1 || ''}\n\n${tool.seq2 || ''}\n`;
+            const content = `#!/bin/bash\n# DX08 Automated Cyber Research Script\n# Module: ${tool.name}\n\n${tool.seq1 || ''}\n\n${tool.seq2 || ''}\n`;
             
             const blob = new Blob([content], { type: "text/x-shellscript" });
             const link = document.createElement("a");
@@ -685,11 +735,11 @@
             if (DB[cmd.toLowerCase()]) {
                 loadTool(cmd.toLowerCase());
             } else if (cmd.toLowerCase() === 'help') {
-                consoleEl.textContent += `\n\n> help\nAvailable modules: nmap, gobuster, nikto, enum4linux, metasploit, sqlmap, hydra, john, dx08_session, dx08_api, dns_tunnel, process_mem`;
+                consoleEl.textContent += `\n\n> help\nAvailable tools: nmap, gobuster, nikto, enum4linux, searchsploit, metasploit, sqlmap, zphisher, hydra, john, hashcat, dx08_phish_core, dx08_cred_stuffing, process_hollowing, dns_tunneling`;
             } else if (cmd.toLowerCase() === 'clear') {
                 runSequence(1);
             } else {
-                consoleEl.textContent += `\n\n> ${cmd}\n[EXEC]: Command executed in isolated research environment.`;
+                consoleEl.textContent += `\n\n> ${cmd}\n[EXEC]: Command evaluated in isolated research sandbox.`;
             }
             consoleEl.scrollTop = consoleEl.scrollHeight;
             input.value = '';
