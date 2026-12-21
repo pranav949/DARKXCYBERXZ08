@@ -45,10 +45,10 @@
             background: radial-gradient(circle at top, #0c1524 0%, var(--bg-base) 65%);
             color: var(--text-main);
             font-family: 'Share Tech Mono', 'Fira Code', monospace;
-            height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            overflow-x: hidden;
             position: relative;
         }
 
@@ -64,34 +64,35 @@
         }
 
         .cyber-header {
-            height: 56px;
+            min-height: 56px;
             background: #050912;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 20px;
-            gap: 12px;
+            flex-wrap: wrap;
+            padding: 8px 16px;
+            gap: 10px;
             flex-shrink: 0;
         }
 
         .cyber-logo {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: #fff;
             display: flex;
             align-items: center;
             gap: 8px;
-            white-space: nowrap;
+            flex-wrap: wrap;
         }
 
-        .cyber-logo span { color: var(--accent); font-size: 0.9rem; }
+        .cyber-logo span { color: var(--accent); font-size: 0.85rem; }
 
         .theater-switch {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             background: #04070d;
             padding: 4px;
             border: 1px solid var(--border);
@@ -102,12 +103,13 @@
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 5px 12px;
+            padding: 5px 10px;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             font-weight: 700;
             cursor: pointer;
             border-radius: 3px;
+            white-space: nowrap;
         }
 
         .theater-btn.active {
@@ -117,26 +119,33 @@
             box-shadow: 0 0 10px var(--accent-glow);
         }
 
-        .header-telemetry { display: flex; align-items: center; gap: 14px; font-size: 0.74rem; }
+        .header-telemetry {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.72rem;
+        }
         .telemetry-item { color: var(--text-muted); white-space: nowrap; }
         .telemetry-item b { color: var(--accent); }
 
         .sound-toggle, .clearance-badge {
-            font-size: 0.74rem;
-            padding: 4px 10px;
+            font-size: 0.7rem;
+            padding: 4px 9px;
             border: 1px solid var(--border);
             background: var(--accent-dim);
             color: #fff;
             cursor: pointer;
+            white-space: nowrap;
         }
 
         .workspace {
             flex: 1;
             display: grid;
-            grid-template-columns: 360px 1fr 330px;
+            grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) minmax(270px, 330px);
             gap: 14px;
             padding: 14px;
-            overflow: hidden;
+            min-height: 0;
         }
 
         .panel {
@@ -145,6 +154,7 @@
             border-radius: 6px;
             display: flex;
             flex-direction: column;
+            min-width: 0;
             overflow: hidden;
         }
 
@@ -182,7 +192,14 @@
             background: var(--accent-dim);
         }
 
-        .tool-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+        .tool-list {
+            flex: 1;
+            max-height: 460px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
         .section-tag {
             font-size: 0.68rem;
@@ -201,6 +218,7 @@
             gap: 10px;
             cursor: pointer;
             border-radius: 4px;
+            min-width: 0;
         }
 
         .tool-card:hover, .tool-card.active {
@@ -215,9 +233,15 @@
             border: 1px solid currentColor;
             min-width: 48px;
             text-align: center;
+            flex-shrink: 0;
         }
 
-        .tool-title { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tool-title {
+            font-size: 0.78rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
         .terminal-panel { padding: 14px; gap: 10px; }
 
@@ -225,12 +249,21 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border);
             padding-bottom: 10px;
             gap: 8px;
         }
 
-        .terminal-label { font-size: 0.88rem; color: var(--accent); font-weight: 700; }
+        .terminal-label {
+            font-size: 0.84rem;
+            color: var(--accent);
+            font-weight: 700;
+            overflow-wrap: anywhere;
+            min-width: 0;
+            flex: 1 1 200px;
+        }
+
         .terminal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
         .action-btn {
@@ -239,9 +272,10 @@
             border: 1px solid var(--border);
             padding: 6px 10px;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             cursor: pointer;
             border-radius: 3px;
+            white-space: nowrap;
         }
 
         .action-btn.green, .action-btn:hover {
@@ -250,17 +284,19 @@
             color: #fff;
         }
 
-        .phase-tabs { display: flex; gap: 8px; }
+        .phase-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
 
         .phase-tab {
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text-muted);
-            padding: 6px 12px;
+            padding: 6px 10px;
             font-family: inherit;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             cursor: pointer;
             border-radius: 3px;
+            flex: 1 1 auto;
+            text-align: center;
         }
 
         .phase-tab.active {
@@ -271,14 +307,17 @@
 
         .terminal-screen {
             flex: 1;
+            min-height: 240px;
+            max-height: 460px;
             background: #03070d;
             border: 1px solid var(--border);
             padding: 14px;
             overflow-y: auto;
             color: #b7d2ea;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             line-height: 1.6;
             white-space: pre-wrap;
+            overflow-wrap: anywhere;
             border-radius: 4px;
         }
 
@@ -291,12 +330,13 @@
 
         .cmd-input {
             flex: 1;
+            min-width: 0;
             background: #03070d;
             border: 1px solid var(--border);
             color: var(--text-main);
             font-family: inherit;
             padding: 9px 12px;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             outline: none;
             border-radius: 4px;
         }
@@ -311,6 +351,7 @@
             font-size: 0.74rem;
             cursor: pointer;
             border-radius: 4px;
+            white-space: nowrap;
         }
 
         .exec-btn.ghost {
@@ -319,7 +360,7 @@
             color: var(--text-main);
         }
 
-        .intel-panel { padding: 14px; gap: 12px; overflow-y: auto; }
+        .intel-panel { padding: 14px; gap: 12px; }
         .intel-title {
             font-size: 0.76rem;
             color: var(--accent);
@@ -342,7 +383,7 @@
             gap: 10px;
         }
 
-        .radar-svg { width: 196px; height: 196px; }
+        .radar-svg { width: 196px; height: 196px; max-width: 100%; }
         .radar-sweep { transform-origin: 98px 98px; animation: sweep 3.2s linear infinite; }
         .radar-sweep.paused { animation-play-state: paused; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -359,7 +400,7 @@
         }
 
         .radar-controls { display: grid; grid-template-columns: 1fr auto; gap: 6px; width: 100%; }
-        .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; font-size: 0.72rem; }
+        .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; align-items: center; font-size: 0.72rem; }
 
         .radar-meta {
             width: 100%;
@@ -376,19 +417,42 @@
         .radar-meta b { color: var(--text-main); text-align: right; word-break: break-word; }
 
         .footer-status {
-            height: 34px;
+            min-height: 34px;
             background: #040810;
             border-top: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 20px;
-            font-size: 0.72rem;
+            flex-wrap: wrap;
+            padding: 6px 16px;
+            gap: 8px;
+            font-size: 0.7rem;
             color: var(--text-muted);
             flex-shrink: 0;
         }
 
         .footer-status span { color: var(--accent); }
+
+        @media (max-width: 1080px) {
+            body { overflow-y: auto; }
+            .workspace {
+                grid-template-columns: 1fr;
+                padding: 10px;
+                gap: 10px;
+            }
+            .tool-list { max-height: 240px; }
+            .terminal-screen { max-height: 320px; }
+        }
+
+        @media (max-width: 600px) {
+            .cyber-header { padding: 8px 10px; }
+            .cyber-logo span:last-child { display: none; }
+            .theater-switch { width: 100%; justify-content: space-between; }
+            .theater-btn { flex: 1; text-align: center; padding: 6px 4px; }
+            .header-telemetry { width: 100%; justify-content: space-between; }
+            .terminal-input-bar { flex-direction: column; }
+            .exec-btn { width: 100%; }
+        }
     </style>
 </head>
 <body class="theater-red">
@@ -433,9 +497,9 @@
             </div>
 
             <div class="phase-tabs">
-                <button class="phase-tab active" data-phase="setup" onclick="switchPhase('setup')">[1. SETUP / INSTALL]</button>
-                <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT & COMMANDS]</button>
-                <button class="phase-tab" data-phase="impact" onclick="switchPhase('impact')">[3. IMPACT MATRIX]</button>
+                <button class="phase-tab active" data-phase="setup" onclick="switchPhase('setup')">[1. SETUP]</button>
+                <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT]</button>
+                <button class="phase-tab" data-phase="impact" onclick="switchPhase('impact')">[3. IMPACT]</button>
             </div>
 
             <div class="terminal-screen" id="terminalScreen"></div>
