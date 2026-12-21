@@ -133,7 +133,7 @@
         .workspace {
             flex: 1;
             display: grid;
-            grid-template-columns: 360px 1fr 310px;
+            grid-template-columns: 360px 1fr 330px;
             gap: 14px;
             padding: 14px;
             overflow: hidden;
@@ -305,16 +305,31 @@
             background: var(--accent-dim);
             color: #fff;
             border: 1px solid var(--accent);
-            padding: 9px 16px;
+            padding: 8px 12px;
             font-family: inherit;
             font-weight: 700;
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             cursor: pointer;
             border-radius: 4px;
         }
 
-        .intel-panel { padding: 14px; gap: 12px; }
-        .intel-title { font-size: 0.76rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; letter-spacing: 1.2px; }
+        .exec-btn.ghost {
+            background: transparent;
+            border-color: var(--border);
+            color: var(--text-main);
+        }
+
+        .intel-panel { padding: 14px; gap: 12px; overflow-y: auto; }
+        .intel-title {
+            font-size: 0.76rem;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            letter-spacing: 1.2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
         .radar-box {
             background: #040912;
@@ -327,12 +342,38 @@
             gap: 10px;
         }
 
-        .radar-svg { width: 176px; height: 176px; }
-        .radar-sweep { transform-origin: 90px 90px; animation: sweep 4s linear infinite; }
+        .radar-svg { width: 196px; height: 196px; }
+        .radar-sweep { transform-origin: 98px 98px; animation: sweep 3.2s linear infinite; }
+        .radar-sweep.paused { animation-play-state: paused; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-        .radar-meta { width: 100%; font-size: 0.72rem; display: grid; gap: 6px; color: var(--text-muted); }
-        .radar-meta b { color: var(--text-main); word-break: break-word; }
+        .ping-ring {
+            transform-origin: 98px 98px;
+            animation: ping 2.4s ease-out infinite;
+            opacity: 0;
+        }
+        .ping-ring.active { opacity: 1; }
+        @keyframes ping {
+            0% { transform: scale(0.18); opacity: 0.85; }
+            100% { transform: scale(1); opacity: 0; }
+        }
+
+        .radar-controls { display: grid; grid-template-columns: 1fr auto; gap: 6px; width: 100%; }
+        .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; font-size: 0.72rem; }
+
+        .radar-meta {
+            width: 100%;
+            font-size: 0.72rem;
+            display: grid;
+            gap: 6px;
+            color: var(--text-muted);
+            background: #070d18;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 9px;
+        }
+        .radar-meta > div { display: flex; justify-content: space-between; gap: 8px; }
+        .radar-meta b { color: var(--text-main); text-align: right; word-break: break-word; }
 
         .footer-status {
             height: 34px;
@@ -406,27 +447,49 @@
         </main>
 
         <section class="panel intel-panel">
-            <div class="intel-title">LIVE LOCATION RADAR</div>
+            <div class="intel-title">
+                <span>LIVE LOCATION RADAR</span>
+                <span id="radarSignalTag" style="color:var(--text-muted)">IDLE</span>
+            </div>
             <div class="radar-box">
-                <svg class="radar-svg" viewBox="0 0 180 180">
-                    <circle cx="90" cy="90" r="82" fill="none" stroke="rgba(255,255,255,0.14)" />
-                    <circle cx="90" cy="90" r="54" fill="none" stroke="rgba(255,255,255,0.10)" />
-                    <circle cx="90" cy="90" r="26" fill="none" stroke="rgba(255,255,255,0.10)" />
-                    <line x1="90" y1="8" x2="90" y2="172" stroke="rgba(255,255,255,0.08)" />
-                    <line x1="8" y1="90" x2="172" y2="90" stroke="rgba(255,255,255,0.08)" />
-                    <g class="radar-sweep">
-                        <path d="M90,90 L90,8 A82,82 0 0,1 161,50 Z" fill="var(--accent-dim)" />
+                <svg class="radar-svg" viewBox="0 0 196 196">
+                    <defs>
+                        <radialGradient id="sweepGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35" />
+                            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,0.16)" />
+                    <circle cx="98" cy="98" r="60" fill="none" stroke="rgba(255,255,255,0.11)" />
+                    <circle cx="98" cy="98" r="32" fill="none" stroke="rgba(255,255,255,0.11)" />
+                    <line x1="98" y1="10" x2="98" y2="186" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 4" />
+                    <line x1="10" y1="98" x2="186" y2="98" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 4" />
+                    <circle id="radarPing" class="ping-ring" cx="98" cy="98" r="84" fill="none" stroke="var(--accent)" stroke-width="1.5" />
+                    <g id="radarSweepGroup" class="radar-sweep paused">
+                        <path d="M98,98 L98,10 A88,88 0 0,1 174,54 Z" fill="url(#sweepGrad)" />
+                        <line x1="98" y1="98" x2="98" y2="10" stroke="var(--accent)" stroke-width="1.5" />
                     </g>
-                    <circle id="radarAccRing" cx="90" cy="90" r="14" fill="rgba(0,255,170,0.08)" stroke="var(--green)" stroke-dasharray="3 3" opacity="0.2" />
-                    <circle id="radarBlip" cx="90" cy="90" r="4.5" fill="var(--green)" opacity="0.2" />
+                    <circle id="radarAccRing" cx="98" cy="98" r="14" fill="rgba(0,255,170,0.08)" stroke="var(--green)" stroke-dasharray="3 3" opacity="0.2" />
+                    <circle id="radarBlip" cx="98" cy="98" r="5" fill="var(--green)" opacity="0.25" />
                 </svg>
-                <button class="exec-btn" style="width:100%" onclick="requestLocationRadar()">LOCK / REFRESH RADAR</button>
+
+                <div class="radar-controls">
+                    <button class="exec-btn" onclick="requestLocationRadar()">LOCK / TRACK</button>
+                    <button class="exec-btn ghost" onclick="stopLocationRadar()">STOP</button>
+                </div>
+
                 <div class="radar-meta">
-                    <div>STATUS: <b id="radarStatus">STANDBY</b></div>
-                    <div>PLACE: <b id="radarPlace">--</b></div>
-                    <div>COORDS: <b id="radarCoords">-- , --</b></div>
-                    <div>ACCURACY: <b id="radarAcc">--</b></div>
-                    <div>MAP: <a id="radarMapLink" href="#" target="_blank" rel="noopener" style="color:var(--cyan);display:none;">Open in Maps</a></div>
+                    <div><span>STATUS</span><b id="radarStatus">STANDBY</b></div>
+                    <div><span>PLACE</span><b id="radarPlace">--</b></div>
+                    <div><span>COORDS</span><b id="radarCoords">-- , --</b></div>
+                    <div><span>ACCURACY</span><b id="radarAcc">--</b></div>
+                    <div><span>SPEED / ALT</span><b id="radarKin">--</b></div>
+                    <div><span>FIX AGE</span><b id="radarAge">--</b></div>
+                </div>
+
+                <div class="radar-actions">
+                    <a id="radarMapLink" href="#" target="_blank" rel="noopener" style="color:var(--cyan);display:none;">OPEN MAPS</a>
+                    <button class="action-btn" id="copyRadarBtn" onclick="copyRadarIntel()">COPY INTEL</button>
                 </div>
             </div>
         </section>
@@ -446,6 +509,8 @@
         let currentPhase = 'setup';
         let currentFilter = 'ALL';
         let radarWatchId = null;
+        let lastFixAt = null;
+        let lastRadarText = '';
 
         function playTone(freq, type, duration, vol = 0.05) {
             if (!audioEnabled) return;
@@ -666,66 +731,129 @@
         async function resolvePlaceName(lat, lon) {
             try {
                 const res = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=16`,
+                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`,
                     { headers: { 'Accept': 'application/json' } }
                 );
-                if (!res.ok) return 'Coords only';
-                const data = await res.json();
-                const a = data.address || {};
-                return [a.suburb || a.neighbourhood || a.village, a.city || a.county || a.state_district, a.state]
-                    .filter(Boolean)
-                    .slice(0, 3)
-                    .join(', ') || data.display_name?.split(',').slice(0, 3).join(',') || 'Coords only';
-            } catch {
-                return 'Lookup unavailable';
-            }
+                if (res.ok) {
+                    const data = await res.json();
+                    const a = data.address || {};
+                    const label = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state]
+                        .filter(Boolean).slice(0, 3).join(', ');
+                    if (label) return label;
+                }
+            } catch (_) {}
+
+            try {
+                const fb = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+                if (fb.ok) {
+                    const d = await fb.json();
+                    return [d.locality || d.city, d.principalSubdivision, d.countryCode].filter(Boolean).join(', ') || 'Coords only';
+                }
+            } catch (_) {}
+            return 'Lookup unavailable';
+        }
+
+        function positionBlip(lat, lon, accuracy) {
+            const blip = document.getElementById('radarBlip');
+            const ring = document.getElementById('radarAccRing');
+            const angle = ((Math.abs(lat * 17.3 + lon * 31.7)) % 360) * (Math.PI / 180);
+            const dist = Math.min(54, Math.max(8, Math.log10(Math.max(10, accuracy)) * 18));
+            const x = 98 + Math.cos(angle) * dist;
+            const y = 98 + Math.sin(angle) * dist;
+            const radius = Math.max(11, Math.min(76, Math.round(accuracy / 5)));
+
+            blip.setAttribute('cx', x.toFixed(1));
+            blip.setAttribute('cy', y.toFixed(1));
+            blip.setAttribute('opacity', '1');
+            ring.setAttribute('cx', x.toFixed(1));
+            ring.setAttribute('cy', y.toFixed(1));
+            ring.setAttribute('r', String(radius));
+            ring.setAttribute('opacity', '0.85');
         }
 
         function requestLocationRadar() {
             const status = document.getElementById('radarStatus');
+            const tag = document.getElementById('radarSignalTag');
             const place = document.getElementById('radarPlace');
             const coords = document.getElementById('radarCoords');
             const acc = document.getElementById('radarAcc');
-            const blip = document.getElementById('radarBlip');
-            const ring = document.getElementById('radarAccRing');
+            const kin = document.getElementById('radarKin');
             const mapLink = document.getElementById('radarMapLink');
+            const sweep = document.getElementById('radarSweepGroup');
+            const ping = document.getElementById('radarPing');
 
             if (!navigator.geolocation) {
                 status.textContent = 'UNSUPPORTED';
+                tag.textContent = 'ERR';
                 return;
             }
 
-            if (radarWatchId !== null) navigator.geolocation.clearWatch(radarWatchId);
+            stopLocationRadar(false);
+            playExec();
             status.textContent = 'SCANNING...';
+            tag.textContent = 'LIVE';
+            tag.style.color = 'var(--green)';
+            sweep.classList.remove('paused');
+            ping.classList.add('active');
 
             radarWatchId = navigator.geolocation.watchPosition(
                 async pos => {
-                    const { latitude, longitude, accuracy } = pos.coords;
-                    const radius = Math.max(10, Math.min(72, Math.round(accuracy / 6)));
+                    const { latitude, longitude, accuracy, speed, altitude } = pos.coords;
+                    lastFixAt = Date.now();
+                    playBlip();
 
                     status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (COARSE)';
                     coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
                     acc.textContent = `±${Math.round(accuracy)}m`;
-                    blip.setAttribute('opacity', '1');
-                    ring.setAttribute('r', String(radius));
-                    ring.setAttribute('opacity', '0.85');
 
+                    const spd = speed != null && !Number.isNaN(speed) ? `${(speed * 3.6).toFixed(1)}km/h` : '0km/h';
+                    const alt = altitude != null && !Number.isNaN(altitude) ? `${Math.round(altitude)}m` : '--';
+                    kin.textContent = `${spd} / ${alt}`;
+
+                    positionBlip(latitude, longitude, accuracy);
                     mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
                     mapLink.style.display = 'inline';
 
-                    place.textContent = await resolvePlaceName(latitude, longitude);
+                    const resolved = await resolvePlaceName(latitude, longitude);
+                    place.textContent = resolved;
+                    lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
                 },
                 err => {
                     status.textContent = err.code === 1 ? 'PERMISSION DENIED' : `ERROR (${err.code})`;
+                    tag.textContent = 'BLOCKED';
+                    tag.style.color = 'var(--accent)';
                     place.textContent = 'BLOCKED';
                     coords.textContent = '-- , --';
                     acc.textContent = '--';
-                    blip.setAttribute('opacity', '0.2');
-                    ring.setAttribute('opacity', '0.2');
+                    kin.textContent = '--';
+                    sweep.classList.add('paused');
+                    ping.classList.remove('active');
                     mapLink.style.display = 'none';
                 },
                 { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
             );
+        }
+
+        function stopLocationRadar(resetStatus = true) {
+            if (radarWatchId !== null) {
+                navigator.geolocation.clearWatch(radarWatchId);
+                radarWatchId = null;
+            }
+            document.getElementById('radarSweepGroup').classList.add('paused');
+            document.getElementById('radarPing').classList.remove('active');
+            if (resetStatus) {
+                document.getElementById('radarStatus').textContent = 'STOPPED';
+                document.getElementById('radarSignalTag').textContent = 'IDLE';
+                document.getElementById('radarSignalTag').style.color = 'var(--text-muted)';
+            }
+        }
+
+        function copyRadarIntel() {
+            const payload = lastRadarText || document.getElementById('radarCoords').textContent;
+            navigator.clipboard?.writeText(payload);
+            const btn = document.getElementById('copyRadarBtn');
+            btn.innerText = 'COPIED';
+            setTimeout(() => (btn.innerText = 'COPY INTEL'), 1200);
         }
 
         function executeManualCommand() {
@@ -738,7 +866,8 @@
             if (val === 'clear') displayTerminalContent();
             else if (val === 'simulate') runSimulation();
             else if (val === 'radar') requestLocationRadar();
-            else if (val === 'help') screen.innerHTML += "[HELP] Commands: simulate, radar, clear, help or tool code.\n";
+            else if (val === 'radar stop') stopLocationRadar();
+            else if (val === 'help') screen.innerHTML += "[HELP] Commands: simulate, radar, radar stop, clear, help or tool code.\n";
             else {
                 const found = arsenal.find(t => t.name.toLowerCase().includes(val) || t.code.toLowerCase() === val);
                 if (found) selectTool(found.id);
@@ -755,6 +884,10 @@
         setInterval(() => {
             const now = new Date();
             document.getElementById('utcClock').innerText = now.toUTCString().split(' ')[4] + " UTC";
+            if (lastFixAt) {
+                const sec = Math.max(0, Math.floor((Date.now() - lastFixAt) / 1000));
+                document.getElementById('radarAge').textContent = `${sec}s ago`;
+            }
             if (Math.random() > 0.6) {
                 document.getElementById('cpuUsage').innerText = Math.floor(14 + Math.random() * 15) + "%";
                 document.getElementById('pingVal').innerText = Math.floor(11 + Math.random() * 8) + "ms";
