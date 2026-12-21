@@ -142,7 +142,7 @@
         .workspace {
             flex: 1;
             display: grid;
-            grid-template-columns: minmax(280px, 360px) minmax(0, 1fr) minmax(270px, 330px);
+            grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) minmax(270px, 330px);
             gap: 14px;
             padding: 14px;
             min-height: 0;
@@ -160,6 +160,17 @@
 
         .sidebar { padding: 12px; gap: 10px; }
 
+        .sidebar-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            padding: 2px 2px 4px;
+        }
+        .sidebar-meta b { color: var(--accent); }
+
         .search-box {
             background: #040811;
             border: 1px solid var(--border);
@@ -171,7 +182,6 @@
             width: 100%;
             border-radius: 4px;
         }
-
         .search-box:focus { border-color: var(--accent); }
 
         .category-filters { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -185,7 +195,6 @@
             cursor: pointer;
             border-radius: 3px;
         }
-
         .filter-btn.active, .filter-btn:hover {
             color: var(--accent);
             border-color: var(--accent);
@@ -194,7 +203,7 @@
 
         .tool-list {
             flex: 1;
-            max-height: 460px;
+            max-height: 520px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -210,20 +219,23 @@
         }
 
         .tool-card {
+            position: relative;
             background: var(--bg-card);
             border: 1px solid var(--border);
-            padding: 9px 11px;
+            padding: 10px 11px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             cursor: pointer;
             border-radius: 4px;
             min-width: 0;
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
         }
-
-        .tool-card:hover, .tool-card.active {
+        .tool-card:hover { transform: translateX(2px); }
+        .tool-card.active {
             background: var(--bg-card-hover);
             border-color: var(--accent);
+            box-shadow: inset 3px 0 0 var(--accent), 0 0 12px var(--accent-glow);
         }
 
         .tool-badge {
@@ -236,12 +248,34 @@
             flex-shrink: 0;
         }
 
-        .tool-title {
-            font-size: 0.78rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .tool-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+        .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .tool-title { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .tool-tags {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            font-size: 0.62rem;
+            color: var(--text-muted);
         }
+
+        .risk-pill { padding: 1px 5px; border-radius: 2px; border: 1px solid var(--border); font-weight: 700; }
+        .risk-crit { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+        .risk-high { color: var(--amber); border-color: rgba(255, 183, 0, 0.45); }
+        .risk-med  { color: var(--cyan); border-color: rgba(0, 242, 255, 0.35); }
+
+        .pin-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 2px;
+        }
+        .pin-btn.pinned { color: var(--amber); }
 
         .terminal-panel { padding: 14px; gap: 10px; }
 
@@ -277,7 +311,6 @@
             border-radius: 3px;
             white-space: nowrap;
         }
-
         .action-btn.green, .action-btn:hover {
             border-color: var(--accent);
             background: var(--accent-dim);
@@ -298,7 +331,6 @@
             flex: 1 1 auto;
             text-align: center;
         }
-
         .phase-tab.active {
             color: var(--accent);
             border-color: var(--accent);
@@ -308,7 +340,7 @@
         .terminal-screen {
             flex: 1;
             min-height: 240px;
-            max-height: 460px;
+            max-height: 520px;
             background: #03070d;
             border: 1px solid var(--border);
             padding: 14px;
@@ -353,12 +385,7 @@
             border-radius: 4px;
             white-space: nowrap;
         }
-
-        .exec-btn.ghost {
-            background: transparent;
-            border-color: var(--border);
-            color: var(--text-main);
-        }
+        .exec-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-main); }
 
         .intel-panel { padding: 14px; gap: 12px; }
         .intel-title {
@@ -388,23 +415,14 @@
         .radar-sweep.paused { animation-play-state: paused; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-        .ping-ring {
-            transform-origin: 98px 98px;
-            animation: ping 2.4s ease-out infinite;
-            opacity: 0;
-        }
+        .ping-ring { transform-origin: 98px 98px; animation: ping 2.4s ease-out infinite; opacity: 0; }
         .ping-ring.active { opacity: 1; }
         @keyframes ping {
             0% { transform: scale(0.18); opacity: 0.85; }
             100% { transform: scale(1); opacity: 0; }
         }
 
-        .radar-controls {
-            display: flex;
-            gap: 8px;
-            width: 100%;
-        }
-
+        .radar-controls { display: flex; gap: 8px; width: 100%; }
         .radar-controls .primary-cta {
             flex: 1;
             background: var(--accent);
@@ -413,16 +431,12 @@
             box-shadow: 0 0 16px var(--accent-glow);
             letter-spacing: 0.8px;
         }
-
         .radar-controls .primary-cta.is-tracking {
             background: var(--accent-dim);
             color: #fff;
             box-shadow: 0 0 10px var(--accent-glow);
         }
-
-        .radar-controls .is-hidden {
-            display: none;
-        }
+        .radar-controls .is-hidden { display: none; }
 
         .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; align-items: center; font-size: 0.72rem; }
 
@@ -454,17 +468,12 @@
             color: var(--text-muted);
             flex-shrink: 0;
         }
-
         .footer-status span { color: var(--accent); }
 
         @media (max-width: 1080px) {
             body { overflow-y: auto; }
-            .workspace {
-                grid-template-columns: 1fr;
-                padding: 10px;
-                gap: 10px;
-            }
-            .tool-list { max-height: 240px; }
+            .workspace { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+            .tool-list { max-height: 260px; }
             .terminal-screen { max-height: 320px; }
         }
 
@@ -506,6 +515,10 @@
                 <button class="filter-btn" onclick="setFilter('EXPLOIT', this)">EXPLOIT</button>
                 <button class="filter-btn" onclick="setFilter('CRACK', this)">CRACKING</button>
                 <button class="filter-btn" onclick="setFilter('LATERAL', this)">LATERAL</button>
+            </div>
+            <div class="sidebar-meta">
+                <span>ACTIVE THEATER: <b id="sidebarTheater">RED HAT</b></span>
+                <span id="sidebarShown">0 / 16</span>
             </div>
             <div class="tool-list" id="toolListContainer"></div>
         </aside>
@@ -597,6 +610,7 @@
         let selectedToolId = 0;
         let currentPhase = 'setup';
         let currentFilter = 'ALL';
+        let pinnedToolIds = new Set([0, 10]);
         let radarWatchId = null;
         let lastFixAt = null;
         let lastRadarText = '';
@@ -630,6 +644,25 @@
             audioEnabled = !audioEnabled;
             document.getElementById('soundBtn').innerText = audioEnabled ? "AUDIO: [ON]" : "AUDIO: [MUTED]";
         }
+
+        const toolMeta = {
+            0:  { risk: 'MED',  tag: 'AI-CORE' },
+            1:  { risk: 'CRIT', tag: 'C2 / EXPLOIT' },
+            2:  { risk: 'CRIT', tag: 'DB / INJECT' },
+            3:  { risk: 'HIGH', tag: 'PHISH / WEB' },
+            4:  { risk: 'HIGH', tag: 'AUTH / BRUTE' },
+            5:  { risk: 'MED',  tag: 'HASH / CPU' },
+            6:  { risk: 'HIGH', tag: 'HASH / GPU' },
+            7:  { risk: 'CRIT', tag: 'SHELL / PY' },
+            8:  { risk: 'HIGH', tag: 'SOCKET / NC' },
+            9:  { risk: 'HIGH', tag: 'TLS / TUNNEL' },
+            10: { risk: 'MED',  tag: 'PORT / SYN' },
+            11: { risk: 'MED',  tag: 'PROXY / WEB' },
+            12: { risk: 'MED',  tag: 'DIR / ENUM' },
+            13: { risk: 'MED',  tag: 'PCAP / NET' },
+            14: { risk: 'MED',  tag: 'WEB / SCAN' },
+            15: { risk: 'CRIT', tag: 'PRIVESC / LIN' }
+        };
 
         const arsenal = [
             { id: 0, theater: 'red', code: "AI", color: "#00f2ff", category: "AUTONOMOUS INTELLIGENCE HUB", filter: "ALL", name: "00. DX08 Neural AI Knowledge Core",
@@ -714,35 +747,79 @@
             renderTools(document.getElementById('searchBox').value);
         }
 
+        function togglePinTool(event, id) {
+            event.stopPropagation();
+            playClick();
+            if (pinnedToolIds.has(id)) pinnedToolIds.delete(id);
+            else pinnedToolIds.add(id);
+            renderTools(document.getElementById('searchBox').value);
+        }
+
+        function createToolCard(tool) {
+            const meta = toolMeta[tool.id] || { risk: 'MED', tag: tool.filter };
+            const isPinned = pinnedToolIds.has(tool.id);
+            const riskClass = meta.risk === 'CRIT' ? 'risk-crit' : meta.risk === 'HIGH' ? 'risk-high' : 'risk-med';
+
+            const card = document.createElement('div');
+            card.className = 'tool-card' + (tool.id === selectedToolId ? ' active' : '');
+            card.onclick = () => { playBlip(); selectTool(tool.id); };
+
+            card.innerHTML = `
+                <div class="tool-badge" style="color:${tool.color};border-color:${tool.color}">${tool.code}</div>
+                <div class="tool-main">
+                    <div class="tool-top">
+                        <div class="tool-title">${tool.name}</div>
+                        <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" title="Pin module" onclick="togglePinTool(event, ${tool.id})">${isPinned ? '★' : '☆'}</button>
+                    </div>
+                    <div class="tool-tags">
+                        <span class="risk-pill ${riskClass}">${meta.risk}</span>
+                        <span>${meta.tag}</span>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
         function renderTools(filterText = '') {
             const container = document.getElementById('toolListContainer');
             container.innerHTML = '';
-            let lastCategory = '';
+            document.getElementById('sidebarTheater').innerText = activeTheater.toUpperCase() + ' HAT';
 
+            const q = filterText.trim().toLowerCase();
             const filtered = arsenal.filter(t => {
                 const matchesTheater = currentFilter !== 'ALL' || t.theater === activeTheater;
                 const matchesFilter = currentFilter === 'ALL' || t.filter === currentFilter;
-                const matchesText = t.name.toLowerCase().includes(filterText.toLowerCase()) ||
-                                    t.code.toLowerCase().includes(filterText.toLowerCase()) ||
-                                    t.category.toLowerCase().includes(filterText.toLowerCase());
+                const meta = toolMeta[t.id] || { risk: 'MED', tag: '' };
+                const matchesText = !q ||
+                    t.name.toLowerCase().includes(q) ||
+                    t.code.toLowerCase().includes(q) ||
+                    t.category.toLowerCase().includes(q) ||
+                    meta.tag.toLowerCase().includes(q);
                 return matchesTheater && matchesFilter && matchesText;
             });
 
-            document.getElementById('toolCount').innerText = filtered.length + " MODULES";
+            document.getElementById('toolCount').innerText = filtered.length + ' MODULES';
+            document.getElementById('sidebarShown').innerText = `${filtered.length} / ${arsenal.length}`;
 
+            const pinned = filtered.filter(t => pinnedToolIds.has(t.id));
+            if (pinned.length) {
+                const pinHeader = document.createElement('div');
+                pinHeader.className = 'section-tag';
+                pinHeader.innerText = 'PINNED ARSENAL';
+                container.appendChild(pinHeader);
+                pinned.forEach(tool => container.appendChild(createToolCard(tool)));
+            }
+
+            let lastCategory = '';
             filtered.forEach(tool => {
                 if (tool.category !== lastCategory) {
                     const catEl = document.createElement('div');
-                    catEl.className = "section-tag";
+                    catEl.className = 'section-tag';
                     catEl.innerText = tool.category;
                     container.appendChild(catEl);
                     lastCategory = tool.category;
                 }
-                const card = document.createElement('div');
-                card.className = "tool-card" + (tool.id === selectedToolId ? " active" : "");
-                card.onclick = () => { playBlip(); selectTool(tool.id); };
-                card.innerHTML = `<div class="tool-badge" style="color:${tool.color};border-color:${tool.color}">${tool.code}</div><div class="tool-title">${tool.name}</div>`;
-                container.appendChild(card);
+                container.appendChild(createToolCard(tool));
             });
 
             if (filtered.length && !filtered.some(t => t.id === selectedToolId)) {
