@@ -441,7 +441,7 @@
             <div class="terminal-screen" id="terminalScreen"></div>
 
             <div class="terminal-input-bar">
-                <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, clear, help or tool code...">
+                <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, radar stop, clear, help...">
                 <button class="exec-btn" onclick="executeManualCommand()">EXECUTE</button>
             </div>
         </main>
@@ -511,6 +511,10 @@
         let radarWatchId = null;
         let lastFixAt = null;
         let lastRadarText = '';
+        let bestFix = null;
+        let geocodeSeq = 0;
+        let lastGeocodeKey = '';
+        let lastGeocodeLabel = '';
 
         function playTone(freq, type, duration, vol = 0.05) {
             if (!audioEnabled) return;
@@ -728,7 +732,22 @@
             }, (idx + 1) * 300));
         }
 
+        function haversineMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const toRad = d => (d * Math.PI) / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        }
+
         async function resolvePlaceName(lat, lon) {
+            const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+            if (key === lastGeocodeKey && lastGeocodeLabel) return lastGeocodeLabel;
+
+            const seq = ++geocodeSeq;
+            let label = lastGeocodeLabel || 'Coords only';
+
             try {
                 const res = await fetch(
                     `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`,
@@ -737,36 +756,39 @@
                 if (res.ok) {
                     const data = await res.json();
                     const a = data.address || {};
-                    const label = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state]
+                    const parsed = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state]
                         .filter(Boolean).slice(0, 3).join(', ');
-                    if (label) return label;
+                    if (parsed) label = parsed;
                 }
-            } catch (_) {}
+            } catch (_) {
+                try {
+                    const fb = await fetch(
+                        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`
+                    );
+                    if (fb.ok) {
+                        const d = await fb.json();
+                        const parsed = [d.locality || d.city, d.principalSubdivision, d.countryCode].filter(Boolean).join(', ');
+                        if (parsed) label = parsed;
+                    }
+                } catch (_) {}
+            }
 
-            try {
-                const fb = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
-                if (fb.ok) {
-                    const d = await fb.json();
-                    return [d.locality || d.city, d.principalSubdivision, d.countryCode].filter(Boolean).join(', ') || 'Coords only';
-                }
-            } catch (_) {}
-            return 'Lookup unavailable';
+            if (seq !== geocodeSeq) return lastGeocodeLabel || label;
+            lastGeocodeKey = key;
+            lastGeocodeLabel = label;
+            return label;
         }
 
-        function positionBlip(lat, lon, accuracy) {
+        function positionBlip(accuracy) {
             const blip = document.getElementById('radarBlip');
             const ring = document.getElementById('radarAccRing');
-            const angle = ((Math.abs(lat * 17.3 + lon * 31.7)) % 360) * (Math.PI / 180);
-            const dist = Math.min(54, Math.max(8, Math.log10(Math.max(10, accuracy)) * 18));
-            const x = 98 + Math.cos(angle) * dist;
-            const y = 98 + Math.sin(angle) * dist;
             const radius = Math.max(11, Math.min(76, Math.round(accuracy / 5)));
 
-            blip.setAttribute('cx', x.toFixed(1));
-            blip.setAttribute('cy', y.toFixed(1));
+            blip.setAttribute('cx', '98');
+            blip.setAttribute('cy', '98');
             blip.setAttribute('opacity', '1');
-            ring.setAttribute('cx', x.toFixed(1));
-            ring.setAttribute('cy', y.toFixed(1));
+            ring.setAttribute('cx', '98');
+            ring.setAttribute('cy', '98');
             ring.setAttribute('r', String(radius));
             ring.setAttribute('opacity', '0.85');
         }
@@ -789,6 +811,7 @@
             }
 
             stopLocationRadar(false);
+            bestFix = null;
             playExec();
             status.textContent = 'SCANNING...';
             tag.textContent = 'LIVE';
@@ -799,10 +822,22 @@
             radarWatchId = navigator.geolocation.watchPosition(
                 async pos => {
                     const { latitude, longitude, accuracy, speed, altitude } = pos.coords;
+
+                    if (bestFix) {
+                        const dist = haversineMeters(bestFix.latitude, bestFix.longitude, latitude, longitude);
+                        const worseAccuracy = accuracy > bestFix.accuracy * 2.5 && accuracy > 150;
+                        const impossibleJump = dist > 2000 && accuracy >= bestFix.accuracy;
+                        if (worseAccuracy || impossibleJump) {
+                            status.textContent = 'GLITCH FILTERED';
+                            return;
+                        }
+                    }
+
+                    bestFix = { latitude, longitude, accuracy };
                     lastFixAt = Date.now();
                     playBlip();
 
-                    status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (COARSE)';
+                    status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (TRACKING)';
                     coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
                     acc.textContent = `±${Math.round(accuracy)}m`;
 
@@ -810,7 +845,7 @@
                     const alt = altitude != null && !Number.isNaN(altitude) ? `${Math.round(altitude)}m` : '--';
                     kin.textContent = `${spd} / ${alt}`;
 
-                    positionBlip(latitude, longitude, accuracy);
+                    positionBlip(accuracy);
                     mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
                     mapLink.style.display = 'inline';
 
@@ -830,7 +865,7 @@
                     ping.classList.remove('active');
                     mapLink.style.display = 'none';
                 },
-                { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 }
+                { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
             );
         }
 
