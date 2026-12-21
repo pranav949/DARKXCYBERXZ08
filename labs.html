@@ -399,7 +399,31 @@
             100% { transform: scale(1); opacity: 0; }
         }
 
-        .radar-controls { display: grid; grid-template-columns: 1fr auto; gap: 6px; width: 100%; }
+        .radar-controls {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .radar-controls .primary-cta {
+            flex: 1;
+            background: var(--accent);
+            color: #04070d;
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+            letter-spacing: 0.8px;
+        }
+
+        .radar-controls .primary-cta.is-tracking {
+            background: var(--accent-dim);
+            color: #fff;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .radar-controls .is-hidden {
+            display: none;
+        }
+
         .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; align-items: center; font-size: 0.72rem; }
 
         .radar-meta {
@@ -451,7 +475,8 @@
             .theater-btn { flex: 1; text-align: center; padding: 6px 4px; }
             .header-telemetry { width: 100%; justify-content: space-between; }
             .terminal-input-bar { flex-direction: column; }
-            .exec-btn { width: 100%; }
+            .radar-controls .exec-btn { width: auto; }
+            .terminal-input-bar .exec-btn { width: 100%; }
         }
     </style>
 </head>
@@ -538,8 +563,8 @@
                 </svg>
 
                 <div class="radar-controls">
-                    <button class="exec-btn" onclick="requestLocationRadar()">LOCK / TRACK</button>
-                    <button class="exec-btn ghost" onclick="stopLocationRadar()">STOP</button>
+                    <button id="radarLockBtn" class="exec-btn primary-cta" onclick="requestLocationRadar()">LOCK / TRACK</button>
+                    <button id="radarStopBtn" class="exec-btn ghost is-hidden" onclick="stopLocationRadar()">STOP</button>
                 </div>
 
                 <div class="radar-meta">
@@ -796,6 +821,22 @@
             }, (idx + 1) * 300));
         }
 
+        function setRadarControlsState(mode) {
+            const lockBtn = document.getElementById('radarLockBtn');
+            const stopBtn = document.getElementById('radarStopBtn');
+            if (!lockBtn || !stopBtn) return;
+
+            if (mode === 'scanning' || mode === 'locked') {
+                stopBtn.classList.remove('is-hidden');
+                lockBtn.classList.add('is-tracking');
+                lockBtn.textContent = mode === 'locked' ? 'REFRESH LOCK' : 'SCANNING...';
+            } else {
+                stopBtn.classList.add('is-hidden');
+                lockBtn.classList.remove('is-tracking');
+                lockBtn.textContent = 'LOCK / TRACK';
+            }
+        }
+
         function haversineMeters(lat1, lon1, lat2, lon2) {
             const R = 6371000;
             const toRad = d => (d * Math.PI) / 180;
@@ -871,6 +912,7 @@
             if (!navigator.geolocation) {
                 status.textContent = 'UNSUPPORTED';
                 tag.textContent = 'ERR';
+                setRadarControlsState('idle');
                 return;
             }
 
@@ -882,6 +924,7 @@
             tag.style.color = 'var(--green)';
             sweep.classList.remove('paused');
             ping.classList.add('active');
+            setRadarControlsState('scanning');
 
             radarWatchId = navigator.geolocation.watchPosition(
                 async pos => {
@@ -902,6 +945,7 @@
                     playBlip();
 
                     status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (TRACKING)';
+                    setRadarControlsState('locked');
                     coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
                     acc.textContent = `±${Math.round(accuracy)}m`;
 
@@ -928,6 +972,7 @@
                     sweep.classList.add('paused');
                     ping.classList.remove('active');
                     mapLink.style.display = 'none';
+                    setRadarControlsState('idle');
                 },
                 { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
             );
@@ -944,6 +989,7 @@
                 document.getElementById('radarStatus').textContent = 'STOPPED';
                 document.getElementById('radarSignalTag').textContent = 'IDLE';
                 document.getElementById('radarSignalTag').style.color = 'var(--text-muted)';
+                setRadarControlsState('idle');
             }
         }
 
@@ -993,6 +1039,7 @@
             }
         }, 1000);
 
+        setRadarControlsState('idle');
         renderTools();
     </script>
 </body>
