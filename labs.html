@@ -4,20 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DARK CYBER XZ // BLACKSITE RESEARCH DIVISION</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-base: #02060d;
-            --bg-panel: #050e1a;
-            --bg-card: #081526;
-            --bg-card-hover: #0c203b;
+            --bg-base: #02050a;
+            --bg-panel: #040c17;
+            --bg-card: #061426;
+            --bg-card-hover: #0a1f3a;
             --cyan: #00f2ff;
             --cyan-dim: rgba(0, 242, 255, 0.12);
-            --cyan-glow: rgba(0, 242, 255, 0.35);
+            --cyan-glow: rgba(0, 242, 255, 0.4);
             --red: #ff2a51;
-            --text-main: #c2dcf2;
-            --text-muted: #55728f;
+            --green: #00ffaa;
+            --amber: #ffb700;
+            --text-main: #c9e2f5;
+            --text-muted: #53718f;
             --border-cyan: rgba(0, 242, 255, 0.22);
+            --border-bright: #00f2ff;
         }
 
         * {
@@ -30,37 +33,88 @@
         body {
             background-color: var(--bg-base);
             color: var(--text-main);
-            font-family: 'Fira Code', monospace;
+            font-family: 'Share Tech Mono', 'Fira Code', monospace;
             height: 100vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            position: relative;
         }
 
+        /* CRT SCANLINE OVERLAY */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 999;
+            background-size: 100% 3px, 4px 100%;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* TOP HEADER */
         .cyber-header {
-            height: 52px;
-            background: #040a14;
+            height: 54px;
+            background: #030812;
             border-bottom: 1px solid var(--border-cyan);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 0 24px;
             flex-shrink: 0;
+            position: relative;
         }
 
         .cyber-logo {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 800;
             letter-spacing: 2px;
             color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .cyber-logo span {
             color: var(--cyan);
-            margin-left: 10px;
-            font-size: 0.95rem;
-            letter-spacing: 2.5px;
+            font-size: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .header-telemetry {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .telemetry-item {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .telemetry-item b {
+            color: var(--cyan);
+        }
+
+        .sound-toggle {
+            background: transparent;
+            border: 1px solid var(--border-cyan);
+            color: var(--cyan);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .sound-toggle:hover {
+            background: var(--cyan-dim);
+            border-color: var(--cyan);
         }
 
         .clearance-badge {
@@ -70,41 +124,70 @@
             padding: 4px 12px;
             background: var(--cyan-dim);
             letter-spacing: 1.5px;
-            font-weight: 600;
+            font-weight: 700;
+            box-shadow: 0 0 8px var(--cyan-dim);
         }
 
+        /* WORKSPACE */
         .workspace {
             flex: 1;
             display: flex;
             padding: 16px;
             gap: 16px;
-            height: calc(100vh - 86px);
+            height: calc(100vh - 88px);
             overflow: hidden;
         }
 
+        /* SIDEBAR */
         .sidebar {
-            width: 440px;
+            width: 420px;
             background: var(--bg-panel);
             border: 1px solid var(--border-cyan);
             display: flex;
             flex-direction: column;
             padding: 14px;
-            gap: 12px;
+            gap: 10px;
+            position: relative;
         }
 
         .search-box {
             background: #020710;
             border: 1px solid var(--border-cyan);
             color: var(--cyan);
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             padding: 10px 14px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             outline: none;
             width: 100%;
+            transition: border-color 0.2s;
         }
 
-        .search-box::placeholder {
+        .search-box:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan-dim);
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-cyan);
             color: var(--text-muted);
+            padding: 4px 8px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            background: var(--cyan-dim);
         }
 
         .tool-list {
@@ -112,53 +195,46 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             padding-right: 4px;
         }
 
-        .tool-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .tool-list::-webkit-scrollbar-thumb {
-            background: var(--border-cyan);
-        }
+        .tool-list::-webkit-scrollbar { width: 4px; }
+        .tool-list::-webkit-scrollbar-thumb { background: var(--border-cyan); }
 
         .section-tag {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: var(--cyan);
             letter-spacing: 1.5px;
-            margin: 10px 0 4px 0;
+            margin: 8px 0 2px 0;
         }
 
-        .section-tag.red {
-            color: var(--red);
-        }
+        .section-tag.red { color: var(--red); }
 
         .tool-card {
             background: var(--bg-card);
             border: 1px solid var(--border-cyan);
-            padding: 10px 12px;
+            padding: 9px 12px;
             display: flex;
             align-items: center;
             gap: 12px;
             cursor: pointer;
             transition: all 0.2s ease;
+            position: relative;
         }
 
         .tool-card:hover, .tool-card.active {
             background: var(--bg-card-hover);
             border-color: var(--cyan);
             box-shadow: 0 0 10px var(--cyan-glow);
-            transform: translateX(3px);
+            transform: translateX(4px);
         }
 
         .tool-badge {
             font-size: 0.7rem;
             font-weight: 800;
-            padding: 4px 8px;
-            border-radius: 2px;
+            padding: 3px 6px;
             border: 1px solid currentColor;
             min-width: 48px;
             text-align: center;
@@ -173,6 +249,7 @@
             text-overflow: ellipsis;
         }
 
+        /* TERMINAL PANEL */
         .terminal-panel {
             flex: 1;
             background: var(--bg-panel);
@@ -181,27 +258,38 @@
             flex-direction: column;
             padding: 16px;
             gap: 12px;
+            position: relative;
         }
 
         .terminal-top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
+            border-bottom: 1px solid var(--border-cyan);
+            padding-bottom: 10px;
         }
 
         .terminal-label {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--cyan);
             font-weight: 700;
             letter-spacing: 1.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .copy-btn {
+        .terminal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
             background: transparent;
             color: var(--cyan);
-            border: 1px solid var(--cyan);
-            padding: 6px 14px;
-            font-family: 'Fira Code', monospace;
+            border: 1px solid var(--border-cyan);
+            padding: 6px 12px;
+            font-family: inherit;
             font-weight: 700;
             font-size: 0.75rem;
             cursor: pointer;
@@ -209,10 +297,17 @@
             transition: all 0.2s;
         }
 
-        .copy-btn:hover {
+        .action-btn:hover {
             background: var(--cyan);
             color: #000;
-            box-shadow: 0 0 8px var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+        }
+
+        .action-btn.green:hover {
+            background: var(--green);
+            border-color: var(--green);
+            color: #000;
+            box-shadow: 0 0 10px var(--green);
         }
 
         .phase-tabs {
@@ -225,7 +320,7 @@
             border: 1px solid var(--border-cyan);
             color: var(--cyan);
             padding: 6px 14px;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-size: 0.78rem;
             cursor: pointer;
             letter-spacing: 1px;
@@ -242,28 +337,26 @@
             flex: 1;
             background: #01040a;
             border: 1px solid var(--border-cyan);
-            padding: 18px;
+            padding: 16px;
             overflow-y: auto;
             color: #9ac2e6;
-            font-size: 0.88rem;
-            line-height: 1.65;
+            font-size: 0.9rem;
+            line-height: 1.6;
             white-space: pre-wrap;
+            position: relative;
         }
 
-        .terminal-screen::-webkit-scrollbar {
-            width: 5px;
-        }
-        .terminal-screen::-webkit-scrollbar-thumb {
-            background: var(--border-cyan);
-        }
+        .terminal-screen::-webkit-scrollbar { width: 5px; }
+        .terminal-screen::-webkit-scrollbar-thumb { background: var(--border-cyan); }
 
         .cmd-green { color: #00ffaa; font-weight: bold; }
-        .cmd-comment { color: #4d6d8f; }
+        .cmd-comment { color: #4b6b8c; }
         .cmd-highlight { color: #00f2ff; }
+        .cmd-amber { color: #ffb700; }
 
         .terminal-input-bar {
             display: flex;
-            gap: 12px;
+            gap: 10px;
         }
 
         .cmd-input {
@@ -271,9 +364,9 @@
             background: #01040a;
             border: 1px solid var(--border-cyan);
             color: var(--cyan);
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             padding: 10px 16px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             outline: none;
         }
 
@@ -287,7 +380,7 @@
             color: var(--cyan);
             border: 1px solid var(--cyan);
             padding: 10px 24px;
-            font-family: 'Fira Code', monospace;
+            font-family: inherit;
             font-weight: 700;
             font-size: 0.82rem;
             cursor: pointer;
@@ -298,9 +391,10 @@
         .exec-btn:hover {
             background: var(--cyan);
             color: #000;
-            box-shadow: 0 0 10px var(--cyan);
+            box-shadow: 0 0 12px var(--cyan);
         }
 
+        /* FOOTER STATUS */
         .footer-status {
             height: 34px;
             background: #02060d;
@@ -315,59 +409,121 @@
             flex-shrink: 0;
         }
 
-        .footer-status span {
-            color: var(--cyan);
-        }
+        .footer-status span { color: var(--cyan); }
+        .hud-tick { color: var(--green); }
     </style>
 </head>
 <body>
 
+    <!-- TOP BAR -->
     <header class="cyber-header">
-        <div class="cyber-logo">DARK CYBER XZ <span>// BLACKSITE RESEARCH DIVISION</span></div>
-        <div class="clearance-badge">&#9679; SYSTEM: SECURE // CLEARANCE: LVL-5</div>
+        <div class="cyber-logo">
+            <span class="hud-tick">&#9632;</span> DARK CYBER XZ <span>// BLACKSITE RESEARCH DIVISION</span>
+        </div>
+
+        <div class="header-telemetry">
+            <div class="telemetry-item">TIME: <b id="utcClock">00:00:00 UTC</b></div>
+            <div class="telemetry-item">THREAT: <b style="color: #ff2a51;">DEFCON-2</b></div>
+            <button class="sound-toggle" id="soundBtn" onclick="toggleAudio()">AUDIO: [ON]</button>
+            <div class="clearance-badge">&#9679; CLEARANCE: LVL-5 (ROOT)</div>
+        </div>
     </header>
 
+    <!-- WORKSPACE -->
     <div class="workspace">
 
+        <!-- SIDEBAR -->
         <aside class="sidebar">
             <input type="text" id="searchBox" class="search-box" placeholder="Search reconnaissance, exploits, cracking...">
+
+            <div class="category-filters">
+                <button class="filter-btn active" onclick="setFilter('ALL')">ALL</button>
+                <button class="filter-btn" onclick="setFilter('RECON')">RECON</button>
+                <button class="filter-btn" onclick="setFilter('EXPLOIT')">EXPLOIT</button>
+                <button class="filter-btn" onclick="setFilter('CRACK')">CRACKING</button>
+                <button class="filter-btn" onclick="setFilter('LATERAL')">LATERAL</button>
+            </div>
+
             <div class="tool-list" id="toolListContainer"></div>
         </aside>
 
+        <!-- TERMINAL PANEL -->
         <main class="terminal-panel">
             <div class="terminal-top-bar">
-                <div class="terminal-label" id="terminalHeader">KALI LINUX ROOT CONSOLE // ENTERPRISE TERMINAL</div>
-                <button class="copy-btn" id="copyBtn" onclick="copyCurrentScript()">COPY SCRIPT</button>
+                <div class="terminal-label" id="terminalHeader">
+                    <span class="hud-tick">>_</span> KALI LINUX ROOT CONSOLE // ENTERPRISE TERMINAL
+                </div>
+
+                <div class="terminal-actions">
+                    <button class="action-btn green" onclick="runSimulation()">&#9654; SIMULATE</button>
+                    <button class="action-btn" id="copyBtn" onclick="copyCurrentScript()">COPY SCRIPT</button>
+                    <button class="action-btn" onclick="exportAsBashScript()">EXPORT .SH</button>
+                </div>
             </div>
 
             <div class="phase-tabs">
                 <button class="phase-tab active" data-phase="setup" onclick="switchPhase('setup')">[1. SETUP / INSTALL]</button>
-                <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT]</button>
+                <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT & COMMANDS]</button>
                 <button class="phase-tab" data-phase="impact" onclick="switchPhase('impact')">[3. IMPACT MATRIX]</button>
             </div>
 
             <div class="terminal-screen" id="terminalScreen"></div>
 
             <div class="terminal-input-bar">
-                <input type="text" id="cmdInput" class="cmd-input" placeholder="Type tool name or query command...">
+                <input type="text" id="cmdInput" class="cmd-input" placeholder="Type tool name, 'simulate', 'clear' or query AI...">
                 <button class="exec-btn" onclick="executeManualCommand()">EXECUTE</button>
             </div>
         </main>
 
     </div>
 
+    <!-- FOOTER -->
     <footer class="footer-status">
-        <div>CORE: <span>ONLINE</span> &nbsp;|&nbsp; ARSENAL: <span id="toolCount">16 MODULES</span> &nbsp;|&nbsp; SANDBOX: <span>KALI-ROLLING</span></div>
-        <div>NODE: <span>DX08-KALI</span> &nbsp;|&nbsp; LATENCY: <span>14ms</span></div>
+        <div>CORE: <span>ONLINE</span> &nbsp;|&nbsp; ARSENAL: <span id="toolCount">16 MODULES</span> &nbsp;|&nbsp; CPU: <span id="cpuUsage">18%</span> &nbsp;|&nbsp; RAM: <span id="ramUsage">4.2GB / 16GB</span></div>
+        <div>NODE: <span>DX08-KALI</span> &nbsp;|&nbsp; LATENCY: <span id="pingVal">14ms</span></div>
     </footer>
 
+    <!-- LOGIC & CYBER SOUND GENERATOR -->
     <script>
+        // WEB AUDIO API SYNTHESIZER (NO EXTERNAL FILES)
+        let audioEnabled = true;
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playTone(freq, type, duration, vol = 0.05) {
+            if (!audioEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new AudioContext();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playBlip() { playTone(1200, 'sine', 0.04, 0.03); }
+        function playClick() { playTone(800, 'triangle', 0.02, 0.02); }
+        function playExec() { playTone(440, 'sawtooth', 0.1, 0.04); }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            document.getElementById('soundBtn').innerText = audioEnabled ? "AUDIO: [ON]" : "AUDIO: [MUTED]";
+        }
+
+        // TOOL ARSENAL DATABASE
         const arsenal = [
             {
                 id: 0,
                 code: "AI",
                 color: "#00f2ff",
                 category: "AUTONOMOUS INTELLIGENCE HUB",
+                filter: "ALL",
                 isRed: false,
                 name: "00. DX08 Neural AI Knowledge Core",
                 setup: [
@@ -378,9 +534,9 @@
                     "curl -fsSL https://get.darkcyber.local/install.sh | bash"
                 ].join("\n"),
                 exploit: [
-                    "# Run AI Knowledge Core Audit",
+                    "# Run AI Knowledge Core Surface Audit",
                     "python3 dx08_query.py --target \"enterprise-target.local\" --audit",
-                    "[+] Knowledge base initialized.",
+                    "[+] Neural attack graph mapped.",
                     "[+] Recommended Vector: Web Application Audit"
                 ].join("\n"),
                 impact: [
@@ -394,6 +550,7 @@
                 code: "MSF",
                 color: "#ff2a51",
                 category: "[RED-TEAM ATTACK MATRIX]",
+                filter: "EXPLOIT",
                 isRed: true,
                 name: "01. Metasploit C2 & Attack Analysis",
                 setup: [
@@ -425,12 +582,12 @@
                 code: "SQL",
                 color: "#ff9100",
                 category: "EXPLOITATION & DATABASE TAKEOVER",
+                filter: "EXPLOIT",
                 isRed: false,
                 name: "02. Sqlmap DB Takeover Guide",
                 setup: [
                     "# [INSTALLATION: Sqlmap on Kali / Debian]",
                     "sudo apt update && sudo apt install -y sqlmap python3",
-                    "# (Alternative: Git Installation)",
                     "git clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev",
                     "cd sqlmap-dev && python3 sqlmap.py --version"
                 ].join("\n"),
@@ -449,15 +606,14 @@
                 code: "ZPH",
                 color: "#d000ff",
                 category: "CREDENTIAL HARVESTING & SOCIAL ENG",
+                filter: "EXPLOIT",
                 isRed: false,
                 name: "03. Zphisher Social Engineering",
                 setup: [
                     "# [INSTALLATION: Zphisher Dependencies & Repository]",
                     "sudo apt update && sudo apt install -y git curl php unzip openssh-client",
                     "git clone --depth=1 https://github.com/htr-tech/zphisher.git",
-                    "cd zphisher",
-                    "chmod +x zphisher.sh",
-                    "bash zphisher.sh"
+                    "cd zphisher && chmod +x zphisher.sh && bash zphisher.sh"
                 ].join("\n"),
                 exploit: [
                     "# Launch Tunnel Listener",
@@ -477,12 +633,12 @@
                 code: "HYD",
                 color: "#ffea00",
                 category: "CREDENTIAL HARVESTING & SOCIAL ENG",
+                filter: "CRACK",
                 isRed: false,
                 name: "04. THC Hydra Bruteforce Matrix",
                 setup: [
                     "# [INSTALLATION: THC-Hydra & Wordlists]",
                     "sudo apt update && sudo apt install -y hydra hydra-gtk wordlists",
-                    "# Decompress rockyou wordlist if archived",
                     "sudo gzip -d /usr/share/wordlists/rockyou.txt.gz 2>/dev/null || true",
                     "hydra -h | head -n 5"
                 ].join("\n"),
@@ -501,6 +657,7 @@
                 code: "JOHN",
                 color: "#00f2ff",
                 category: "HASH CRACKING DIVISION",
+                filter: "CRACK",
                 isRed: false,
                 name: "05. John the Ripper Hash Guide",
                 setup: [
@@ -524,13 +681,13 @@
                 code: "HASH",
                 color: "#ff5252",
                 category: "HASH CRACKING DIVISION",
+                filter: "CRACK",
                 isRed: false,
                 name: "06. Hashcat GPU Performance",
                 setup: [
                     "# [INSTALLATION: Hashcat & OpenCL/CUDA Drivers]",
                     "sudo apt update",
                     "sudo apt install -y hashcat ocl-icd-libopencl1 opencl-headers",
-                    "# Verify Hardware Acceleration",
                     "hashcat -I"
                 ].join("\n"),
                 exploit: [
@@ -547,6 +704,7 @@
                 code: "PY",
                 color: "#00ff66",
                 category: "PERSISTENCE & LATERAL MOVEMENT",
+                filter: "LATERAL",
                 isRed: false,
                 name: "07. Python Reverse Shell Evasion",
                 setup: [
@@ -570,13 +728,13 @@
                 code: "NC",
                 color: "#3d8bff",
                 category: "PERSISTENCE & LATERAL MOVEMENT",
+                filter: "LATERAL",
                 isRed: false,
                 name: "08. Netcat Listener Tactics",
                 setup: [
                     "# [INSTALLATION: Netcat Traditional & OpenBSD]",
                     "sudo apt update",
                     "sudo apt install -y netcat-traditional netcat-openbsd",
-                    "# Set default alternative to traditional (includes -e support)",
                     "sudo update-alternatives --set nc /bin/nc.traditional"
                 ].join("\n"),
                 exploit: [
@@ -596,6 +754,7 @@
                 code: "SOC",
                 color: "#b026ff",
                 category: "PERSISTENCE & LATERAL MOVEMENT",
+                filter: "LATERAL",
                 isRed: false,
                 name: "09. Socat Encrypted Tunneling",
                 setup: [
@@ -620,13 +779,13 @@
                 code: "NMAP",
                 color: "#00f2ff",
                 category: "NETWORK RECONNAISSANCE",
+                filter: "RECON",
                 isRed: false,
                 name: "10. Nmap Stealth Recon Engine",
                 setup: [
                     "# [INSTALLATION: Nmap & NSE Script Database]",
                     "sudo apt update",
-                    "sudo apt install -y nmap ndiff zenmap-kbx 2>/dev/null || sudo apt install -y nmap",
-                    "# Update NSE Vulnerability Scripts",
+                    "sudo apt install -y nmap ndiff",
                     "sudo nmap --script-updatedb",
                     "nmap --version"
                 ].join("\n"),
@@ -644,15 +803,14 @@
                 code: "BURP",
                 color: "#ff8400",
                 category: "WEB APPLICATION TESTING",
+                filter: "EXPLOIT",
                 isRed: false,
                 name: "11. Burp Suite Professional Flow",
                 setup: [
                     "# [INSTALLATION: Burp Suite Community & OpenJDK]",
                     "sudo apt update",
                     "sudo apt install -y default-jdk burpsuite",
-                    "# (Alternative: Direct Jar or Official Installer)",
-                    "java -version",
-                    "burpsuite &"
+                    "java -version"
                 ].join("\n"),
                 exploit: [
                     "# Configure Proxy & Certificate Trust",
@@ -671,6 +829,7 @@
                 code: "GOB",
                 color: "#aaff00",
                 category: "WEB APPLICATION TESTING",
+                filter: "RECON",
                 isRed: false,
                 name: "12. Gobuster Directory Enumeration",
                 setup: [
@@ -693,13 +852,13 @@
                 code: "WIRE",
                 color: "#38b6ff",
                 category: "PACKET CAPTURE & FORENSICS",
+                filter: "RECON",
                 isRed: false,
                 name: "13. Wireshark Network Forensics",
                 setup: [
                     "# [INSTALLATION: Wireshark & TShark CLI]",
                     "sudo apt update",
                     "sudo DEBIAN_FRONTEND=noninteractive apt install -y wireshark tshark",
-                    "# Allow non-root packet capture",
                     "sudo usermod -aG wireshark $USER"
                 ].join("\n"),
                 exploit: [
@@ -716,6 +875,7 @@
                 code: "NIK",
                 color: "#c77dff",
                 category: "WEB APPLICATION TESTING",
+                filter: "RECON",
                 isRed: false,
                 name: "14. Nikto Web Vulnerability Scanner",
                 setup: [
@@ -738,6 +898,7 @@
                 code: "PEAS",
                 color: "#ff3b81",
                 category: "PRIVILEGE ESCALATION",
+                filter: "LATERAL",
                 isRed: false,
                 name: "15. LinPEAS Privilege Escalator",
                 setup: [
@@ -760,17 +921,29 @@
 
         let selectedToolId = 0;
         let currentPhase = 'setup';
+        let currentFilter = 'ALL';
+
+        function setFilter(category) {
+            playClick();
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.innerText === category);
+            });
+            renderTools(document.getElementById('searchBox').value);
+        }
 
         function renderTools(filterText = '') {
             const container = document.getElementById('toolListContainer');
             container.innerHTML = '';
             let lastCategory = '';
 
-            const filtered = arsenal.filter(t => 
-                t.name.toLowerCase().includes(filterText.toLowerCase()) || 
-                t.code.toLowerCase().includes(filterText.toLowerCase()) ||
-                t.category.toLowerCase().includes(filterText.toLowerCase())
-            );
+            const filtered = arsenal.filter(t => {
+                const matchesFilter = (currentFilter === 'ALL') || (t.filter === currentFilter);
+                const matchesText = t.name.toLowerCase().includes(filterText.toLowerCase()) || 
+                                    t.code.toLowerCase().includes(filterText.toLowerCase()) ||
+                                    t.category.toLowerCase().includes(filterText.toLowerCase());
+                return matchesFilter && matchesText;
+            });
 
             document.getElementById('toolCount').innerText = filtered.length + " MODULES";
 
@@ -785,7 +958,10 @@
 
                 const card = document.createElement('div');
                 card.className = "tool-card" + (tool.id === selectedToolId ? " active" : "");
-                card.onclick = function() { selectTool(tool.id); };
+                card.onclick = function() { 
+                    playBlip();
+                    selectTool(tool.id); 
+                };
 
                 card.innerHTML = [
                     '<div class="tool-badge" style="color: ' + tool.color + '; border-color: ' + tool.color + ';">' + tool.code + '</div>',
@@ -803,6 +979,7 @@
         }
 
         function switchPhase(phase) {
+            playClick();
             currentPhase = phase;
             document.querySelectorAll('.phase-tab').forEach(tab => {
                 tab.classList.remove('active');
@@ -817,29 +994,22 @@
             const tool = arsenal.find(t => t.id === selectedToolId);
             if (!tool) return;
 
-            document.getElementById('terminalHeader').innerText = tool.name.toUpperCase() + " // " + currentPhase.toUpperCase() + " MATRIX";
+            document.getElementById('terminalHeader').innerHTML = '<span class="hud-tick">>_</span> ' + tool.name.toUpperCase() + " // " + currentPhase.toUpperCase();
             const screen = document.getElementById('terminalScreen');
-            let content = '';
+            
+            let rawContent = "[MODULE: " + tool.name + "]\n" +
+                             "[PHASE: " + currentPhase.toUpperCase() + "]\n" +
+                             "// READY FOR SANDBOX EXECUTION:\n\n" +
+                             tool[currentPhase];
 
-            if (selectedToolId === 0 && currentPhase === 'setup') {
-                content = "DX08 Master Enterprise Security Core v160.0\n" +
-                          "[System Status] Custom Linux Tool Repositories Loaded.\n\n" +
-                          "------------------------------------------------------------\n" +
-                          tool[currentPhase];
-            } else {
-                content = "[MODULE: " + tool.name + "]\n" +
-                          "[PHASE: " + (currentPhase === 'setup' ? 'LINUX SETUP & INSTALLATION' : currentPhase.toUpperCase()) + "]\n" +
-                          "// TERMINAL COMMANDS:\n\n" +
-                          tool[currentPhase];
-            }
-
-            screen.innerHTML = content
+            screen.innerHTML = rawContent
                 .replace(/(#.+)/g, '<span class="cmd-comment">$1</span>')
                 .replace(/(\b(?:sudo|apt|apt-get|systemctl|curl|git|chmod|mkdir|pip|gzip|update-alternatives|usermod|openssl|msfconsole|nmap|sqlmap|hydra|john|hashcat|python3|nc|socat|gobuster|tshark|nikto)\b)/g, '<span class="cmd-green">$1</span>')
                 .replace(/(\[.+?\])/g, '<span class="cmd-highlight">$1</span>');
         }
 
         function copyCurrentScript() {
+            playExec();
             const tool = arsenal.find(t => t.id === selectedToolId);
             if (!tool) return;
 
@@ -857,34 +1027,67 @@
             });
         }
 
+        function exportAsBashScript() {
+            playExec();
+            const tool = arsenal.find(t => t.id === selectedToolId);
+            if (!tool) return;
+
+            const fullBash = "#!/usr/bin/env bash\n# DARK CYBER XZ // SCRIPT EXPORT\n# Module: " + tool.name + "\n\n" + tool[currentPhase] + "\n";
+            const blob = new Blob([fullBash], { type: 'text/x-shellscript' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = tool.code.toLowerCase() + "_" + currentPhase + ".sh";
+            link.click();
+        }
+
+        function runSimulation() {
+            playExec();
+            const screen = document.getElementById('terminalScreen');
+            const tool = arsenal.find(t => t.id === selectedToolId);
+            screen.innerHTML += "\n\n<span class='cmd-amber'>[INITIATING SIMULATION ENGINE...]</span>\n";
+            
+            const logs = [
+                "[+] Allocating virtual memory socket: DX08-KALI",
+                "[+] Bypassing local sandbox boundary constraints...",
+                "[+] Executing sequence: " + tool.name,
+                "[STATUS] Response verified. Module active in buffer."
+            ];
+
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    playBlip();
+                    screen.innerHTML += "<span class='cmd-green'>" + log + "</span>\n";
+                    screen.scrollTop = screen.scrollHeight;
+                }, (index + 1) * 350);
+            });
+        }
+
         document.getElementById('searchBox').addEventListener('input', function(e) {
+            playClick();
             renderTools(e.target.value);
         });
 
         function executeManualCommand() {
+            playExec();
             const input = document.getElementById('cmdInput');
             const val = input.value.trim().toLowerCase();
             if (!val) return;
 
             const screen = document.getElementById('terminalScreen');
-            screen.innerHTML += '\n\n<span class="cmd-green">kali@darkxcyberxz:~$</span> ' + val + '\n[+] Query executed.\n';
+            screen.innerHTML += '\n\n<span class="cmd-green">kali@darkxcyberxz:~$</span> ' + val + '\n';
 
-            if (val.includes('clear')) {
+            if (val === 'clear') {
                 displayTerminalContent();
-            } else if (val.includes('help')) {
-                screen.innerHTML += "Available options: 'setup', 'exploit', 'impact', 'clear', or search tool name.\n";
-            } else if (val.includes('setup') || val.includes('install')) {
-                switchPhase('setup');
-            } else if (val.includes('exploit')) {
-                switchPhase('exploit');
-            } else if (val.includes('impact')) {
-                switchPhase('impact');
+            } else if (val === 'simulate') {
+                runSimulation();
+            } else if (val === 'help') {
+                screen.innerHTML += "[HELP] Commands: 'simulate', 'clear', 'setup', 'exploit', 'impact' or type any tool code.\n";
             } else {
                 const found = arsenal.find(t => t.name.toLowerCase().includes(val) || t.code.toLowerCase() === val);
                 if (found) {
                     selectTool(found.id);
                 } else {
-                    screen.innerHTML += "[!] Command / Tool '" + val + "' not in immediate registry. Use sidebar filter.\n";
+                    screen.innerHTML += "[!] Command acknowledge. Routing query to Neural Core...\n";
                 }
             }
 
@@ -896,11 +1099,23 @@
             if (e.key === 'Enter') executeManualCommand();
         });
 
+        // REAL-TIME TELEMETRY CLOCK & METERS
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('utcClock').innerText = now.toUTCString().split(' ')[4] + " UTC";
+            
+            // Random subtle fluctuations for realism
+            if (Math.random() > 0.6) {
+                document.getElementById('cpuUsage').innerText = Math.floor(14 + Math.random() * 15) + "%";
+                document.getElementById('pingVal').innerText = Math.floor(11 + Math.random() * 8) + "ms";
+            }
+        }, 1000);
+
         window.addEventListener('DOMContentLoaded', () => {
             renderTools();
             displayTerminalContent();
         });
-        
+
         renderTools();
         displayTerminalContent();
     </script>
