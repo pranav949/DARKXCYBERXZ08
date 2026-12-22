@@ -1351,5 +1351,22 @@
         setRadarControlsState('idle');
         renderTools();
     </script>
+<script>
+const dxToolSpecs = {
+  "socat": { bin: "socat", ver: "socat -V | head -n 2" },
+  "proxychains": { bin: "proxychains4", ver: "command -v proxychains4 || command -v proxychains" }
+};
+function dxBuildZeroSetup(item) {
+  const k = Object.keys(dxToolSpecs).find(x => (item.name || '').toLowerCase().includes(x));
+  const bin = k ? dxToolSpecs[k].bin : (item.code || '').toLowerCase();
+  return `command -v ${bin} >/dev/null 2>&1 || sudo apt-get update && sudo apt-get install -y ${bin}`;
+}
+function dxBuildVerify(item) {
+  const k = Object.keys(dxToolSpecs).find(x => (item.name || '').toLowerCase().includes(x));
+  const bin = k ? dxToolSpecs[k].bin : (item.code || '').toLowerCase();
+  const ver = k && dxToolSpecs[k].ver ? dxToolSpecs[k].ver : `${bin} -h 2>/dev/null || ${bin} --version 2>/dev/null`;
+  return `export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"; which ${bin} && (${ver})`;
+}
+</script>
 </body>
 </html>
