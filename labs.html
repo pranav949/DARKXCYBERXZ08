@@ -436,33 +436,6 @@
             100% { transform: scale(1); opacity: 0; }
         }
 
-        .radar-mode-switch {
-            display: flex;
-            gap: 4px;
-            width: 100%;
-            background: #070d18;
-            border: 1px solid var(--border);
-            padding: 3px;
-            border-radius: 4px;
-        }
-        .mode-btn {
-            flex: 1;
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 5px 6px;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-        .mode-btn.active {
-            color: #fff;
-            background: var(--accent-dim);
-            border-color: var(--accent);
-        }
-
         .radar-controls { display: flex; gap: 8px; width: 100%; }
         .radar-controls .primary-cta {
             flex: 1;
@@ -599,14 +572,14 @@
             <div class="terminal-screen" id="terminalScreen"></div>
 
             <div class="terminal-input-bar">
-                <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, radar ip, radar stop, clear, help...">
+                <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, radar stop, clear, help...">
                 <button class="exec-btn" onclick="executeManualCommand()">EXECUTE</button>
             </div>
         </main>
 
         <section class="panel intel-panel">
             <div class="intel-title">
-                <span>ANTI-SPOOF RADAR</span>
+                <span>ANTI-SPOOF GPS RADAR</span>
                 <span id="radarSignalTag" style="color:var(--text-muted)">IDLE</span>
             </div>
             <div class="radar-box">
@@ -631,12 +604,6 @@
                     <circle id="radarBlip" cx="92" cy="92" r="5" fill="var(--green)" opacity="0.25" />
                 </svg>
 
-                <div class="radar-mode-switch">
-                    <button type="button" class="mode-btn" data-mode="gps" onclick="setRadarMode('gps')">GPS</button>
-                    <button type="button" class="mode-btn" data-mode="ip" onclick="setRadarMode('ip')">IP</button>
-                    <button type="button" class="mode-btn active" data-mode="dual" onclick="setRadarMode('dual')">DUAL</button>
-                </div>
-
                 <div class="radar-controls">
                     <button id="radarLockBtn" class="exec-btn primary-cta" onclick="requestLocationRadar()">LOCK / TRACK</button>
                     <button id="radarStopBtn" class="exec-btn ghost is-hidden" onclick="stopLocationRadar()">STOP</button>
@@ -645,14 +612,11 @@
                 <div id="radarTrustBanner" class="trust-banner">TRUST SCORE: STANDBY</div>
 
                 <div class="radar-meta">
-                    <div><span>SOURCE</span><b id="radarSource">DUAL</b></div>
                     <div><span>STATUS</span><b id="radarStatus">STANDBY</b></div>
                     <div><span>PLACE</span><b id="radarPlace">--</b></div>
                     <div><span>COORDS</span><b id="radarCoords">-- , --</b></div>
                     <div><span>ACCURACY</span><b id="radarAcc">--</b></div>
-                    <div><span>ISP / ASN</span><b id="radarIsp">--</b></div>
-                    <div><span>IP DRIFT (INFO)</span><b id="radarDrift">--</b></div>
-                    <div><span>TZ CHECK</span><b id="radarTz">--</b></div>
+                    <div><span>TIMEZONE</span><b id="radarTz">--</b></div>
                     <div><span>SPEED / ALT</span><b id="radarKin">--</b></div>
                     <div><span>FIX AGE</span><b id="radarAge">--</b></div>
                 </div>
@@ -680,12 +644,10 @@
         let currentFilter = 'ALL';
         let pinnedToolIds = new Set([0, 10]);
 
-        let radarMode = 'dual';
         let radarWatchId = null;
         let lastFixAt = null;
         let lastRadarText = '';
         let bestFix = null;
-        let lastIpFix = null;
         let spoofFlags = [];
         let geocodeSeq = 0;
         let lastGeocodeKey = '';
@@ -970,13 +932,6 @@
             }, (idx + 1) * 300));
         }
 
-        function setRadarMode(mode) {
-            playClick();
-            radarMode = mode;
-            document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-            document.getElementById('radarSource').textContent = mode.toUpperCase();
-        }
-
         function setRadarControlsState(mode) {
             const lockBtn = document.getElementById('radarLockBtn');
             const stopBtn = document.getElementById('radarStopBtn');
@@ -1004,30 +959,12 @@
 
         function evaluateTrustScore() {
             const banner = document.getElementById('radarTrustBanner');
-            const driftEl = document.getElementById('radarDrift');
             const tzEl = document.getElementById('radarTz');
             let score = 100;
             const flags = [...spoofFlags];
 
-            // Indian mobile CGNAT friendly: IP drift is shown as info only, no spoof penalty
-            if (bestFix && lastIpFix) {
-                const driftKm = haversineMeters(bestFix.latitude, bestFix.longitude, lastIpFix.lat, lastIpFix.lon) / 1000;
-                driftEl.textContent = `${driftKm.toFixed(1)} km (CGNAT)`;
-            } else {
-                driftEl.textContent = bestFix || lastIpFix ? 'WAITING PAIR' : '--';
-            }
-
             const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
-            if (lastIpFix && lastIpFix.tz) {
-                const match = lastIpFix.tz === localTz;
-                tzEl.textContent = match ? `OK (${localTz})` : 'MISMATCH';
-                if (!match) {
-                    score -= 25;
-                    flags.push('TZ MISMATCH');
-                }
-            } else {
-                tzEl.textContent = localTz;
-            }
+            tzEl.textContent = localTz;
 
             if (bestFix) {
                 const isExactInt = Number.isInteger(bestFix.accuracy) && bestFix.accuracy <= 5;
@@ -1099,70 +1036,7 @@
             ring.setAttribute('opacity', '0.85');
         }
 
-        async function fetchIpLocationRadar(updatePrimaryCoords = true) {
-            const status = document.getElementById('radarStatus');
-            const place = document.getElementById('radarPlace');
-            const coords = document.getElementById('radarCoords');
-            const acc = document.getElementById('radarAcc');
-            const ispEl = document.getElementById('radarIsp');
-            const mapLink = document.getElementById('radarMapLink');
-
-            const providers = [
-                async () => {
-                    const r = await fetch('https://ipwho.is/');
-                    const d = await r.json();
-                    if (!d.success) throw new Error('ipwho failed');
-                    return {
-                        lat: d.latitude, lon: d.longitude, accKm: 15,
-                        place: [d.city, d.region, d.country].filter(Boolean).join(', '),
-                        isp: [d.connection?.isp, d.connection?.asn ? `AS${d.connection.asn}` : ''].filter(Boolean).join(' · '),
-                        ip: d.ip,
-                        tz: d.timezone?.id || ''
-                    };
-                },
-                async () => {
-                    const r = await fetch('https://ipapi.co/json/');
-                    const d = await r.json();
-                    if (d.error || d.latitude == null) throw new Error('ipapi failed');
-                    return {
-                        lat: d.latitude, lon: d.longitude, accKm: 20,
-                        place: [d.city, d.region, d.country_name].filter(Boolean).join(', '),
-                        isp: [d.org, d.asn].filter(Boolean).join(' · '),
-                        ip: d.ip,
-                        tz: d.timezone || ''
-                    };
-                }
-            ];
-
-            let fix = null;
-            for (const fn of providers) {
-                try { fix = await fn(); break; } catch (_) {}
-            }
-
-            if (!fix) {
-                if (updatePrimaryCoords) status.textContent = 'IP UNAVAILABLE';
-                return;
-            }
-
-            lastIpFix = fix;
-            ispEl.textContent = fix.isp || fix.ip || '--';
-
-            if (updatePrimaryCoords || !bestFix) {
-                lastFixAt = Date.now();
-                coords.textContent = `${fix.lat.toFixed(5)}, ${fix.lon.toFixed(5)}`;
-                place.textContent = fix.place || 'IP Region';
-                acc.textContent = `~${fix.accKm}km (ISP)`;
-                mapLink.href = `https://www.google.com/maps?q=${fix.lat},${fix.lon}`;
-                mapLink.style.display = 'inline';
-                if (updatePrimaryCoords) status.textContent = 'IP LOCK (ISP)';
-                positionBlip(320);
-                lastRadarText = `IP LOCK (${fix.ip || 'n/a'}) | ${fix.place} | ${fix.lat.toFixed(5)}, ${fix.lon.toFixed(5)} | ${fix.isp}`;
-            }
-
-            evaluateTrustScore();
-        }
-
-        async function requestLocationRadar() {
+        function requestLocationRadar() {
             const status = document.getElementById('radarStatus');
             const tag = document.getElementById('radarSignalTag');
             const place = document.getElementById('radarPlace');
@@ -1173,9 +1047,15 @@
             const sweep = document.getElementById('radarSweepGroup');
             const ping = document.getElementById('radarPing');
 
+            if (!navigator.geolocation) {
+                status.textContent = 'GPS UNSUPPORTED';
+                tag.textContent = 'ERR';
+                setRadarControlsState('idle');
+                return;
+            }
+
             stopLocationRadar(false);
             bestFix = null;
-            lastIpFix = null;
             spoofFlags = [];
             playExec();
             status.textContent = 'SCANNING...';
@@ -1184,27 +1064,6 @@
             sweep.classList.remove('paused');
             ping.classList.add('active');
             setRadarControlsState('scanning');
-
-            if (radarMode === 'ip') {
-                await fetchIpLocationRadar(true);
-                setRadarControlsState('locked');
-                return;
-            }
-
-            if (radarMode === 'dual') {
-                fetchIpLocationRadar(false);
-            }
-
-            if (!navigator.geolocation) {
-                status.textContent = 'GPS UNSUPPORTED';
-                if (radarMode === 'dual') {
-                    await fetchIpLocationRadar(true);
-                    setRadarControlsState('locked');
-                } else {
-                    setRadarControlsState('idle');
-                }
-                return;
-            }
 
             radarWatchId = navigator.geolocation.watchPosition(
                 async pos => {
@@ -1250,13 +1109,7 @@
                     lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
                     evaluateTrustScore();
                 },
-                async err => {
-                    if (radarMode === 'dual') {
-                        status.textContent = 'GPS BLOCKED → IP FALLBACK';
-                        await fetchIpLocationRadar(true);
-                        setRadarControlsState('locked');
-                        return;
-                    }
+                err => {
                     status.textContent = err.code === 1 ? 'PERMISSION DENIED' : `ERROR (${err.code})`;
                     tag.textContent = 'BLOCKED';
                     tag.style.color = 'var(--accent)';
@@ -1306,11 +1159,8 @@
             if (val === 'clear') displayTerminalContent();
             else if (val === 'simulate') runSimulation();
             else if (val === 'radar') requestLocationRadar();
-            else if (val === 'radar ip') { setRadarMode('ip'); requestLocationRadar(); }
-            else if (val === 'radar gps') { setRadarMode('gps'); requestLocationRadar(); }
-            else if (val === 'radar dual') { setRadarMode('dual'); requestLocationRadar(); }
             else if (val === 'radar stop') stopLocationRadar();
-            else if (val === 'help') screen.innerHTML += "[HELP] Commands: simulate, radar, radar gps, radar ip, radar dual, radar stop, clear, help or tool code.\n";
+            else if (val === 'help') screen.innerHTML += "[HELP] Commands: simulate, radar, radar stop, clear, help or tool code.\n";
             else {
                 const found = arsenal.find(t => t.name.toLowerCase().includes(val) || t.code.toLowerCase() === val);
                 if (found) selectTool(found.id);
