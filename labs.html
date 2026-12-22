@@ -487,9 +487,97 @@
             77: "curl --version | head -n 1"
         };
 
+        const dxRunById = {
+            0: "python3 dx08_query.py --target \"enterprise-target.local\" --audit",
+            1: "msfconsole -q",
+            2: "sqlmap -u \"https://target.local/item.php?id=1\" --batch --dbs",
+            3: "cd /opt/zphisher/repo && bash ./zphisher.sh",
+            4: "hydra -L users.txt -P /usr/share/wordlists/rockyou.txt ssh://10.10.10.25 -t 16 -f -V",
+            5: "john --wordlist=/usr/share/wordlists/rockyou.txt --rules /tmp/unshadowed.txt",
+            6: "hashcat -m 1000 -a 0 hashes.ntlm /usr/share/wordlists/rockyou.txt -O -w 3",
+            7: "python3 -c 'import socket; print(socket.gethostname())'",
+            8: "nc -nlvp 9001",
+            9: "socat -V | head -n 2",
+            10: "sudo nmap -sS -sV -sC -p- -T4 10.10.10.50 -oA initial_recon",
+            11: "burpsuite",
+            12: "gobuster dir -u https://target.local -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -t 30 -k",
+            13: "sudo tshark -i eth0 -f \"tcp port 80 or tcp port 443\" -w /tmp/target_traffic.pcap",
+            14: "nikto -h https://target.local -output /tmp/nikto_scan.html",
+            15: "~/tools/peass/linpeas.sh -a -q > /tmp/linpeas_report.txt",
+            16: "sliver-client",
+            17: "ip route show dev ligolo",
+            18: "impacket-GetNPUsers lab.local/ -usersfile users.txt -no-pass -dc-ip 10.10.10.10",
+            19: "sudo ./mythic-cli status",
+            20: "nxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --pass-pol",
+            21: "r2 -q -c 'aaa; afl; pdf @main' /tmp/target.bin",
+            22: "certipy find -u lab_user@lab.local -p 'LabPass!' -dc-ip 10.10.10.10 -vulnerable",
+            23: "/opt/pypykatz/bin/pypykatz lsa minidump /tmp/lab_lsass.dmp -o /tmp/creds.json",
+            24: "sudo falco --validate /etc/falco/falco_rules.yaml",
+            25: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v vol || /opt/vol3/.venv/bin/vol) -f /tmp/mem.raw windows.pstree",
+            26: "sudo /var/ossec/bin/wazuh-control status",
+            27: "zeek -r /tmp/capture.pcap -C Log::default_logdir=/tmp/zeek_logs",
+            28: "export PATH=\"$PATH:$HOME/go/bin\"; subfinder -d lab.local -silent | head -n 20",
+            29: "export PATH=\"$PATH:$HOME/go/bin\"; amass enum -passive -d lab.local",
+            30: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v bloodhound-python || /opt/bh/.venv/bin/bloodhound-python) -d lab.local -c DCOnly",
+            31: "export PATH=\"$PATH:$HOME/go/bin\"; chisel --version",
+            32: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v prowler || /opt/prowler/.venv/bin/prowler) aws --services iam --check-only",
+            33: "export PATH=\"$PATH:$HOME/go/bin\"; kerbrute version",
+            34: "ophcrack -h 2>&1 | head -n 5",
+            35: "objdump -h /tmp/target.bin",
+            36: "tetra status",
+            37: "fls -r -p /tmp/disk.img | head -n 20",
+            38: "export PATH=\"$PATH:$HOME/go/bin\"; echo lab.local | dnsx -resp -silent",
+            39: "ls -la /opt/ad-audit",
+            40: "ssh -V",
+            41: "/opt/scout/.venv/bin/scout --version",
+            42: "trivy image --severity HIGH alpine:latest",
+            43: "faillock --user lab_user",
+            44: "echo test | argon2 salt -id -t 2 -m 15 -p 2",
+            45: "readelf -d /tmp/target.bin",
+            46: "openssl s_client -connect lab.local:443 </dev/null",
+            47: "echo '{}' | jq .",
+            48: "sudo bpftool prog list | head -n 15",
+            49: "yara -v",
+            50: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v sigma || /opt/sigma/.venv/bin/sigma) --version",
+            51: "sudo suricata -T -c /etc/suricata/suricata.yaml",
+            52: "syft alpine:latest -o table | head -n 15",
+            53: "export PATH=\"$PATH:$HOME/go/bin\"; echo https://lab.local | httpx -sc -silent",
+            54: "cat /etc/krb5.conf | head -n 15",
+            55: "sudo ufw status verbose",
+            56: "aws --version",
+            57: "docker info --format '{{.SecurityOptions}}' 2>/dev/null || true",
+            58: "sudo sshd -T | grep ciphers",
+            59: "head -n 3 /tmp/hashes.txt",
+            60: "strings -n 8 /tmp/target.bin | head -n 15",
+            61: "openssl crl -in /etc/ssl/crl.pem -noout -nextupdate 2>/dev/null || true",
+            62: "curl -sI https://lab.local | grep -i access-control",
+            63: "sudo auditctl -l",
+            64: "file /tmp/disk.img",
+            65: "journalctl -u ssh -n 10 --no-pager",
+            66: "tcpdump --version | head -n 2",
+            67: "export PATH=\"$PATH:$HOME/go/bin\"; cosign version",
+            68: "export PATH=\"$PATH:$HOME/go/bin\"; naabu -version",
+            69: "ldapsearch -x -H ldap://10.10.10.10 -s base 2>/dev/null || true",
+            70: "tail -n 10 /etc/proxychains4.conf 2>/dev/null || true",
+            71: "aws iam list-roles --max-items 5 2>/dev/null || true",
+            72: "kubectl auth can-i --list 2>/dev/null || true",
+            73: "sudo visudo -c",
+            74: "stat -c '%a %n' /etc/passwd /etc/shadow",
+            75: "r2 -v | head -n 1",
+            76: "ls /usr/local/share/ca-certificates",
+            77: "curl -sI https://lab.local | grep -iE 'ratelimit|retry-after'",
+        };
+
         function dxResolveSetupCmd(item) {
             const key = Object.keys(dxToolContract).find(k => (item.name || '').toLowerCase().includes(k));
-            return key ? dxToolContract[key].setup : item.setup;
+            const base = key ? dxToolContract[key].setup : item.setup;
+            const runCmd = dxRunById[item.id] || item.exploit || '';
+            const verifyCmd = dxVerifyById[item.id] || '';
+            return (
+                base +
+                (runCmd ? "\n\n# [RUN AFTER INSTALL]\n" + runCmd : '') +
+                (verifyCmd ? "\n\n# [INSTALL VERIFICATION]\n" + verifyCmd : '')
+            );
         }
 
         function dxResolveImpactCmd(item) {
