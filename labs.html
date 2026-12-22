@@ -403,7 +403,11 @@
             "nikto":      { setup: `sudo apt-get update && sudo apt-get install -y nikto perl libnet-ssleay-perl`, verify: `nikto -Version | head -n 2` },
             "socat":      { setup: `sudo apt-get update && sudo apt-get install -y socat openssl`, verify: `socat -V | head -n 2` },
             "burp":       { setup: `sudo apt-get update && sudo apt-get install -y default-jdk burpsuite`, verify: `java -version 2>&1 | head -n 1 && command -v burpsuite` },
-            "zeek":       { setup: `sudo apt-get update && sudo apt-get install -y zeek`, verify: `zeek --version` }
+            "zeek":       { setup: `sudo apt-get update && sudo apt-get install -y zeek`, verify: `zeek --version` },
+            "falco":      { setup: `curl -fsSL https://falco.org/repo/falcosecurity-packages.asc | sudo gpg --dearmor -o /usr/share/keyrings/falco-archive-keyring.gpg && echo "deb [signed-by=/usr/share/keyrings/falco-archive-keyring.gpg] https://download.falco.org/packages/deb stable main" | sudo tee /etc/apt/sources.list.d/falcosecurity.list && (sudo apt-get update && sudo apt-get install -y falco || echo "[FALLBACK] Falco APT repo unavailable on this distro; check Falco GitHub releases/.deb")`, verify: `command -v falco && falco --version || echo "[WARN] falco not installed"` },
+            "wazuh":      { setup: `curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg && echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" | sudo tee /etc/apt/sources.list.d/wazuh.list && (sudo apt-get update && sudo WAZUH_MANAGER='10.10.10.5' apt-get install -y wazuh-agent || echo "[FALLBACK] Wazuh APT repo unavailable on this distro; check packages.wazuh.com")`, verify: `dpkg-query -W wazuh-agent 2>/dev/null || echo "[WARN] wazuh-agent not installed"` },
+            "sliver":     { setup: `command -v sliver-client >/dev/null || (curl -fsSL https://sliver.sh/install | sudo bash || echo "[FALLBACK] Install Sliver from BishopFox GitHub releases")`, verify: `command -v sliver-client || command -v sliver || echo "[WARN] sliver not installed"` },
+            "netexec":    { setup: `sudo apt-get update && (sudo apt-get install -y netexec || (sudo apt-get install -y pipx && pipx install git+https://github.com/Pennyw0rth/NetExec.git) || echo "[FALLBACK] Check NetExec docs")`, verify: `command -v nxc && nxc --version || echo "[WARN] nxc not installed"` }
         };
 
         const dxVerifyById = {
@@ -412,7 +416,7 @@
             2:  "sqlmap --version",
             3:  "php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh",
             4:  "hydra -h 2>&1 | head -n 2 && test -e /usr/share/wordlists/rockyou.txt",
-            5:  "john --version",
+            5:  "john --version 2>&1 | head -n 2",
             6:  "hashcat --version && hashcat -I",
             7:  "python3 --version && python3 -c 'import socket; print(\"socket OK\")'",
             8:  "nc -h 2>&1 | head -n 2",
@@ -651,7 +655,7 @@
               exploit: "~/tools/peass/linpeas.sh -a -q > /tmp/linpeas_report.txt",
               impact: "grep -i \"\\[+]\" /tmp/linpeas_report.txt | head -n 20" },
             { id: 16, theater: 'red', code: "SLV", color: "#ff2a51", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "16. Sliver C2 Framework Lab",
-              setup: "curl -fsSL https://sliver.sh/install | sudo bash && sudo systemctl status sliver",
+              setup: "command -v sliver-client >/dev/null || (curl -fsSL https://sliver.sh/install | sudo bash || echo \"[FALLBACK] Install Sliver from BishopFox releases\")",
               exploit: "sliver-client",
               impact: "sessions" },
             { id: 17, theater: 'red', code: "LIG", color: "#00f2ff", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "17. Ligolo-ng TUN Pivoting",
@@ -667,7 +671,7 @@
               exploit: "sudo ./mythic-cli status",
               impact: "sudo ./mythic-cli logs mythic_server | tail -n 30" },
             { id: 20, theater: 'black', code: "NXC", color: "#ffea00", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "CRACK", name: "20. NetExec (nxc) Network Audit",
-              setup: "sudo apt update && (sudo apt install -y netexec || pipx install git+https://github.com/Pennyw0rth/NetExec.git)",
+              setup: "sudo apt update && (sudo apt install -y netexec || (sudo apt install -y pipx && pipx install git+https://github.com/Pennyw0rth/NetExec.git) || echo \"[FALLBACK] Check NetExec docs\")",
               exploit: "nxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --pass-pol",
               impact: "nxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --shares" },
             { id: 21, theater: 'black', code: "GHD", color: "#38b6ff", category: "BINARY REVERSE & CRYPTO", filter: "RECON", name: "21. Ghidra & Radare2 Reverse Lab",
@@ -683,7 +687,7 @@
               exploit: "/opt/pypykatz/bin/pypykatz lsa minidump /tmp/lab_lsass.dmp -o /tmp/creds.json",
               impact: "head -n 20 /tmp/creds.json" },
             { id: 24, theater: 'white', code: "FLC", color: "#00ffaa", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "24. Falco eBPF Runtime Guard",
-              setup: "curl -fsSL https://falco.org/repo/falcosecurity-packages.asc | sudo gpg --dearmor -o /usr/share/keyrings/falco-archive-keyring.gpg && sudo apt update && sudo apt install -y falco",
+              setup: "curl -fsSL https://falco.org/repo/falcosecurity-packages.asc | sudo gpg --dearmor -o /usr/share/keyrings/falco-archive-keyring.gpg && echo \"deb [signed-by=/usr/share/keyrings/falco-archive-keyring.gpg] https://download.falco.org/packages/deb stable main\" | sudo tee /etc/apt/sources.list.d/falcosecurity.list && (sudo apt update && sudo apt install -y falco || echo \"[FALLBACK] Falco APT repo unavailable on this distro\")",
               exploit: "sudo falco --validate /etc/falco/falco_rules.yaml",
               impact: "sudo journalctl -u falco-modern-bpf -n 20" },
             { id: 25, theater: 'white', code: "VOL", color: "#00f2ff", category: "FORENSICS & TELEMETRY", filter: "RECON", name: "25. Volatility 3 Memory Forensics",
@@ -691,7 +695,7 @@
               exploit: "vol -f /tmp/mem.raw windows.pstree",
               impact: "sha256sum /tmp/mem.raw" },
             { id: 26, theater: 'white', code: "WZH", color: "#aaff00", category: "FORENSICS & TELEMETRY", filter: "LATERAL", name: "26. Wazuh Agent & FIM Audit",
-              setup: "curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg && sudo apt update && sudo WAZUH_MANAGER='10.10.10.5' apt install -y wazuh-agent",
+              setup: "curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg && echo \"deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main\" | sudo tee /etc/apt/sources.list.d/wazuh.list && (sudo apt update && sudo WAZUH_MANAGER='10.10.10.5' apt install -y wazuh-agent || echo \"[FALLBACK] Wazuh APT repo unavailable on this distro\")",
               exploit: "sudo /var/ossec/bin/wazuh-control status",
               impact: "sudo tail -n 30 /var/ossec/logs/alerts/alerts.json" },
             { id: 27, theater: 'white', code: "ZEK", color: "#c77dff", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "27. Zeek Network Telemetry",
@@ -937,7 +941,7 @@
         function exportAsBashScript() {
             playExec();
             const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
-            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.sh`, 'text/x-shellscript', `#!/usr/bin/env bash\n# Module: ${tool.name}\n\n${getPhaseCommand(tool)}\n`);
+            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.sh`, 'text/x-shellscript', `#!/usr/bin/env bash\nset +e\n# Module: ${tool.name}\n\n${getPhaseCommand(tool)}\n`);
         }
 
         function exportAsMarkdown() {
