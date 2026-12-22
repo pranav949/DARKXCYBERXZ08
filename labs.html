@@ -427,7 +427,7 @@
             gap: 10px;
         }
 
-        .radar-svg { width: 184px; height: 184px; max-width: 100%; }
+        .radar-svg { width: 212px; height: 212px; max-width: 100%; overflow: visible; }
         .radar-sweep { transform-origin: 92px 92px; animation: sweep 3.2s linear infinite; }
         .radar-sweep.paused { animation-play-state: paused; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
@@ -436,6 +436,9 @@
         .ping-ring.active { opacity: 1; }
         @keyframes ping {
             0% { transform: scale(0.18); opacity: 0.85; }
+
+        .radar-callout { opacity: 0; transition: opacity 0.25s ease; }
+        .radar-callout.active { opacity: 1; }
             100% { transform: scale(1); opacity: 0; }
         }
 
@@ -605,6 +608,7 @@
                     </g>
                     <circle id="radarAccRing" cx="92" cy="92" r="14" fill="rgba(0,255,170,0.08)" stroke="var(--green)" stroke-dasharray="3 3" opacity="0.2" />
                     <circle id="radarBlip" cx="92" cy="92" r="5" fill="var(--green)" opacity="0.25" />
+                    <g id="radarPlaceCallout" class="radar-callout"><polyline points="96,88 118,54 196,54" fill="none" stroke="var(--cyan)" stroke-width="1.2" /><circle cx="118" cy="54" r="2.2" fill="var(--cyan)" /><rect x="66" y="28" width="136" height="24" rx="3" fill="rgba(4,9,18,0.9)" stroke="var(--cyan)" stroke-width="0.9" /><text id="radarSvgPlaceText" x="72" y="39" fill="#00f2ff" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">SECTOR LOCK</text><text id="radarSvgCoordText" x="72" y="48.5" fill="#9fb9d1" font-family="JetBrains Mono, monospace" font-size="6.2">00.0000, 00.0000</text></g>
                 </svg>
 
                 <div class="radar-controls">
@@ -1028,6 +1032,7 @@
             }
         }
 
+                function updateRadarSvgCallout(placeText, coordText = '', active = true) { const callout = document.getElementById('radarPlaceCallout'); const placeEl = document.getElementById('radarSvgPlaceText'); const coordEl = document.getElementById('radarSvgCoordText'); if (!callout || !placeEl || !coordEl) return; if (!active) { callout.classList.remove('active'); return; } placeEl.textContent = String(placeText || 'SECTOR LOCK').split(',')[0].trim().slice(0, 20).toUpperCase() || 'SECTOR LOCK'; coordEl.textContent = coordText || '-- , --'; callout.classList.add('active'); }
         function haversineMeters(lat1, lon1, lat2, lon2) {
             const R = 6371000;
             const toRad = d => (d * Math.PI) / 180;
@@ -1142,7 +1147,7 @@
             tag.textContent = 'LIVE';
             tag.style.color = 'var(--green)';
             sweep.classList.remove('paused');
-            ping.classList.add('active');
+            ping.classList.add('active'); updateRadarSvgCallout('SCANNING GRID...', '', true);
             setRadarControlsState('scanning');
 
             radarWatchId = navigator.geolocation.watchPosition(
@@ -1180,12 +1185,12 @@
                     const alt = altitude != null && !Number.isNaN(altitude) ? `${Math.round(altitude)}m` : '--';
                     kin.textContent = `${spd} / ${alt}`;
 
-                    positionBlip(accuracy);
+                    positionBlip(accuracy); updateRadarSvgCallout(lastGeocodeLabel || 'RESOLVING...', `\, \`, true);
                     mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
                     mapLink.style.display = 'inline';
 
                     const resolved = await resolvePlaceName(latitude, longitude);
-                    place.textContent = resolved;
+                    place.textContent = resolved; updateRadarSvgCallout(resolved, `\, \`, true);
                     lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
                     evaluateTrustScore();
                 },
@@ -1199,7 +1204,7 @@
                     kin.textContent = '--';
                     sweep.classList.add('paused');
                     ping.classList.remove('active');
-                    mapLink.style.display = 'none';
+                    updateRadarSvgCallout(status.textContent, '', true); mapLink.style.display = 'none';
                     setRadarControlsState('idle');
                 },
                 { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
@@ -1216,7 +1221,7 @@
             if (resetStatus) {
                 document.getElementById('radarStatus').textContent = 'STOPPED';
                 document.getElementById('radarSignalTag').textContent = 'IDLE';
-                document.getElementById('radarSignalTag').style.color = 'var(--text-muted)';
+                document.getElementById('radarSignalTag').style.color = 'var(--text-muted)'; updateRadarSvgCallout('', '', false);
                 setRadarControlsState('idle');
             }
         }
