@@ -695,7 +695,19 @@
             12: { risk: 'MED',  tag: 'DIR / ENUM' },
             13: { risk: 'MED',  tag: 'PCAP / NET' },
             14: { risk: 'MED',  tag: 'WEB / SCAN' },
-            15: { risk: 'CRIT', tag: 'PRIVESC / LIN' }
+            15: { risk: 'CRIT', tag: 'PRIVESC / LIN' },
+            16: { risk: 'CRIT', tag: 'C2 / ARCH' },
+            17: { risk: 'HIGH', tag: 'NET / TUN' },
+            18: { risk: 'CRIT', tag: 'AUTH / PROTO' },
+            19: { risk: 'CRIT', tag: 'C2 / OPS' },
+            20: { risk: 'HIGH', tag: 'AD / AUDIT' },
+            21: { risk: 'HIGH', tag: 'REV / BIN' },
+            22: { risk: 'CRIT', tag: 'PKI / AUDIT' },
+            23: { risk: 'HIGH', tag: 'MEM / DUMP' },
+            24: { risk: 'MED',  tag: 'EBPF / KERNEL' },
+            25: { risk: 'MED',  tag: 'RAM / FORENSICS' },
+            26: { risk: 'MED',  tag: 'XDR / SIEM' },
+            27: { risk: 'MED',  tag: 'NSM / ZEKE' }
         };
 
         const arsenal = [
@@ -762,10 +774,56 @@
             { id: 15, theater: 'red', code: "PEAS", color: "#ff3b81", category: "PRIVILEGE ESCALATION", filter: "LATERAL", name: "15. LinPEAS Privilege Escalator",
               setup: "# [INSTALLATION: LinPEAS Binary & Script Suite]\nsudo apt update && sudo apt install -y curl\nmkdir -p ~/tools/peass && cd ~/tools/peass\ncurl -L https://github.com/carlospolop/PEASS-ng/releases/latest/download/linpeas.sh -o linpeas.sh\nchmod +x linpeas.sh",
               exploit: "# Execution for SUID & Sudo Misconfigurations\n./linpeas.sh -a -q > /tmp/linpeas_report.txt",
-              impact: "# Review High Probability Vectors (Red/Yellow)\ngrep -i \"[+]\" /tmp/linpeas_report.txt | head -n 20" }
-        ];
-
-        function setTheater(theater) {
+              impact: "# Review High Probability Vectors (Red/Yellow)\ngrep -i \"[+]\" /tmp/linpeas_report.txt | head -n 20" },
+            { id: 16, theater: 'red', code: "SLV", color: "#ff2a51", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "16. Sliver C2 Architecture Lab",
+              setup: "# [LAB BASELINE: Segmented C2 Sandbox]\n# Deploy isolated server/client containers with mutual TLS.\n# Restrict egress to approved lab VLANs only.",
+              exploit: "# [CONCEPT: Beacon Telemetry & Control Plane]\n# Model operator-to-agent transport checks and session hygiene.\n# Avoid raw multi-stage payloads in shared labs.",
+              impact: "# [DEFENSE: Detection & Containment]\n# Audit anomalous outbound TLS fingerprints and SIEM alerts." },
+            { id: 17, theater: 'red', code: "LIG", color: "#00f2ff", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "17. Ligolo-ng Routing Posture",
+              setup: "# [LAB BASELINE: Virtual TUN Interface]\n# Prepare isolated routing tables for authorized lab hops.\n# Document jump-host approvals before enabling relays.",
+              exploit: "# [CONCEPT: Layer-3 Tunneling Review]\n# Compare interface-based routing vs L4 proxies in testbeds.\n# Verify MTU and split-tunnel boundaries.",
+              impact: "# [DEFENSE: Network Segmentation]\n# Enforce strict ACLs and monitor unexpected route tables." },
+            { id: 18, theater: 'red', code: "IMP", color: "#ff9100", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "EXPLOIT", name: "18. Impacket Protocol Auditing",
+              setup: "# [LAB BASELINE: AD Lab & Packet Logging]\n# Enable SMB/Kerberos auditing on domain controllers.\n# Scope tests to dedicated non-production identities.",
+              exploit: "# [CONCEPT: Auth Protocol Assessment]\n# Review legacy NTLM/Kerberos negotiation paths in lab.\n# Validate signing and encryption enforcement.",
+              impact: "# [DEFENSE: Identity Hardening]\n# Mandate SMB signing, AES-only Kerberos, and Tier-0 isolation." },
+            { id: 19, theater: 'red', code: "MYT", color: "#b026ff", category: "ENTERPRISE C2 & PIVOTING", filter: "LATERAL", name: "19. Mythic Modular Telemetry",
+              setup: "# [LAB BASELINE: Containerized Control Plane]\n# Run isolated compose stack with RBAC and audit logs.\n# Rotate operator credentials regularly.",
+              exploit: "# [CONCEPT: Plugin & Egress Modeling]\n# Evaluate command-queue latency and logging coverage.\n# Keep test agents strictly inside lab boundaries.",
+              impact: "# [DEFENSE: SOC Correlation]\n# Tune EDR behavioral rules against multi-stage lineage." },
+            { id: 20, theater: 'black', code: "NXC", color: "#ffea00", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "CRACK", name: "20. NetExec (nxc) Posture Audit",
+              setup: "# [LAB BASELINE: Isolated Auth Testbed]\n# Provision service accounts with rate-limit telemetry.\n# Capture baseline directory/SMB logs first.",
+              exploit: "# [CONCEPT: Credential Hygiene Review]\n# Audit lockout thresholds, password reuse, and share ACLs.\n# Focus on policy gaps rather than mass spraying.",
+              impact: "# [DEFENSE: Account Protection]\n# Enable MFA, tiered admin groups, and SIEM brute alerts." },
+            { id: 21, theater: 'black', code: "GHD", color: "#38b6ff", category: "BINARY REVERSE & CRYPTO", filter: "RECON", name: "21. Ghidra / Radare2 Analysis",
+              setup: "# [LAB BASELINE: Air-Gapped RE Workstation]\n# Load binaries inside read-only analysis VMs.\n# Verify SHA-256 hashes before opening artifacts.",
+              exploit: "# [CONCEPT: Control-Flow & Patch Diffing]\n# Inspect symbol tables, bounds checks, and call graphs.\n# Document root causes for advisory triage.",
+              impact: "# [DEFENSE: Secure Build Pipeline]\n# Enforce ASLR/DEP, fuzzing harnesses, and timely patching." },
+            { id: 22, theater: 'black', code: "CRT", color: "#d000ff", category: "ACTIVE DIRECTORY & PROTOCOLS", filter: "EXPLOIT", name: "22. Certipy PKI & AD CS Audit",
+              setup: "# [LAB BASELINE: PKI Lab & Template Export]\n# Snapshot CA configuration and enrollment policies.\n# Restrict test access to lab-issued certificates.",
+              exploit: "# [CONCEPT: Certificate Template Review]\n# Check overly permissive SANs, EKUs, and ESC-class flaws.\n# Map blast radius from compromised templates.",
+              impact: "# [DEFENSE: CA Hardening]\n# Tighten template ACLs, enable EPA, and monitor issuance." },
+            { id: 23, theater: 'black', code: "PYK", color: "#ff5252", category: "BINARY REVERSE & CRYPTO", filter: "CRACK", name: "23. Pypykatz Memory Hygiene",
+              setup: "# [LAB BASELINE: Sanitized Crash Dumps]\n# Use synthetic or redacted lab dumps only.\n# Encrypt analyst storage at rest.",
+              exploit: "# [CONCEPT: Credential Exposure Modeling]\n# Understand how token caches persist in process memory.\n# Validate Credential Guard coverage on endpoints.",
+              impact: "# [DEFENSE: Memory Protection]\n# Enable LSA protection, short-lived tokens, and dump blocks." },
+            { id: 24, theater: 'white', code: "FLC", color: "#00ffaa", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "24. Falco eBPF Kernel Guard",
+              setup: "# [LAB BASELINE: Kernel & Driver Readiness]\n# Deploy eBPF/modern-bpf sensor in staging clusters.\n# Baseline normal container syscalls.",
+              exploit: "# [CONCEPT: Runtime Rule Tuning]\n# Detect unexpected shell spawns, mounts, and drift.\n# Suppress noisy CI/CD false positives safely.",
+              impact: "# [DEFENSE: Automated Response]\n# Route high-severity events to quarantine and paging." },
+            { id: 25, theater: 'white', code: "VOL", color: "#00f2ff", category: "FORENSICS & TELEMETRY", filter: "RECON", name: "25. Volatility 3 RAM Forensics",
+              setup: "# [LAB BASELINE: Evidence Chain & Symbols]\n# Preserve immutable memory images and hash manifests.\n# Match OS profile symbols in isolated lab.",
+              exploit: "# [CONCEPT: Volatile Artifact Triage]\n# Correlate process trees, sockets, and loaded modules.\n# Avoid mutating live host state during capture.",
+              impact: "# [DEFENSE: Incident Playbooks]\n# Feed IOCs into fleet hunts and postmortem timelines." },
+            { id: 26, theater: 'white', code: "WZH", color: "#aaff00", category: "FORENSICS & TELEMETRY", filter: "LATERAL", name: "26. Wazuh XDR / SIEM Baseline",
+              setup: "# [LAB BASELINE: Agent Enrollment & FIM]\n# Configure TLS agent auth and file-integrity policies.\n# Verify indexer retention and alert routing.",
+              exploit: "# [CONCEPT: Multi-Source Correlation]\n# Join auth logs, vulnerability inventory, and FIM diffs.\n# Test escalation rules with synthetic events.",
+              impact: "# [DEFENSE: Continuous Coverage]\n# Close agent gaps and track MTTR across hosts." },
+            { id: 27, theater: 'white', code: "ZEK", color: "#c77dff", category: "RUNTIME & KERNEL DEFENSE", filter: "RECON", name: "27. Zeek Deep Network Monitor",
+              setup: "# [LAB BASELINE: SPAN / TAP Sensor Sizing]\n# Dedicate capture interfaces and ring buffers.\n# Rotate conn/dns/ssl logs with compression.",
+              exploit: "# [CONCEPT: Protocol Metadata Hunting]\n# Inspect JA3/TLS anomalies, DNS tunneling, and beacons.\n# Pivot from metadata to targeted PCAPs.",
+              impact: "# [DEFENSE: Egress Governance]\n# Block unapproved protocols and tighten perimeter ACLs." }
+        ];        function setTheater(theater) {
             playClick();
             activeTheater = theater;
             document.body.className = `theater-${theater}`;
