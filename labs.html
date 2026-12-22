@@ -651,7 +651,7 @@
                     <div><span>COORDS</span><b id="radarCoords">-- , --</b></div>
                     <div><span>ACCURACY</span><b id="radarAcc">--</b></div>
                     <div><span>ISP / ASN</span><b id="radarIsp">--</b></div>
-                    <div><span>DRIFT</span><b id="radarDrift">--</b></div>
+                    <div><span>IP DRIFT (INFO)</span><b id="radarDrift">--</b></div>
                     <div><span>TZ CHECK</span><b id="radarTz">--</b></div>
                     <div><span>SPEED / ALT</span><b id="radarKin">--</b></div>
                     <div><span>FIX AGE</span><b id="radarAge">--</b></div>
@@ -1009,16 +1009,10 @@
             let score = 100;
             const flags = [...spoofFlags];
 
+            // Indian mobile CGNAT friendly: IP drift is shown as info only, no spoof penalty
             if (bestFix && lastIpFix) {
                 const driftKm = haversineMeters(bestFix.latitude, bestFix.longitude, lastIpFix.lat, lastIpFix.lon) / 1000;
-                driftEl.textContent = `${driftKm.toFixed(1)} km`;
-                if (driftKm > 250) {
-                    score -= 40;
-                    flags.push('HIGH GPS/IP DRIFT');
-                } else if (driftKm > 80) {
-                    score -= 15;
-                    flags.push('MODERATE DRIFT');
-                }
+                driftEl.textContent = `${driftKm.toFixed(1)} km (CGNAT)`;
             } else {
                 driftEl.textContent = bestFix || lastIpFix ? 'WAITING PAIR' : '--';
             }
@@ -1026,7 +1020,7 @@
             const localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
             if (lastIpFix && lastIpFix.tz) {
                 const match = lastIpFix.tz === localTz;
-                tzEl.textContent = match ? `OK (${localTz})` : `MISMATCH`;
+                tzEl.textContent = match ? `OK (${localTz})` : 'MISMATCH';
                 if (!match) {
                     score -= 25;
                     flags.push('TZ MISMATCH');
@@ -1038,7 +1032,7 @@
             if (bestFix) {
                 const isExactInt = Number.isInteger(bestFix.accuracy) && bestFix.accuracy <= 5;
                 if (isExactInt) {
-                    score -= 20;
+                    score -= 25;
                     flags.push('SYNTHETIC ACC');
                 }
                 if (bestFix.altitude === 0 && bestFix.speed === 0) {
@@ -1157,10 +1151,10 @@
                 lastFixAt = Date.now();
                 coords.textContent = `${fix.lat.toFixed(5)}, ${fix.lon.toFixed(5)}`;
                 place.textContent = fix.place || 'IP Region';
-                acc.textContent = `~${fix.accKm}km (IP)`;
+                acc.textContent = `~${fix.accKm}km (ISP)`;
                 mapLink.href = `https://www.google.com/maps?q=${fix.lat},${fix.lon}`;
                 mapLink.style.display = 'inline';
-                if (updatePrimaryCoords) status.textContent = 'IP LOCK';
+                if (updatePrimaryCoords) status.textContent = 'IP LOCK (ISP)';
                 positionBlip(320);
                 lastRadarText = `IP LOCK (${fix.ip || 'n/a'}) | ${fix.place} | ${fix.lat.toFixed(5)}, ${fix.lon.toFixed(5)} | ${fix.isp}`;
             }
