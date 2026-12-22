@@ -714,6 +714,37 @@
             27: { risk: 'MED',  tag: 'NSM / ZEEK' }
         };
 
+            const dxToolContract = {
+        "kerbrute":   { setup: "sudo apt-get update && (sudo apt-get install -y kerbrute || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/ropnop/kerbrute@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; kerbrute version" },
+        "subfinder":  { setup: "sudo apt-get update && (sudo apt-get install -y subfinder || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; subfinder -version" },
+        "amass":      { setup: "sudo apt-get update && (sudo apt-get install -y amass || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install -v github.com/owasp-amass/amass/v4/...@master && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; amass -version" },
+        "chisel":     { setup: "sudo apt-get update && (sudo apt-get install -y chisel || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/jpillora/chisel@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; chisel --version" },
+        "gobuster":   { setup: "sudo apt-get update && (sudo apt-get install -y gobuster || (command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/OJ/gobuster/v3@latest && grep -qs 'go/bin' ~/.bashrc || echo 'export PATH=\"$PATH:$HOME/go/bin\"' >> ~/.bashrc)", verify: "export PATH=\"$PATH:$HOME/go/bin\"; gobuster version" },
+        "bloodhound": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install bloodhound-ce-python || (sudo mkdir -p /opt/bh && sudo chown -R $USER:$USER /opt/bh && python3 -m venv /opt/bh/.venv && /opt/bh/.venv/bin/pip install -q bloodhound-ce-python))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v bloodhound-python || /opt/bh/.venv/bin/bloodhound-python) --help | head -n 2" },
+        "prowler":    { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install prowler || (sudo mkdir -p /opt/prowler && sudo chown -R $USER:$USER /opt/prowler && python3 -m venv /opt/prowler/.venv && /opt/prowler/.venv/bin/pip install -q prowler))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v prowler || /opt/prowler/.venv/bin/prowler) -v" },
+        "volatility": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install volatility3 || (sudo mkdir -p /opt/vol3 && sudo chown -R $USER:$USER /opt/vol3 && python3 -m venv /opt/vol3/.venv && /opt/vol3/.venv/bin/pip install -q volatility3))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v vol || /opt/vol3/.venv/bin/vol) -h | head -n 2" },
+        "sigma":      { setup: "sudo apt-get update && sudo apt-get install -y python3-venv pipx && (pipx install sigma-cli || (sudo mkdir -p /opt/sigma && sudo chown -R $USER:$USER /opt/sigma && python3 -m venv /opt/sigma/.venv && /opt/sigma/.venv/bin/pip install -q sigma-cli))", verify: "export PATH=\"$PATH:$HOME/.local/bin\"; (command -v sigma || /opt/sigma/.venv/bin/sigma) --version" },
+        "scoutsuite": { setup: "sudo apt-get update && sudo apt-get install -y python3-venv && sudo mkdir -p /opt/scout && sudo chown -R $USER:$USER /opt/scout && python3 -m venv /opt/scout/.venv && /opt/scout/.venv/bin/pip install -q scoutsuite", verify: "/opt/scout/.venv/bin/scout --version" },
+        "syft":       { setup: "sudo apt-get update && (sudo apt-get install -y syft || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin))", verify: "syft version" },
+        "tetragon":   { setup: "sudo apt-get update && (sudo apt-get install -y tetragon || (sudo apt-get install -y curl && curl -sSfL https://raw.githubusercontent.com/cilium/tetragon/main/install.sh | sudo bash))", verify: "tetra version 2>/dev/null || tetragon --version" },
+        "radare2":    { setup: "sudo apt-get update && (sudo apt-get install -y radare2 || (sudo apt-get install -y git make gcc && sudo mkdir -p /opt/radare2 && sudo chown -R $USER:$USER /opt/radare2 && git clone --depth 1 https://github.com/radareorg/radare2.git /opt/radare2/src && /opt/radare2/src/sys/install.sh))", verify: "r2 -v | head -n 1" },
+        "zphisher":   { setup: "sudo apt-get update && sudo apt-get install -y git curl php unzip openssh-client && sudo mkdir -p /opt/zphisher && sudo chown -R $USER:$USER /opt/zphisher && git clone --depth 1 https://github.com/htr-tech/zphisher.git /opt/zphisher/repo && chmod +x /opt/zphisher/repo/zphisher.sh", verify: "php -v | head -n 1 && test -x /opt/zphisher/repo/zphisher.sh" },
+        "hydra":      { setup: "sudo apt-get update && sudo apt-get install -y hydra libssl-dev libssh-dev", verify: "hydra -h | head -n 2" },
+        "john":       { setup: "sudo apt-get update && sudo apt-get install -y john libssl-dev yasm libgmp-dev", verify: "john --version" },
+        "hashcat":    { setup: "sudo apt-get update && sudo apt-get install -y hashcat ocl-icd-libopencl1 opencl-headers", verify: "hashcat --version" },
+        "nikto":      { setup: "sudo apt-get update && sudo apt-get install -y nikto perl libnet-ssleay-perl", verify: "nikto -Version | head -n 2" },
+        "socat":      { setup: "sudo apt-get update && sudo apt-get install -y socat openssl", verify: "socat -V | head -n 2" },
+        "burp":       { setup: "sudo apt-get update && sudo apt-get install -y default-jdk burpsuite", verify: "java -version 2>&1 | head -n 1 && command -v burpsuite" },
+        "zeek":       { setup: "sudo apt-get update && sudo apt-get install -y zeek", verify: "zeek --version" }
+    };
+    function dxResolveSetupCmd(item) {
+        const key = Object.keys(dxToolContract).find(k => (item.name || '').toLowerCase().includes(k));
+        return key ? dxToolContract[key].setup : item.setup;
+    }
+    function dxResolveImpactCmd(item) {
+        const key = Object.keys(dxToolContract).find(k => (item.name || '').toLowerCase().includes(k));
+        return key ? (item.impact + "\n" + dxToolContract[key].verify) : item.impact;
+    }
         const arsenal = [
             { id: 0, theater: 'red', code: "AI", color: "#00f2ff", category: "AUTONOMOUS INTELLIGENCE HUB", filter: "ALL", name: "00. DX08 Neural AI Knowledge Core",
               setup: "# [INSTALLATION: DX08 Core & Dependencies]\nsudo apt update && sudo apt install -y python3-pip python3-venv git curl\npython3 -m venv dx08_env && source dx08_env/bin/activate\npip install --upgrade pip requests termcolor\ncurl -fsSL https://get.darkcyber.local/install.sh | bash",
