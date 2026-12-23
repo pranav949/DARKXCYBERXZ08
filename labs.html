@@ -380,7 +380,7 @@
             27: { risk: 'MED',  tag: 'NSM / ZEEK' }
         };
 
-        const GO_PATH_ENSURE = `export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"; grep -qs 'go/bin' ~/.bashrc || echo 'export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"' >> ~/.bashrc`;
+        const GO_PATH_ENSURE = `export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"; [ -f ~/.bashrc ] && grep -qs "go/bin" ~/.bashrc || echo 'export PATH="$PATH:$HOME/go/bin:$HOME/.local/bin"' >> ~/.bashrc`;
 
         const dxToolContract = {
             "kerbrute":   { setup: `sudo apt-get update && (sudo apt-get install -y kerbrute || ((command -v go >/dev/null || sudo apt-get install -y golang-go) && go install github.com/ropnop/kerbrute@latest)) && ${GO_PATH_ENSURE}`, verify: `export PATH="$PATH:$HOME/go/bin"; kerbrute version` },
@@ -942,7 +942,7 @@
         function exportAsBashScript() {
             playExec();
             const tool = arsenal.find(t => t.id === selectedToolId) || arsenal[0];
-            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.sh`, 'text/x-shellscript', `#!/usr/bin/env bash\nset +e\n# Module: ${tool.name}\n\n${getPhaseCommand(tool)}\n`);
+            downloadBlob(`${tool.code.toLowerCase()}_${currentPhase}.sh`, 'text/x-shellscript', `#!/usr/bin/env bash\nset -uo pipefail\n# Module: ${tool.name}\n\n${getPhaseCommand(tool)}\n`);
         }
 
         function exportAsMarkdown() {
